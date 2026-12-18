@@ -1,0 +1,315 @@
+{
+ "model": "m2",
+ "modifications": [
+  {
+   "value": 0,
+   "k": {
+    "eln_pn": 0.001084660083192197,
+    "eln_eln": 0.032441038576223546,
+    "pn_pn": 0.00799463530045162
+   },
+   "pairs": {
+    "eln_pn": 12592,
+    "eln_eln": 1081,
+    "pn_pn": 859
+   },
+   "synapses_removed": 175798,
+   "connections_removed": 12433,
+   "condition": "gap_junctions:antennal_lobe",
+   "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+  },
+  {
+   "made_excitatory": [
+    "f_cells_fore",
+    "vab3"
+   ],
+   "n_neurons": 71,
+   "condition": "sign_excitatory:f_cells_fore+vab3",
+   "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+  }
+ ],
+ "seeds": [
+  0,
+  63
+ ],
+ "grid_hz": [
+  40,
+  42.5,
+  45,
+  47.5,
+  50,
+  52.5,
+  55,
+  57.5,
+  60
+ ],
+ "ceiling_hz": 36,
+ "floor_hz": 4,
+ "f_cell_rate_hz": 60,
+ "table": {
+  "or67d_only": {
+   "40": {
+    "dc1_cell_max_hz": 0.0625,
+    "dc1_cell_mean_hz": 0.00625,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.00625,
+    "al_ast1_hz": 84.13541666666667,
+    "pip_e_song_hz": 5.252403846153847,
+    "lc1_hz": 0.89375,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 0.0,
+    "yes_rate": 0.96875,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "42.5": {
+    "dc1_cell_max_hz": 0.1875,
+    "dc1_cell_mean_hz": 0.01875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.01875,
+    "al_ast1_hz": 87.22916666666667,
+    "pip_e_song_hz": 5.55048076923077,
+    "lc1_hz": 0.90125,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 0.0,
+    "yes_rate": 0.953125,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "45": {
+    "dc1_cell_max_hz": 1.375,
+    "dc1_cell_mean_hz": 0.171875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.171875,
+    "al_ast1_hz": 90.55208333333334,
+    "pip_e_song_hz": 5.913461538461538,
+    "lc1_hz": 0.95875,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 0.046875,
+    "yes_rate": 0.984375,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "47.5": {
+    "dc1_cell_max_hz": 6.90625,
+    "dc1_cell_mean_hz": 0.9546875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.9546875,
+    "al_ast1_hz": 94.42708333333334,
+    "pip_e_song_hz": 6.322115384615384,
+    "lc1_hz": 1.2325,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 0.0625,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "50": {
+    "dc1_cell_max_hz": 16.40625,
+    "dc1_cell_mean_hz": 2.6125,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 2.6125000000000003,
+    "al_ast1_hz": 98.02083333333334,
+    "pip_e_song_hz": 6.927884615384614,
+    "lc1_hz": 2.1075,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 0.453125,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "52.5": {
+    "dc1_cell_max_hz": 28.625,
+    "dc1_cell_mean_hz": 4.9625,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 4.9625,
+    "al_ast1_hz": 101.51041666666666,
+    "pip_e_song_hz": 7.61298076923077,
+    "lc1_hz": 3.69125,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 1.171875,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "55": {
+    "dc1_cell_max_hz": 40.78125,
+    "dc1_cell_mean_hz": 7.5015625,
+    "dc1_cells_over_ceiling": 2,
+    "dc1_cva_hz": 7.5015625,
+    "al_ast1_hz": 105.35416666666666,
+    "pip_e_song_hz": 8.396634615384615,
+    "lc1_hz": 5.9174999999999995,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 2.34375,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "57.5": {
+    "dc1_cell_max_hz": 49.90625,
+    "dc1_cell_mean_hz": 9.7203125,
+    "dc1_cells_over_ceiling": 2,
+    "dc1_cva_hz": 9.720312499999999,
+    "al_ast1_hz": 107.72916666666666,
+    "pip_e_song_hz": 8.88701923076923,
+    "lc1_hz": 8.115,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 3.453125,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   },
+   "60": {
+    "dc1_cell_max_hz": 57.96875,
+    "dc1_cell_mean_hz": 11.6109375,
+    "dc1_cells_over_ceiling": 4,
+    "dc1_cva_hz": 11.6109375,
+    "al_ast1_hz": 110.78125,
+    "pip_e_song_hz": 9.4375,
+    "lc1_hz": 10.15,
+    "p1_hz": 0.0,
+    "pc1x_c_hz": 4.359375,
+    "yes_rate": 1.0,
+    "decided": 64,
+    "already_singing": 0
+   }
+  },
+  "or67d_female": {
+   "40": {
+    "dc1_cell_max_hz": 0.0,
+    "dc1_cell_mean_hz": 0.0,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.0,
+    "al_ast1_hz": 83.88541666666666,
+    "pip_e_song_hz": 5.302884615384615,
+    "lc1_hz": 2.7175,
+    "p1_hz": 0.30109797297297297,
+    "pc1x_c_hz": 0.0,
+    "yes_rate": 0.8253968253968254,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "42.5": {
+    "dc1_cell_max_hz": 0.375,
+    "dc1_cell_mean_hz": 0.046875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.046875,
+    "al_ast1_hz": 87.26041666666667,
+    "pip_e_song_hz": 5.673076923076923,
+    "lc1_hz": 2.8949999999999996,
+    "p1_hz": 0.29286317567567566,
+    "pc1x_c_hz": 0.0,
+    "yes_rate": 0.9682539682539683,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "45": {
+    "dc1_cell_max_hz": 1.875,
+    "dc1_cell_mean_hz": 0.21875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.21875,
+    "al_ast1_hz": 90.38541666666666,
+    "pip_e_song_hz": 6.009615384615385,
+    "lc1_hz": 3.295,
+    "p1_hz": 0.28167229729729726,
+    "pc1x_c_hz": 0.03125,
+    "yes_rate": 0.9047619047619048,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "47.5": {
+    "dc1_cell_max_hz": 7.15625,
+    "dc1_cell_mean_hz": 0.9953125,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 0.9953125,
+    "al_ast1_hz": 93.45833333333334,
+    "pip_e_song_hz": 6.326923076923077,
+    "lc1_hz": 4.17,
+    "p1_hz": 0.27576013513513514,
+    "pc1x_c_hz": 0.078125,
+    "yes_rate": 0.9365079365079365,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "50": {
+    "dc1_cell_max_hz": 18.28125,
+    "dc1_cell_mean_hz": 2.8625,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 2.8625,
+    "al_ast1_hz": 98.25,
+    "pip_e_song_hz": 7.098557692307692,
+    "lc1_hz": 5.807499999999999,
+    "p1_hz": 0.26034628378378377,
+    "pc1x_c_hz": 0.5,
+    "yes_rate": 0.9523809523809523,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "52.5": {
+    "dc1_cell_max_hz": 30.25,
+    "dc1_cell_mean_hz": 5.2046875,
+    "dc1_cells_over_ceiling": 0,
+    "dc1_cva_hz": 5.2046875,
+    "al_ast1_hz": 101.59375,
+    "pip_e_song_hz": 7.810096153846153,
+    "lc1_hz": 7.856249999999999,
+    "p1_hz": 0.2529560810810811,
+    "pc1x_c_hz": 1.109375,
+    "yes_rate": 0.9841269841269841,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "55": {
+    "dc1_cell_max_hz": 41.9375,
+    "dc1_cell_mean_hz": 7.715625,
+    "dc1_cells_over_ceiling": 2,
+    "dc1_cva_hz": 7.715625,
+    "al_ast1_hz": 105.0,
+    "pip_e_song_hz": 8.548076923076923,
+    "lc1_hz": 10.22,
+    "p1_hz": 0.24366554054054057,
+    "pc1x_c_hz": 2.5,
+    "yes_rate": 1.0,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "57.5": {
+    "dc1_cell_max_hz": 51.1875,
+    "dc1_cell_mean_hz": 9.9140625,
+    "dc1_cells_over_ceiling": 3,
+    "dc1_cva_hz": 9.9140625,
+    "al_ast1_hz": 107.94791666666667,
+    "pip_e_song_hz": 9.103365384615385,
+    "lc1_hz": 12.370000000000001,
+    "p1_hz": 0.23796452702702703,
+    "pc1x_c_hz": 3.59375,
+    "yes_rate": 0.9841269841269841,
+    "decided": 63,
+    "already_singing": 1
+   },
+   "60": {
+    "dc1_cell_max_hz": 59.21875,
+    "dc1_cell_mean_hz": 11.95,
+    "dc1_cells_over_ceiling": 4,
+    "dc1_cva_hz": 11.95,
+    "al_ast1_hz": 110.59375,
+    "pip_e_song_hz": 9.632211538461538,
+    "lc1_hz": 14.55,
+    "p1_hz": 0.23838682432432434,
+    "pc1x_c_hz": 4.703125,
+    "yes_rate": 1.0,
+    "decided": 63,
+    "already_singing": 1
+   }
+  }
+ },
+ "choice": {
+  "rate": 52.5,
+  "outcome": "chosen"
+ },
+ "git": {
+  "head": "b78050340f70c6ef9e7c3659cd7260cc3a12d6ff",
+  "clean": false
+ }
+}

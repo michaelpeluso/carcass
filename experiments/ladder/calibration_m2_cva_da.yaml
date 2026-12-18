@@ -1,0 +1,18 @@
+# Dopamine-state twin of calibration_m2_cva (DEC-037): the sex-discrimination items copy wild-type flies, so they are
+# scored in the fitted dopamine state (edge_gain:mal->p1 at dopamine.fitted_gain, 0.138, after C11 and C5 as in
+# h2_lesions_m2_da_cva). Same tables, cVA correction (Or67d 52.5 Hz on DC1, pre-tap cVA 9 Hz; ledger courtship.*) and
+# calibration seeds; adds the or67d_female cell the H2 file lacks. Items: discrimination_da.yaml. Post-test-set
+# (DEC-032, DEC-037).
+name: calibration_m2_cva_da
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

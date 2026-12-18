@@ -1,0 +1,19 @@
+# H2 on M2's dopamine state (g = 0, DEC-016): all four lesions. Uses the held-out losses, so it is a test
+# experiment and runs once (split.yaml test.experiments).
+name: h2_lesions_m2_da
+conditions:
+  - {name: baseline}
+  - {name: "lesion:p1"}
+  - {name: "lesion:mal"}
+  - {name: "lesion:or67d_orn"}
+  - {name: "lesion:gr32a_grn"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.0}
+background: ambient
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_initiation

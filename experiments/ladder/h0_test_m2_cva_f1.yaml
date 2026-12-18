@@ -1,0 +1,18 @@
+# DEC-042: wiring-alone twin of h0_test_m2_cva_da_f1 (no dopamine gain); descriptive. Runs once.
+name: h0_test_m2_cva_f1
+retest_of: h0_test_m2.yaml
+decision: DEC-042
+conditions:
+  - {name: baseline}
+  - {name: "lesion:or67d_orn"}
+  - {name: "lesion:gr32a_grn"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_initiation

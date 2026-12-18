@@ -1,0 +1,95 @@
+{
+ "dopamine state (scored)": {
+  "0": {
+   "TuTuA_2": {
+    "rest_hz": 5.03125,
+    "p1a_hz": 4.921875,
+    "p_less": 0.3713144490590904
+   },
+   "TuTuA_1": {
+    "rest_hz": 12.84375,
+    "p1a_hz": 12.328125,
+    "p_greater": 0.8160510381273436
+   },
+   "LC10a_spikes": {
+    "rest": 0.0,
+    "p1a": 0.0
+   },
+   "p1_spikes": {
+    "rest": 0.0,
+    "p1a": 60.140625
+   },
+   "rest_in_iqr": true,
+   "falls_under_p1a": false
+  },
+  "1": {
+   "TuTuA_2": {
+    "rest_hz": 5.03125,
+    "p1a_hz": 4.921875,
+    "p_less": 0.3713144490590904
+   },
+   "TuTuA_1": {
+    "rest_hz": 12.84375,
+    "p1a_hz": 12.328125,
+    "p_greater": 0.8160510381273436
+   },
+   "LC10a_spikes": {
+    "rest": 0.0,
+    "p1a": 0.0
+   },
+   "p1_spikes": {
+    "rest": 0.0,
+    "p1a": 345.640625
+   },
+   "rest_in_iqr": true,
+   "falls_under_p1a": false
+  }
+ },
+ "wiring alone": {
+  "0": {
+   "TuTuA_2": {
+    "rest_hz": 5.03125,
+    "p1a_hz": 4.921875,
+    "p_less": 0.3713144490590904
+   },
+   "TuTuA_1": {
+    "rest_hz": 12.84375,
+    "p1a_hz": 12.328125,
+    "p_greater": 0.8160510381273436
+   },
+   "LC10a_spikes": {
+    "rest": 0.0,
+    "p1a": 0.0
+   },
+   "p1_spikes": {
+    "rest": 0.0,
+    "p1a": 60.140625
+   },
+   "rest_in_iqr": true,
+   "falls_under_p1a": false
+  },
+  "1": {
+   "TuTuA_2": {
+    "rest_hz": 5.03125,
+    "p1a_hz": 4.921875,
+    "p_less": 0.3713144490590904
+   },
+   "TuTuA_1": {
+    "rest_hz": 12.84375,
+    "p1a_hz": 12.328125,
+    "p_greater": 0.8160510381273436
+   },
+   "LC10a_spikes": {
+    "rest": 0.0,
+    "p1a": 0.0
+   },
+   "p1_spikes": {
+    "rest": 0.0,
+    "p1a": 345.828125
+   },
+   "rest_in_iqr": true,
+   "falls_under_p1a": false
+  }
+ },
+ "gate": "FAIL"
+}

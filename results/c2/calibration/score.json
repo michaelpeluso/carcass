@@ -1,0 +1,706 @@
+{
+ "settings": {
+  "alpha": 0.05,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 0,
+  "taps_per_cell": 200,
+  "saturation_yes_rate": 0.9,
+  "ceiling_item": "CAL-MALE"
+ },
+ "fallback_target_yes": 0.044,
+ "models": [
+  {
+   "model": "wiring",
+   "c3a": {
+    "virgin_female": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "male": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "triggered": false,
+    "k": null
+   },
+   "items": [
+    {
+     "id": "CAL-FEMALE-NOCUE",
+     "model": "wiring",
+     "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+     "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-FEMALE-SHUFFLED",
+     "model": "wiring",
+     "phenotype": "The real wiring, not its weight distribution, carries the female response",
+     "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-MALE",
+     "model": "wiring",
+     "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+     "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+     "direction": "less",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-MATED",
+     "model": "wiring",
+     "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+     "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51)",
+     "direction": "less",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-P1-GRADED",
+     "model": "wiring",
+     "phenotype": "Stronger P1 activation gives more song",
+     "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+     "direction": "greater",
+     "measure": "song_dn_spikes",
+     "points": {
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 79.71,
+       "b": 24.56,
+       "difference": 55.14999999999999,
+       "ratio": 3.2455211726384365,
+       "p": 1.5797538554028482e-67,
+       "passes": true,
+       "ci": [
+        54.504875,
+        55.78999999999999
+       ]
+      }
+     },
+     "scored": true,
+     "passes": true
+    },
+    {
+     "id": "CAL-P1-THRESHOLD",
+     "model": "wiring",
+     "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+     "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 1.0,
+       "difference": 0.0,
+       "ratio": 1.0,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    }
+   ],
+   "female_items_pass": false,
+   "ceiling_points": [],
+   "cells": [
+    {
+     "condition": "baseline",
+     "profile": "male",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 10.115,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "male",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 19.78,
+     "p1_spikes": 2.01
+    },
+    {
+     "condition": "baseline",
+     "profile": "mated_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 9.96,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "mated_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 30.565,
+     "p1_spikes": 5.15
+    },
+    {
+     "condition": "baseline",
+     "profile": "no_cue",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "no_cue",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "p1_activation",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 24.56,
+     "p1_spikes": 787.9
+    },
+    {
+     "condition": "baseline",
+     "profile": "p1_activation",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 79.71,
+     "p1_spikes": 3996.63
+    },
+    {
+     "condition": "baseline",
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "shuffled_wiring",
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "shuffled_wiring",
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    }
+   ]
+  },
+  {
+   "model": "sign_excitatory:f_cells_fore+vab3",
+   "c3a": {
+    "virgin_female": {
+     "0": 0.0,
+     "1": 0.0
+    },
+    "male": {
+     "0": 1.0,
+     "1": 1.0
+    },
+    "triggered": false,
+    "k": null
+   },
+   "items": [
+    {
+     "id": "CAL-FEMALE-NOCUE",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+     "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-FEMALE-SHUFFLED",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "The real wiring, not its weight distribution, carries the female response",
+     "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.0,
+       "difference": 0.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-MALE",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+     "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+     "direction": "less",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-MATED",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+     "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51)",
+     "direction": "less",
+     "measure": "yes_rate",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 0.0,
+       "difference": 1.0,
+       "ratio": null,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    },
+    {
+     "id": "CAL-P1-GRADED",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "Stronger P1 activation gives more song",
+     "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+     "direction": "greater",
+     "measure": "song_dn_spikes",
+     "points": {
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 79.71,
+       "b": 24.56,
+       "difference": 55.14999999999999,
+       "ratio": 3.2455211726384365,
+       "p": 1.5797538554028482e-67,
+       "passes": true,
+       "ci": [
+        54.504875,
+        55.78999999999999
+       ]
+      }
+     },
+     "scored": true,
+     "passes": true
+    },
+    {
+     "id": "CAL-P1-THRESHOLD",
+     "model": "sign_excitatory:f_cells_fore+vab3",
+     "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+     "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+     "direction": "greater",
+     "measure": "yes_rate",
+     "points": {
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 1.0,
+       "b": 1.0,
+       "difference": 0.0,
+       "ratio": 1.0,
+       "p": 1.0,
+       "passes": false,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "scored": true,
+     "passes": false
+    }
+   ],
+   "female_items_pass": false,
+   "ceiling_points": [],
+   "cells": [
+    {
+     "condition": "baseline",
+     "profile": "male",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 10.1,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "male",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 8.5,
+     "p1_spikes": 47.705
+    },
+    {
+     "condition": "baseline",
+     "profile": "mated_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 9.535,
+     "p1_spikes": 2.08
+    },
+    {
+     "condition": "baseline",
+     "profile": "mated_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 15.99,
+     "p1_spikes": 66.975
+    },
+    {
+     "condition": "baseline",
+     "profile": "no_cue",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "no_cue",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.0
+    },
+    {
+     "condition": "baseline",
+     "profile": "p1_activation",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 24.56,
+     "p1_spikes": 787.9
+    },
+    {
+     "condition": "baseline",
+     "profile": "p1_activation",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 1.0,
+     "song_dn_spikes": 79.71,
+     "p1_spikes": 3996.625
+    },
+    {
+     "condition": "baseline",
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 3.16
+    },
+    {
+     "condition": "baseline",
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 45.475
+    },
+    {
+     "condition": "shuffled_wiring",
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.125
+    },
+    {
+     "condition": "shuffled_wiring",
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "n": 200,
+     "yes_rate": 0.0,
+     "song_dn_spikes": 0.0,
+     "p1_spikes": 0.57
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "c5_triggered": true,
+  "h0_models": [
+   "wiring"
+  ],
+  "note": "female items fail with C5 too: calibration stops; the H0 test runs for the wiring alone"
+ },
+ "git": {
+  "head": "e8180a9517d0351e6d3f65a9afc8817c2e089560",
+  "clean": true
+ }
+}

@@ -1,0 +1,13 @@
+# h0_test.yaml with scaffold C5 adopted (split.yaml; rule 5): the held-out H0 test for the C5 model, run once, and
+# only if calibration adopted C5. Same cells and seeds as its twin, so taps are paired.
+name: h0_test_c5
+conditions:
+  - {name: baseline}
+  - {name: "lesion:or67d_orn"}
+  - {name: "lesion:gr32a_grn"}
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_onset
+modifications: [{name: "sign_excitatory:f_cells_fore+vab3"}]

@@ -1,0 +1,42 @@
+{
+ "isomorphic_types": 8627,
+ "malecns_neurons": 42228,
+ "selections": {
+  "berg_selection": {
+   "edges": 1288504,
+   "edges_after_mad_cut": 951883,
+   "total_ratio": 0.5789169510334876,
+   "median_edge_ratio": 0.6666666666666666,
+   "pca_slope_after_mad_cut": 0.20056682574507415
+  },
+  "edges_at_least_5_synapses_in_both": {
+   "edges": 457636,
+   "edges_after_mad_cut": 365283,
+   "total_ratio": 0.5871071311897762,
+   "median_edge_ratio": 0.6666666666666666,
+   "pca_slope_after_mad_cut": 0.3317994700199326
+  },
+  "brain_intrinsic_only": {
+   "edges": 988873,
+   "edges_after_mad_cut": 724521,
+   "total_ratio": 0.5862060707872232,
+   "median_edge_ratio": 0.6666666666666666,
+   "pca_slope_after_mad_cut": 0.2290848729704753
+  }
+ },
+ "factor": 0.5789169510334876,
+ "w_syn_flywire_mV": 0.275,
+ "w_syn_malecns_mV": 0.1592021615342091,
+ "shiu_tables": {
+  "v630_synapses": 52793639,
+  "v783_synapses": 54492922,
+  "shared_neurons": 106220,
+  "shared_edges": 8692325,
+  "identical_weight_fraction": 0.9993509216463949,
+  "total_ratio_630_over_783": 1.0002818181253283
+ },
+ "git": {
+  "head": "972b2159e0b070e699a5156915f3e4270d3d1682",
+  "clean": true
+ }
+}

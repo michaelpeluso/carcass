@@ -1,0 +1,18 @@
+# F-A twin of calibration_m2_cva_da (DEC-039): identical but for the name and the fitted cVA bypass gain
+# (edge_gain_exc:cva_bypass at cva_fit.bypass_gain, 0.5, fitted on CAL-OR67D-FEMALE-DA; results/c2/cva_fa/fit.md),
+# added as the last modification. Its scores are checks, not validation, except CAL-OR67D-FEMALE-DA (the fit
+# target). Post-test-set (DEC-032).
+name: calibration_m2_cva_da_fa
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

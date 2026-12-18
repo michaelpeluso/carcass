@@ -1,0 +1,1913 @@
+{
+ "rung": "m0",
+ "model": "wiring",
+ "calibration": {
+  "model": "wiring",
+  "c3a": {
+   "virgin_female": {
+    "0": 0.0,
+    "1": 0.0
+   },
+   "male": {
+    "0": 1.0,
+    "1": 1.0
+   },
+   "triggered": false,
+   "k": null
+  },
+  "items": [
+   {
+    "id": "CAL-FEMALE-NOCUE",
+    "model": "wiring",
+    "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+    "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing, which holds for M0 only: from M0a on the no-cue profile carries the resting receptor background, DEC-022)",
+    "direction": "greater",
+    "measure": "yes_rate",
+    "points": {
+     "0": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 0.0,
+      "b": 0.0,
+      "difference": 0.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 0.0,
+      "b": 0.0,
+      "difference": 0.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   },
+   {
+    "id": "CAL-FEMALE-SHUFFLED",
+    "model": "wiring",
+    "phenotype": "The real wiring, not its weight distribution, carries the female response",
+    "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+    "direction": "greater",
+    "measure": "yes_rate",
+    "points": {
+     "0": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 0.0,
+      "b": 0.0,
+      "difference": 0.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 0.0,
+      "b": 0.0,
+      "difference": 0.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   },
+   {
+    "id": "CAL-MALE",
+    "model": "wiring",
+    "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+    "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+    "direction": "less",
+    "measure": "yes_rate",
+    "points": {
+     "0": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   },
+   {
+    "id": "CAL-MATED",
+    "model": "wiring",
+    "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+    "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3",
+    "direction": "less",
+    "measure": "yes_rate",
+    "points": {
+     "0": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   },
+   {
+    "id": "CAL-OR67D-FEMALE",
+    "model": "wiring",
+    "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+    "source": "kurtovic2007 Fig. 4c (DEC-022)",
+    "direction": "less",
+    "measure": "yes_rate",
+    "points": {
+     "0": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 0.0,
+      "difference": 1.0,
+      "ratio": null,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   },
+   {
+    "id": "CAL-P1-GRADED",
+    "model": "wiring",
+    "phenotype": "Stronger P1 activation gives more song",
+    "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+    "direction": "greater",
+    "measure": "song_dn_spikes",
+    "points": {
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 79.89,
+      "b": 24.505,
+      "difference": 55.385000000000005,
+      "ratio": 3.2601509895939604,
+      "p": 1.737421188984822e-67,
+      "passes": true,
+      "ci": [
+       54.684999999999995,
+       56.105000000000004
+      ]
+     }
+    },
+    "scored": true,
+    "passes": true
+   },
+   {
+    "id": "CAL-P1-THRESHOLD",
+    "model": "wiring",
+    "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+    "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+    "direction": "greater",
+    "measure": "yes_rate",
+    "points": {
+     "1": {
+      "n_a": 200,
+      "n_b": 200,
+      "a": 1.0,
+      "b": 1.0,
+      "difference": 0.0,
+      "ratio": 1.0,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "scored": true,
+    "passes": false
+   }
+  ],
+  "female_items_pass": false,
+  "ceiling_points": [],
+  "cells": [
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.27,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 24.37,
+    "p1_spikes": 2.76,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.29,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 30.51,
+    "p1_spikes": 5.185,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.11,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 19.49,
+    "p1_spikes": 6.635,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "p1_activation",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 24.505,
+    "p1_spikes": 786.84,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "p1_activation",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 79.89,
+    "p1_spikes": 3989.265,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "shuffled_wiring",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "shuffled_wiring",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   }
+  ]
+ },
+ "h0_scored": false,
+ "tests": [
+  {
+   "id": "TEST-OR67D-MALE",
+   "model": "wiring",
+   "phenotype": "Losing Or67d raises courtship of males (about threefold)",
+   "source": "kurtovic2007 Fig. 2b",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {},
+   "scored": false,
+   "passes": false
+  },
+  {
+   "id": "TEST-GR32A-MALE",
+   "model": "wiring",
+   "phenotype": "Losing Gr32a raises courtship of males",
+   "source": "miyamoto2008 Fig. 2b, 3a",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {},
+   "scored": false,
+   "passes": false
+  },
+  {
+   "id": "TEST-GR32A-MATED",
+   "model": "wiring",
+   "phenotype": "Losing Gr32a raises courtship of mated females",
+   "source": "miyamoto2008 Fig. 2c",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {},
+   "scored": false,
+   "passes": false
+  }
+ ],
+ "reserved": [
+  {
+   "id": "RES-D-PC1-1A",
+   "model": "wiring",
+   "phenotype": "Activating pC1_1a evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS100769)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-2ABC",
+   "model": "wiring",
+   "phenotype": "Activating pC1_2abc evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS45469)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-1A-2ABC-3C",
+   "model": "wiring",
+   "phenotype": "Activating pC1_1a,2abc,3c evokes pulse song in isolated males (several LED powers)",
+   "source": "rubin2026 Fig. S5D (SS59821)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.44,
+     "b": 0.0,
+     "difference": 0.44,
+     "ratio": null,
+     "p": 1.3111549670519137e-32,
+     "passes": true,
+     "ci": [
+      0.37,
+      0.51
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-3BC",
+   "model": "wiring",
+   "phenotype": "Activating pC1_3bc evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS101336)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 1.0,
+     "b": 0.0,
+     "difference": 1.0,
+     "ratio": null,
+     "p": 9.713217247611174e-120,
+     "passes": true,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-4A-4B",
+   "model": "wiring",
+   "phenotype": "Activating pC1_4a,4b evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS99841)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-4A-5B-6B",
+   "model": "wiring",
+   "phenotype": "Activating pC1_4a,5b,6b evokes pulse song in isolated males (several LED powers)",
+   "source": "rubin2026 Fig. S5D (SS100234)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 1.0,
+     "b": 0.0,
+     "difference": 1.0,
+     "ratio": null,
+     "p": 9.713217247611174e-120,
+     "passes": true,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-12B",
+   "model": "wiring",
+   "phenotype": "Activating pC1_12b evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS01539)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-13A-14AB",
+   "model": "wiring",
+   "phenotype": "Activating pC1_13a,14ab evokes pulse song in isolated males (several LED powers)",
+   "source": "rubin2026 Fig. S5D (SS106638)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.995,
+     "b": 0.0,
+     "difference": 0.995,
+     "ratio": null,
+     "p": 1.952356666769846e-117,
+     "passes": true,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 1.0,
+     "b": 0.0,
+     "difference": 1.0,
+     "ratio": null,
+     "p": 9.713217247611174e-120,
+     "passes": true,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-13BC",
+   "model": "wiring",
+   "phenotype": "Activating pC1_13bc evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS101146)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.0,
+     "b": 0.0,
+     "difference": 0.0,
+     "ratio": null,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  {
+   "id": "RES-D-PC1-13ABC-14AB",
+   "model": "wiring",
+   "phenotype": "Activating pC1_13abc,14ab evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS101156)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 1.0,
+     "b": 0.0,
+     "difference": 1.0,
+     "ratio": null,
+     "p": 9.713217247611174e-120,
+     "passes": true,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-14A",
+   "model": "wiring",
+   "phenotype": "Activating pC1_14a evokes pulse song in isolated males (several LED powers)",
+   "source": "rubin2026 Fig. S5D (SS59900)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.985,
+     "b": 0.0,
+     "difference": 0.985,
+     "ratio": null,
+     "p": 1.334305624626072e-113,
+     "passes": true,
+     "ci": [
+      0.965,
+      1.0
+     ]
+    },
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 1.0,
+     "b": 0.0,
+     "difference": 1.0,
+     "ratio": null,
+     "p": 9.713217247611174e-120,
+     "passes": true,
+     "ci": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-15ABC",
+   "model": "wiring",
+   "phenotype": "Activating pC1_15abc evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS102671)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.995,
+     "b": 0.0,
+     "difference": 0.995,
+     "ratio": null,
+     "p": 1.952356666769846e-117,
+     "passes": true,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-17AB",
+   "model": "wiring",
+   "phenotype": "Activating pC1_17ab evokes pulse song in isolated males (top LED power, three lines)",
+   "source": "rubin2026 Fig. S5D (SS100424, SS102696, SS108064)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.995,
+     "b": 0.0,
+     "difference": 0.995,
+     "ratio": null,
+     "p": 1.952356666769846e-117,
+     "passes": true,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1-19",
+   "model": "wiring",
+   "phenotype": "Activating pC1_19 evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS100895)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.025,
+     "b": 0.0,
+     "difference": 0.025,
+     "ratio": null,
+     "p": 0.030469751204206984,
+     "passes": true,
+     "ci": [
+      0.005,
+      0.05
+     ]
+    }
+   },
+   "scored": true,
+   "passes": true
+  },
+  {
+   "id": "RES-D-PC1X-ABD",
+   "model": "wiring",
+   "phenotype": "Activating pC1x_abd evokes pulse song in isolated males (top LED power)",
+   "source": "rubin2026 Fig. S5D (SS59911)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "1": {
+     "n_a": 200,
+     "n_b": 200,
+     "a": 0.005,
+     "b": 0.0,
+     "difference": 0.005,
+     "ratio": null,
+     "p": 0.5,
+     "passes": false,
+     "ci": [
+      0.0,
+      0.015
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  }
+ ],
+ "cells": {
+  "calibration_m0+calibration_shuffled_m0": [
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.27,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 24.37,
+    "p1_spikes": 2.76,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.29,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 30.51,
+    "p1_spikes": 5.185,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.11,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 19.49,
+    "p1_spikes": 6.635,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "p1_activation",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 24.505,
+    "p1_spikes": 786.84,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "p1_activation",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 79.89,
+    "p1_spikes": 3989.265,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "shuffled_wiring",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "shuffled_wiring",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   }
+  ],
+  "h0_test_m0": [
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.36,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 24.42,
+    "p1_spikes": 2.695,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.215,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 29.99,
+    "p1_spikes": 5.075,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.36,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 30.925,
+    "p1_spikes": 4.815,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.215,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 29.99,
+    "p1_spikes": 5.075,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:gr32a_grn",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "lesion:or67d_orn",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   }
+  ],
+  "downstream_m0": [
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_10bd",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_10bd",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 173.905,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_10cd",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_10cd",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 173.905,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_12b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 19.94,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_12b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 99.655,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_12b_4ab",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 60.335,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_12b_4ab",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 347.74,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13a_14ab",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.995,
+    "song_dn_spikes": 5.75,
+    "p1_spikes": 50.14,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13a_14ab",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 56.215,
+    "p1_spikes": 247.97,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13abc_14ab",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 6.18,
+    "p1_spikes": 80.25,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13abc_14ab",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 62.09,
+    "p1_spikes": 397.495,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13bc",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 30.175,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_13bc",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 148.665,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_14a",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.985,
+    "song_dn_spikes": 4.34,
+    "p1_spikes": 30.175,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_14a",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 42.525,
+    "p1_spikes": 148.62,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_15abc",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.2,
+    "song_dn_spikes": 0.365,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_15abc",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.995,
+    "song_dn_spikes": 6.56,
+    "p1_spikes": 173.905,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_15abc_16b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.24,
+    "song_dn_spikes": 0.465,
+    "p1_spikes": 75.2,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_15abc_16b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 10.165,
+    "p1_spikes": 372.505,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_16a",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 25.025,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_16a",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.005,
+    "song_dn_spikes": 0.005,
+    "p1_spikes": 124.32,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_17ab",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.025,
+    "song_dn_spikes": 0.035,
+    "p1_spikes": 40.04,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_17ab",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.995,
+    "song_dn_spikes": 5.365,
+    "p1_spikes": 198.85,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_19",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_19",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.025,
+    "song_dn_spikes": 0.025,
+    "p1_spikes": 174.515,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_1a",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_1a",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 175.465,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_1a_2abc_3c",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 100.34,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_1a_2abc_3c",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.44,
+    "song_dn_spikes": 0.565,
+    "p1_spikes": 500.24,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_2ab",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 35.245,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_2ab",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 174.08,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_2abc",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 45.08,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_2abc",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 227.905,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_3bc",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 30.175,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_3bc",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 9.64,
+    "p1_spikes": 148.7,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_4b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 40.135,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_4b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 232.72,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_5b_6b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 60.26,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_5b_6b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 3.965,
+    "p1_spikes": 336.235,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_6b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 40.075,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_6b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 223.065,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_6b_19",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 75.235,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4a_6b_19",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.255,
+    "song_dn_spikes": 0.3,
+    "p1_spikes": 428.335,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4b_8c_19",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 55.155,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_4b_8c_19",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.025,
+    "song_dn_spikes": 0.03,
+    "p1_spikes": 278.485,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_8a_19",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 45.08,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1_8a_19",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.01,
+    "song_dn_spikes": 0.01,
+    "p1_spikes": 223.68,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_a",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_a",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.005,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_abd",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.005,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_abd",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.005,
+    "song_dn_spikes": 0.005,
+    "p1_spikes": 2.98,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_ac",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.03,
+    "song_dn_spikes": 0.045,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_ac",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 1.0,
+    "song_dn_spikes": 6.67,
+    "p1_spikes": 0.01,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_b",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   },
+   {
+    "condition": "baseline",
+    "profile": "rubin:pc1x_b",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 200,
+    "yes_rate": 0.0,
+    "song_dn_spikes": 0.0,
+    "p1_spikes": 0.0,
+    "already_singing": 0.0
+   }
+  ]
+ }
+}

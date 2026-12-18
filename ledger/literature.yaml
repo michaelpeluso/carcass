@@ -1,0 +1,1750 @@
+# The literature catalogue: every paper the study draws on, and the pinned data files the code reads.
+#
+# papers: one entry per paper, for lookup by key, by number ([n] in code and ledger comments, via `ref`) or by
+#   topic. `summary` is an abstract-length description in our own words (not the publisher's abstract);
+#   `used_for` names the ledger keys, scaffolds, requirements and spec items that rely on it. `file` is the paper's path
+#   under docs/papers/ (the local library, git-ignored because of copyright), or null when it isn't held. `access`
+#   is one word: open, preprint, paywalled or unverified (the course syllabus, academic integrity section: "Only cite
+#   publicly accessible sources").
+# files: pinned data files. flytrap.core.literature verifies the SHA-256 before any use and names the paper to
+#   obtain when a file is missing. New entries are added with the batch that first needs them.
+# Papers moved out of the library on 2026-10-24 (duplicates, unused, or for future work only) are in
+# .archive/papers/ (private).
+
+papers:
+
+  # --- model ---------------------------------------------------------------------------------------------------
+  shiu2024:
+    ref: 1
+    citation: >
+      Shiu PK, Sterne GR, Spiller N, Franconville R, Sandoval A, Zhou J, Simha N, Kang CH, Yu S, Kim JS, Dorkenwald S,
+      Matsliah A, Schlegel P, Yu S-c, McKellar CE, Sterling A, Costa M, Eichler K, Bates AS, Eckstein N, Funke J,
+      Jefferis GSXE, Murthy M, Bidaye SS, Hampel S, Seeds AM, Scott K (2024). A Drosophila computational brain model
+      reveals sensorimotor processing. Nature 634:210-219.
+    doi: 10.1038/s41586-024-07763-9
+    file: model/Shiu2024_computational-brain-model.pdf
+    access: open
+    summary: >
+      Builds a spiking model of the entire adult female fly brain directly from the FlyWire connectome (about
+      125,000 neurons and 50 million synapses). Every neuron is a leaky integrate-and-fire point neuron; a
+      connection's weight is its synapse count, signed by the presynaptic neuron's predicted transmitter
+      (acetylcholine excitatory, GABA and glutamate inhibitory), times a single free parameter, W_syn = 0.275 mV,
+      chosen so that 100 Hz input to sugar-sensing neurons drives the proboscis motor neuron MN9 at roughly 80% of
+      its maximum. Sensory neurons are driven with Poisson spike trains. Activating sugar or water taste neurons
+      predicts which central neurons respond and which are needed to start feeding; activating neurons in the
+      feeding centre predicts which ones make MN9 fire, and many of these predictions are confirmed with calcium
+      imaging, optogenetics and behaviour. Combining taste modalities reproduces how bitter tastes suppress
+      appetitive ones, and driving antennal mechanosensory neurons recovers the grooming circuit. Silencing a
+      neuron removes its output; a phenotype is MN9 output at or below 80% of control, and shuffled weights
+      abolish the responses. The authors conclude that connectivity plus transmitter identity alone can produce
+      testable predictions of whole sensorimotor transformations.
+    used_for: "lif.*, stimulation.*, characterisation.*, B1, B2, B3, C3, C6, C9, shuffled_wiring, ENG-LIF-01, DEC-007"
+
+  bargmann2013:
+    citation: Bargmann CI, Marder E (2013). From the connectome to brain function. Nature Methods 10:483-490.
+    doi: 10.1038/nmeth.2451
+    file: model/Bargmann2013_connectome-to-brain-function.pdf
+    access: unverified
+    summary: >
+      A historical perspective asking what is needed, beyond a wiring diagram, to explain what a nervous system
+      does. Drawing on small invertebrate circuits whose connectivity has long been known (the nematode, the
+      crustacean stomatogastric ganglion, molluscan circuits) and on the vertebrate retina, the authors argue that
+      the same wiring can produce different outputs depending on neuronal dynamics, on neuromodulators that
+      reconfigure circuits, and on parallel pathways that can substitute for one another. Connectomes therefore
+      constrain but do not determine function, and electrical synapses and modulatory signals that anatomy misses
+      are often decisive. They suggest using principles learned from small circuits to guide the analysis of large
+      ones, and combining connectivity with physiology and behaviour rather than treating the diagram as the
+      answer.
+    used_for: "H4 (wiring-versus-chemistry framing), B3 (neuromodulators act through G proteins), signs.no_fast_transmission_nts"
+
+  aso2019:
+    citation: >
+      Aso Y, Ray RP, Long X, Bushey D, Cichewicz K, Ngo TT, Sharp B, Christoforou C, Hu A, Lemire AL, Tillberg P,
+      Hirsh J, Litwin-Kumar A, Rubin GM (2019). Nitric oxide acts as a cotransmitter in a subset of dopaminergic
+      neurons to diversify memory dynamics. eLife 8:e49257.
+    doi: 10.7554/eLife.49257
+    file: null
+    access: open
+    summary: >
+      Shows that some dopaminergic neurons of the fly mushroom body release nitric oxide as well as dopamine. Two
+      cell types (PPL1-gamma1pedc and PAM-gamma5/beta'2a) were found through a behavioural phenotype in which
+      memory valence inverts when dopamine signalling is removed. The nitric oxide signal depends on soluble
+      guanylate cyclase in the postsynaptic Kenyon cells, develops more slowly than dopamine's effect and opposes it,
+      shortening memory retention and allowing memories to be updated quickly. The authors also find evidence of
+      a co-transmitter acting like dopamine in PPL1-gamma2alpha'1 and note neuropeptide expression in fly
+      dopaminergic neurons (DH44 in PPL1-gamma1pedc). Checked online (eLife abstract, results and discussion),
+      2026-11-04.
+    used_for: "B3 (fly dopaminergic neurons also release slow co-transmitters: nitric oxide, likely neuropeptides)"
+
+  dahanukar2007:
+    citation: >
+      Dahanukar A, Lei Y-T, Kwon JY, Carlson JR (2007). Two Gr genes underlie sugar reception in Drosophila. Neuron
+      56:503-516.
+    doi: 10.1016/j.neuron.2007.10.024
+    file: null
+    access: open
+    summary: >
+      Records single labellar taste sensilla of the fly against a large panel of sugars and other compounds, at
+      100 mM for most, counting impulses in the 500 ms beginning 200 ms after stimulus onset. Sucrose and maltose give the strongest sugar responses
+      (60 spikes per second or more, L-type sensilla; in the controls of one mutant series sucrose gave about 86
+      and m-alpha-glucoside about 56 spikes per second). Genetic analysis shows that the receptors Gr5a and Gr64a are each required for a complementary
+      subset of sugars, and flies lacking both show no physiological or behavioural response to any sugar tested.
+      One of the two sources Shiu et al. 2024 cite for their 100 Hz sugar calibration point. Checked online (PMC
+      author manuscript, PMC2096712), 2026-11-04.
+    used_for: "characterisation.mn9_reference_rate_hz (measured sugar GRN rates beside Shiu's 100 Hz)"
+
+  karam2020:
+    citation: >
+      Karam CS, Jones SK, Javitch JA (2020). Come Fly with Me: an overview of dopamine receptors in Drosophila
+      melanogaster. Basic & Clinical Pharmacology & Toxicology 126 Suppl 6:56-65.
+    doi: 10.1111/bcpt.13277
+    file: null
+    access: open
+    summary: >
+      Reviews the dopamine receptors of the fruit fly: four have been cloned and characterised, and all are
+      G protein-coupled receptors that signal by activating heterotrimeric G proteins inside the cell rather than
+      by opening an ion channel. No ionotropic (transmitter-gated) dopamine receptor is described. Checked online
+      (PMC author manuscript, PMC6923619), 2026-11-04.
+    used_for: "B3, signs.no_fast_transmission_nts"
+
+  haynes2015:
+    citation: >
+      Haynes PR, Christmann BL, Griffith LC (2015). A single pair of neurons links sleep to memory consolidation in
+      Drosophila melanogaster. eLife 4:e03868.
+    doi: 10.7554/eLife.03868
+    file: null
+    access: open
+    summary: >
+      Shows that the two dorsal paired medial (DPM) neurons, already known to be needed for memory consolidation,
+      promote sleep by inhibiting wake-promoting mushroom body alpha'/beta' neurons. Activating DPM raises chloride
+      in mushroom body neurons without detectable calcium or cAMP changes, and knocking down GABA-A and GABA-B-R3
+      receptors in alpha'/beta' neurons reduces sleep, so DPM acts through GABA, together with serotonin. Checked
+      online (abstract and summaries), 2026-11-04.
+    used_for: "ISS-020 (DPM is GABAergic; MaleCNS predicts dopamine, so B3 silences it)"
+
+  gerstner2014:
+    citation: >
+      Gerstner W, Kistler WM, Naud R, Paninski L (2014). Neuronal Dynamics: From Single Neurons to Networks and
+      Models of Cognition, chapter 1. Cambridge University Press.
+    doi: null
+    file: model/Gerstner2014_neuronal-dynamics-ch1.pdf
+    access: open
+    summary: >
+      The opening chapter of a textbook on neuronal dynamics. It introduces the biological elements a spiking-
+      neuron model needs (neurons, synapses, action potentials, postsynaptic potentials, firing thresholds,
+      refractoriness and adaptation) and then builds the leaky integrate-and-fire model, in which the membrane
+      potential obeys a one-dimensional linear differential equation and a spike is emitted and the potential
+      reset whenever a threshold is crossed. It works through the model's response to constant and time-varying
+      input and its firing-rate behaviour, then discusses the model's limits (no adaptation, no detailed spike
+      shape, no dendritic processing) and what simple integrate-and-fire models can and cannot be expected to
+      capture compared with more detailed descriptions.
+    used_for: "LIF background for the report's methods"
+
+  huang2019:
+    citation: >
+      Huang Y-C, Wang C-T, Su T-S, Kao K-W, Lin Y-J, Chuang C-C, Chiang A-S, Lo C-C (2019). A single-cell level and
+      connectome-derived computational model of the Drosophila brain. Frontiers in Neuroinformatics 12:99.
+    doi: 10.3389/fninf.2018.00099
+    file: null
+    access: open
+    summary: >
+      Builds a whole-brain spiking model of about 20,000 fly neurons from light-microscopy neuron images (FlyCircuit),
+      inferring each neuron's polarity and its connections from morphology, with conductance-based synapses and
+      resting activity. Compared with a network whose connections are shuffled, the reconstructed brain is stabilised
+      by short-term synaptic depression, while the shuffled one falls into seizure-like hyperactivity, defined as the
+      whole-brain mean firing rate surging above 1 Hz and never recovering; the reconstructed brain also shows more
+      diverse firing patterns.
+    used_for: "characterisation.ignition_mean_rate_hz (borrowed definition of runaway activity), C6"
+
+  pugliese2025:
+    citation: >
+      Pugliese SM, Chou GM, Abe ETT, Turcu D, Lancaster JK, Tuthill JC, Brunton BW (2025). Connectome simulations
+      identify a central pattern generator circuit for fly walking. bioRxiv.
+    doi: 10.1101/2025.09.12.675944
+    file: null
+    access: preprint
+    summary: >
+      Simulates the leg motor network of the male and female nerve-cord connectomes as firing-rate models whose
+      unmeasured cell parameters are drawn at random for each of many replicates rather than tuned. Screening
+      descending neurons finds the walking command neuron DNg100 and DNb08 as drivers of rhythmic leg activity,
+      and pruning the network leaves a three-interneuron rhythm generator (one inhibitory, two excitatory) that is
+      sufficient for leg rhythms; one prediction is confirmed with optogenetics. A spiking check reruns the circuit
+      as Shiu et al.'s leaky integrate-and-fire model with the published 0.275 mV weight, unscaled, on the
+      FIB-SEM MANC data.
+    used_for: "DEC-011 (a published unscaled use of Shiu's weight on FIB-SEM data, MANC; the 0.275 mV comparison)"
+
+  lappalainen2024:
+    citation: >
+      Lappalainen JK, Tschopp FD, Prakhya S, McGill M, Nern A, Shinomiya K, Takemura S, Gruntman E, Macke JH,
+      Turaga SC (2024). Connectome-constrained networks predict neural activity across the fly visual system.
+      Nature 634:1132-1140.
+    doi: 10.1038/s41586-024-07939-3
+    file: model/Lappalainen2024_connectome-constrained-visual-networks.pdf
+    access: open
+    summary: >
+      Builds a graded (threshold-linear) model of the fly's motion pathways: 64 optic-lobe cell types from the
+      photoreceptors to the T4 and T5 motion detectors, tiled over a hexagonal eye of 721 columns about 5.8 degrees
+      apart, with wiring from two electron-microscopy volumes. Single-neuron and synapse parameters are unknown and are
+      fitted by deep learning so that the network reports optic flow in greyscale video; activity is in arbitrary
+      units. An ensemble of 50 such models, the best ten by task error, predicts known response properties across 26
+      experimental studies, and the approach works best when connectivity is sparse. Released as the flyvis package.
+    used_for: "vision extension research (flyvis hybrid); not yet in the spec"
+
+  # --- connectome ----------------------------------------------------------------------------------------------
+  berg2026:
+    ref: 2
+    citation: >
+      Berg S, Beckett IR, Costa M, Schlegel P, et al., Hess HF, Rubin GM, Jefferis GSXE (2026). Sexual dimorphism in
+      the complete Drosophila male central nervous system connectome. Cell 189:5504-5526.
+    doi: 10.1016/j.cell.2026.08.015
+    file: connectome/Berg2026_male-cns-connectome.pdf
+    access: open
+    summary: >
+      Presents the first complete connectome of a male fly's whole central nervous system (MaleCNS v1.0): brain,
+      optic lobes and ventral nerve cord, about 166,700 neurons reconstructed from focused-ion-beam electron
+      microscopy, fully proofread, grouped into thousands of cell types, annotated with predicted transmitters and
+      with fruitless and doublesex expression, and matched type by type to the female FlyWire brain. Because the
+      brain and nerve cord are in one dataset, sensory-to-motor pathways can be traced end to end. Comparing the
+      sexes at synaptic resolution, most types are shared and wired alike; sex-specific and dimorphic neurons
+      concentrate in higher integrative centres, while sensory and motor peripheries are largely the same, and
+      male-specific connections cluster in hotspots that can reroute sensory signals into opposing behaviours.
+      Analyses of visual, auditory, olfactory and taste pathways reveal common organising principles. Its STAR
+      Methods align male to female edge weights with a single factor of 0.79, computed against FlyWire's newer
+      synapse predictions.
+    used_for: "signs.rule, signs.consensus_excitatory_nts, signs.min_synapse_confidence (precision/recall at the 0.5 cutoff), inclusion.neuron_rule, B1, C1, C6, populations.yaml (song DNs, P1, mAL)"
+
+  berg2025:
+    citation: >
+      Berg S, Beckett IR, Costa M, Schlegel P, et al. (2025). Sexual dimorphism in the complete connectome of the
+      Drosophila male central nervous system. bioRxiv, posted 2025-10-30.
+    doi: 10.1101/2025.10.09.680999
+    file: connectome/Berg2025_male-cns-connectome-preprint.pdf
+    access: preprint
+    summary: >
+      The bioRxiv preprint of berg2026, describing the same male CNS connectome (166,691 neurons, 11,691 types,
+      with fruitless/doublesex annotations) and the same first synapse-level comparison of male and female brains,
+      reported here as 7,205 isomorphic, 114 dimorphic, 262 male-specific and 69 female-specific types. Dimorphic
+      and sex-specific neurons sit mainly in higher brain centres and form circuit switches that send the same
+      sensory input to antagonistic behaviours. Its weight-alignment step uses the same type-matched edge
+      selection as the published version but without the outlier removal added later, giving a male-to-female
+      factor of 0.581 against FlyWire's new synapse predictions; this is the value the MaleCNS website still
+      shows.
+    used_for: "C6, DEC-007 (provenance of 0.581), signs.min_synapse_confidence (Fig. S9e: published synapses filtered at confidence 0.5)"
+
+  scheffer2025:
+    citation: Scheffer LK (2025). Synapse detection efficiency in EM Drosophila connectomics. bioRxiv.
+    doi: 10.1101/2025.10.16.682869
+    file: connectome/Scheffer2025_synapse-detection-efficiency.pdf
+    access: preprint
+    summary: >
+      Asks how much of the difference in synapse counts between fly connectomes comes from how the samples were
+      prepared and imaged rather than from biology. It compares raw synapse detections in the major
+      reconstructions (FAFB with its original and new synapse sets, the male CNS, the hemibrain, MANC, FANC and
+      BANC), corrects each with its published detection recall and precision to estimate the synapses a skilled
+      human would see, and compares those estimates over brain regions that both samples contain. In nearly every
+      case where a region was reconstructed both ways, isotropic FIB-SEM data (male CNS, hemibrain, MANC) show
+      more synapses than serial-section TEM data (FAFB), typically by more than 40%; sexual dimorphism and sample
+      preparation do not account for the gap, and the missed synapses appear to be a random subset, so datasets
+      differ by a roughly constant scale factor. The male CNS shows 1.26 times as many visible synapses as FAFB in
+      shared regions.
+    used_for: "C6 (factor 0.543 against Shiu's table; corroborates our 0.579), DEC-007"
+
+  schlegel2024:
+    citation: >
+      Schlegel P, Yin Y, Bates AS, Dorkenwald S, Eichler K, Brooks P, Han DS, Gkantia M, Dos Santos M, Munnelly EJ,
+      et al., FlyWire Consortium, Jefferis GSXE (2024). Whole-brain annotation and multi-connectome cell typing of
+      Drosophila. Nature 634:139-152.
+    doi: 10.1038/s41586-024-07686-5
+    file: null
+    access: open
+    summary: >
+      Annotates every neuron of the FlyWire whole-brain connectome of an adult female fly with a hierarchy of
+      labels (flow, superclass, class, cell type), hemilineage, soma or nerve-entry side and predicted transmitter,
+      and matches cell types across FlyWire and the hemibrain, defining types that hold up across connectomes.
+      Comparing the two brains and the two hemispheres shows that cell counts and connections are largely
+      stereotyped, with variability that sets how far a single connectome can be trusted. Its public annotation
+      table, later extended with Berg et al.'s male-to-female matching (the dimorphism column), is the cell-type
+      reference for Shiu et al.'s FlyWire table.
+    used_for: "C6, ISS-008 (cell types and dimorphism of the FlyWire neurons in scripts/c2/synapse_ratio.py)"
+
+  engert2022:
+    citation: >
+      Engert S, Sterne GR, Bock DD, Scott K (2022). Drosophila gustatory projections are segregated by taste modality
+      and connectivity. eLife 11:e78110.
+    doi: 10.7554/eLife.78110
+    file: null
+    access: open
+    summary: >
+      Reconstructs the taste receptor neurons entering the fly brain from the proboscis in the FAFB electron
+      microscopy volume and groups them by shape and connectivity. Matching each group to light-microscopy images of
+      known receptor neuron classes assigns taste modalities (bitter, sugar, water, low salt), though the authors
+      call the sugar and water assignments tentative because those groups look alike. Neurons of one modality
+      connect mostly to each other and to shared partners, so taste categories stay separate at the first relay.
+      The reconstruction is more complete on one side of the brain than the other.
+    used_for: "C6 (the sugar taste neurons behind Shiu et al.'s MN9 calibration; caveat on their identity)"
+
+  tastekin2026:
+    citation: >
+      Tastekin I, de Haan Vicente I, Beresford RJ, Morris BJ, Beckett I, Schlegel P, Costa M, Jefferis GSXE,
+      Ribeiro C (2026). The complete gustatory connectome of adult Drosophila reveals how taste guides feeding,
+      foraging, and social behavior. Cell 189:5527-5551.
+    doi: 10.1016/j.cell.2026.08.016
+    file: connectome/Tastekin2026_gustatory-connectome.pdf
+    access: paywalled
+    summary: >
+      Maps the entire gustatory system of the adult fly at synaptic resolution across the brain, the neck
+      connective and the ventral nerve cord, using the male CNS, MANC and FlyWire datasets, together with the
+      complete set of feeding motor neurons. Taste neurons from the mouthparts, legs, wings and pharynx are
+      classified into types and linked to receptors and likely tastants. Neurons of the same valence from
+      different body parts converge on shared downstream circuits, and layered pathways connect taste to feeding
+      motor programmes, foraging decisions, neuroendocrine output and social behaviour, including courtship. The
+      supplementary tables list each taste neuron's type and subtype in each dataset, which this study uses to
+      identify the leg pheromone neurons.
+    used_for: "C1 (F cells LgLG1b/5/8, M cells LgLG1a/6/7, Gr32a LgAG1), populations.yaml taste groups, files.tastekin2026_grns; C6, DEC-011 (ran Shiu's model on MaleCNS at 0.275 mV unscaled; Fig. S17 MN9 at 200 Hz LB3)"
+
+  sturner2025:
+    citation: >
+      Stürner T, Brooks P, et al., Eichler K, Jefferis GSXE (2025). Comparative connectomics of Drosophila
+      descending and ascending neurons. Nature 643:158-172.
+    doi: 10.1038/s41586-025-08925-z
+    file: null
+    access: open
+    summary: >
+      Matches the neurons that cross the neck connective (descending and ascending) across three EM datasets, both
+      sides and both sexes (FAFB/FlyWire, the male nerve cord MANC and a female nerve cord), and classifies every
+      ascending population. Among the sexually dimorphic ascending neurons it identifies the MANC type AN09B017 as a
+      match for the fru-expressing vAB3 neurons that carry foreleg contact-pheromone signals to P1, and notes that
+      AN09B017 and AN05B035 interconnect the T1 leg sensory area. It records no receptor data and names the sign of
+      glutamatergic synapses as an open gap. Free copy: PMC12222017 (not held locally; text supplied).
+    used_for: "C5a, DEC-044 (the whole AN09B017 type read as vAB3; population an09b017)"
+
+  nern2025:
+    citation: >
+      Nern A, Loesche F, Takemura S, Burnett LE, Dreher M, et al., Rubin GM, Reiser MB (2025). Connectome-driven
+      neural inventory of a complete visual system. Nature 641:1225-1237.
+    doi: 10.1038/s41586-025-08746-0
+    file: connectome/Nern2025_visual-system-inventory.pdf
+    access: open
+    summary: >
+      Reconstructs the right optic lobe of a male fly with focused-ion-beam electron microscopy and builds a
+      comprehensive inventory of its visual neurons. A computational framework quantifies each neuron's shape
+      across the retinotopic map, and combining anatomy with connectivity, predicted transmitters and expert
+      review classifies about 53,000 neurons into 732 types, roughly half newly named. The paper relates neuron
+      shapes to spatial vision, describes each type systematically and releases a matched collection of genetic
+      driver lines, providing a foundation for studying how parallel visual features such as colour, form and
+      motion are computed.
+    used_for: "B1 decision D2 (R8 photoreceptors co-express acetylcholine markers), signs.min_synapse_confidence (neuPrint default 0.5, same EM volume), B3 (Mi15 co-expresses dopamine and acetylcholine markers)"
+
+  yang2024:
+    ref: 37
+    citation: >
+      Yang HH, Brezovec BE, Serratosa Capdevila L, Vanderbeck QX, Adachi A, Mann RS, Wilson RI (2024). Fine-grained
+      descending control of steering in walking Drosophila. Cell 187:6290-6308.
+    doi: 10.1016/j.cell.2024.08.033
+    file: connectome/Yang2024_steering-descending-control.xml
+    access: open
+    summary: >
+      Investigates how descending neurons from the brain steer walking. Recording and manipulating identified
+      descending neurons in walking flies, the authors find that several types contribute to turning in graded,
+      complementary ways: some (such as DNa02 and DNg13) causally drive turns, others correlate with them, and
+      different neurons act on different legs and timescales. Steering therefore arises from fine-grained,
+      distributed control by a small population of descending neurons rather than from a single command cell, and
+      connectome analysis shows how these neurons are wired to premotor circuits in the nerve cord.
+    used_for: "populations.yaml steering DNs (pursuit)"
+
+  perisse2016:
+    ref: 13
+    citation: >
+      Perisse E, Owald D, Barnstedt O, Talbot CB, Huetteroth W, Waddell S (2016). Aversive learning and appetitive
+      motivation toggle feed-forward inhibition in the Drosophila mushroom body. Neuron 90:1086-1099.
+    doi: 10.1016/j.neuron.2016.04.034
+    file: null
+    access: unverified
+    summary: >
+      Studies two mushroom-body output pathways (the M4 and M6 neurons, MBON-beta'2mp and MBON-gamma5beta'2a) that
+      drive approach and avoidance. These outputs are regulated by feed-forward GABAergic inhibition from another
+      output neuron; aversive learning and the animal's hunger state change the balance of this inhibition, so the
+      same circuit both stores the memory and adjusts how strongly it is expressed according to motivation.
+    used_for: "populations.yaml MBON M4/M6 (courtship-learning loop; future work H6)"
+
+  # --- courtship -----------------------------------------------------------------------------------------------
+  zhang2016:
+    citation: >
+      Zhang SX, Rogulja D, Crickmore MA (2016). Dopaminergic circuitry underlying mating drive. Neuron 91:168-181.
+    doi: 10.1016/j.neuron.2016.05.020
+    file: null
+    access: paywalled
+    summary: >
+      Shows that a male fly's drive to mate falls with each copulation, temporarily and cumulatively, as his
+      reproductive capacity is used up, and that the activity of dopamine neurons in the anterior superior medial
+      protocerebrum falls in step, acting as a neural correlate of mating drive. The dopamine signal reaches the P1
+      courtship neurons through the DopR2 receptor; P1 combines it with sensory information about females and drives
+      the motor centres that start and sustain courtship. (Read from the abstract only.)
+    used_for: "DEC-012 (naive males have dopamine drive, mated males less; the baseline without dopamine), C4"
+
+  kurtovic2007:
+    citation: >
+      Kurtovic A, Widmer A, Dickson BJ (2007). A single class of olfactory neurons mediates behavioural responses to
+      a Drosophila sex pheromone. Nature 446:542-546.
+    doi: 10.1038/nature05672
+    file: courtship/Kurtovic2007_or67d-cva.pdf
+    access: paywalled
+    summary: >
+      Shows that responses to the male pheromone 11-cis-vaccenyl acetate (cVA) depend on a single class of
+      olfactory neurons expressing the receptor Or67d. Males lacking Or67d court other males about three times
+      more than normal while courting virgin females normally, and mutant females are less receptive to males, so
+      one neuron class carries cVA's effects in both sexes. When Or67d is replaced by a moth pheromone receptor,
+      the moth pheromone triggers the same behaviours, showing that the identity of the neuron class and its
+      central connections, not the receptor, determines what the cue means behaviourally.
+    used_for: "C1 (Or67d ORNs, DA1), profiles.mated_female, profiles.male, H0 test set T2, C9; profiles.or67d_female and CAL-OR67D-FEMALE (Fig. 4c: Or67d ORN activation alone suppresses courtship of virgins), CAL-MATED second source (Fig. 3: cVA on virgins), C2c"
+
+  taisz2023:
+    citation: >
+      Taisz I, Dona E, Munch D, Bailey SN, Morris BJ, Meechan KI, Stevens KM, Varela-Martinez I, Gkantia M,
+      Schlegel P, Ribeiro C, Jefferis GSXE, Galili DS (2023). Generating parallel representations of position and
+      identity in the olfactory system. Cell 186:2556-2573.
+    doi: 10.1016/j.cell.2023.04.038
+    file: null
+    access: open
+    summary: >
+      Traces the cVA pathway from the DA1 glomerulus through two projection-neuron types (lPNs and lvPNs) using
+      connectomics, imaging and behaviour: lPNs encode the angular position of another male, and the next layer
+      splits cVA processing into separate qualitative and positional streams. Optogenetic activation of either DA1
+      PN type in males lowers courtship toward females (Fig. 1H). Checked online (PMC10403364), 2026-11-05.
+    used_for: "profiles.or67d_female, CAL-OR67D-FEMALE, C2c (activating the Or67d pathway's DA1 PNs lowers courtship of females)"
+
+  ejima2007:
+    citation: >
+      Ejima A, Smith BPC, Lucas C, van der Goes van Naters W, Miller CJ, Carlson JR, Levine JD, Griffith LC (2007).
+      Generalization of courtship learning in Drosophila is mediated by cis-vaccenyl acetate. Current Biology
+      17:599-605.
+    doi: 10.1016/j.cub.2007.01.053
+    file: null
+    access: open
+    summary: >
+      Shows that cVA transferred at mating makes males trained on mated females suppress courtship toward all
+      females. Volatile cVA also lowers naive males' initial courtship of mature virgins, and silencing Or65a, not
+      Or67d, neurons abolishes that effect (Fig. 4A); a mated female carries about 9 ng of cVA 24 h after mating.
+      Checked online (PMC1913718), 2026-11-05.
+    used_for: "C2c (limit: the naive cVA effect runs through Or65a in this study; the model drives Or67d only)"
+
+  miyamoto2008:
+    citation: Miyamoto T, Amrein H (2008). Suppression of male courtship by a Drosophila pheromone receptor. Nature Neuroscience 11:874-876.
+    doi: 10.1038/nn.2161
+    file: courtship/Miyamoto2008_gr32a.pdf
+    access: paywalled
+    summary: >
+      Identifies the gustatory receptor Gr32a as a detector of an inhibitory pheromone that suppresses male-male
+      courtship. Males without Gr32a, or with Gr32a-expressing taste neurons killed, court other males and mated
+      females more vigorously, including wing vibration (song) and attempted copulation, while courting virgin
+      females as usual, so they lose the ability to tell virgin from mated females. Restoring Gr32a rescues the
+      behaviour. Contact chemosensation through Gr32a therefore supplies an inhibitory signal that keeps males
+      from courting inappropriate partners.
+    used_for: "C1 (Gr32a, LgAG1), profiles.male, H0 test set T3 and T4, C9"
+
+  zhang2018:
+    citation: >
+      Zhang SX, Miner LE, Boutros CL, Rogulja D, Crickmore MA (2018). Motivation, perception, and chance converge to
+      make a binary decision. Neuron 99:376-388.
+    doi: 10.1016/j.neuron.2018.06.014
+    file: courtship/Zhang2018_motivation-perception-chance.pdf
+    access: open
+    summary: >
+      Breaks courtship initiation into discrete decisions made at each foreleg tap on a female. The probability of
+      starting to court per tap is constant within a state, so initiation behaves like repeated coin flips whose
+      odds are set by motivation: about 44% per tap in naive males, falling sharply after mating-induced satiety
+      or toward mated females. Each tap excites the P1 courtship neurons and simultaneously inhibits them through
+      GABAergic mAL neurons. Dopamine, signalling through the DopR2 receptor on P1, sets the odds by making P1
+      less sensitive to that inhibition: knocking down P1's pHCl inhibitory receptor raises initiation to about
+      88%, removing DopR2 lowers it to about 4%, and silencing mAL raises it. Dopamine also sustains P1's
+      recurrent excitation once courtship starts. Motivation, perception and chance thus combine at a single node
+      to make a binary choice.
+    used_for: "B3 (dopamine alone does not excite P1, Fig. S4H-I), C2 (tap protocol), C3 (fallback target 44.2%), C4 (dopamine gain targets), C9 (mAL lesion), COND-DA-01, H4, ISS-017 (initiation = orient, track, unilateral wing extension, within 1 s of a tap)"
+
+  clowney2015:
+    citation: >
+      Clowney EJ, Iguchi S, Bussell JJ, Scheer E, Ruta V (2015). Multimodal chemosensory circuits controlling male
+      courtship in Drosophila. Neuron 87:1036-1049.
+    doi: 10.1016/j.neuron.2015.07.025
+    file: courtship/Clowney2015_multimodal-chemosensory-circuits.pdf
+    access: open
+    summary: >
+      Images P1 neuron activity in tethered males as they tap different partners. P1 responds strongly to virgin
+      females and weakly to males or mated females, mirroring courtship choices. Female contact cues excite P1
+      through ascending vAB3 neurons, while male cues, including cVA sensed by olfactory neurons and contact
+      pheromones sensed by ppk23 neurons, recruit inhibitory mAL and vPN1 neurons that suppress P1. P1 thus
+      integrates opposing excitatory and inhibitory chemosensory streams, and the balance between them, rather
+      than a single cue, determines whether the male courts.
+    used_for: "C5 (vAB3 excites P1), F2 (P1 response by partner), F7, tap-timing support (Fig. S4), C9b and DEC-045 (Fig. 5D-F antennaectomy; Fig. 1G-I and 6G P1 checks)"
+
+  kallman2015:
+    citation: Kallman BR, Kim H, Scott K (2015). Excitation and inhibition onto central courtship neurons biases Drosophila mate choice. eLife 4:e11188.
+    doi: 10.7554/eLife.11188
+    file: courtship/Kallman2015_excitation-inhibition-p1.pdf
+    access: open
+    summary: >
+      Distinguishes two classes of foreleg pheromone-sensing neurons: F cells, which detect female pheromones, use
+      glutamate and promote courtship, and M cells, which detect male cues. Both reach the P1 courtship neurons
+      through neurons in the ventral nerve cord, and both also activate GABAergic mAL neurons that inhibit P1.
+      Silencing mAL, or reducing GABA receptor function in P1, causes males to court other males, showing that
+      inhibition is needed to reject male partners. Mate choice therefore depends on the balance of excitation and
+      inhibition converging on P1.
+    used_for: "C1 (F/M cells), C5 (F cells excitatory despite glutamate; ISS-003), D3 (mAL), C9 (mAL lesion), DEC-045 (Fig. 2B P1 checks)"
+
+  ruta2010:
+    citation: >
+      Ruta V, Datta SR, Vasconcelos ML, Freeland J, Looger LL, Axel R (2010). A dimorphic pheromone circuit in
+      Drosophila from sensory input to descending output. Nature 468:686-690.
+    doi: 10.1038/nature09554
+    file: courtship/Ruta2010_dimorphic-pheromone-circuit.pdf
+    access: unverified
+    summary: >
+      Traces the male cVA circuit with photoactivatable GFP, electrophysiology and microlesions. DA1 projection
+      neurons excite four fru+ lateral horn clusters: male-specific DC1 and DC2, GABAergic LC1 (dimorphic) and LC2.
+      DC1 responds selectively to cVA and excites DN1, a male-specific descending neuron to the thoracic ganglia;
+      cVA on the antenna brings DN1 near or past threshold, and lesioning DC1 cuts DN1's response to DA1 by over
+      70%. The circuit is minimally four neurons and three synapses. The behaviour DN1 drives is not identified.
+    used_for: "ISS-011 (cVA route to descending output; DN1 = DNp13 by MaleCNS synonym)"
+
+  laturney2016:
+    citation: >
+      Laturney M, Billeter J-C (2016). Drosophila melanogaster females restore their attractiveness after mating by
+      removing male anti-aphrodisiac pheromones. Nature Communications 7:12322.
+    doi: 10.1038/ncomms12322
+    file: courtship/Laturney2016_mated-female-attractiveness.pdf
+    access: open
+    summary: >
+      Measures the male pheromones a female carries after mating: about 400 ng cVA inside her and about 25 ng on her
+      body two hours after mating, most of it removed when she ejects the mating plug. Ejection restores her
+      attractiveness; cVA or 7-tricosene alone did not lower attractiveness, the two together did. Silencing Or67d or
+      Gr32a in males changes how they court mated females, Or65a silencing does not (Fig. 4).
+    used_for: "Fix-day Task 3 (mated overshoot, stated limit): doses and receptors behind profiles.mated_female"
+
+  krstic2009:
+    citation: >
+      Krstic D, Boll W, Noll M (2009). Sensory integration regulating male courtship behavior in Drosophila. PLoS ONE
+      4:e4457.
+    doi: 10.1371/journal.pone.0004457
+    file: courtship/Krstic2009_sensory-integration-courtship.pdf
+    access: open
+    summary: >
+      Varies the sensory inputs of naive males in single-choice courtship tests and derives a logic for how they
+      combine. In daylight, Or67d mutant males do not court intact males more than wild type (Fig. S2A); the small
+      rise in the dark is not rescued, and the authors attribute Kurtovic 2007's threefold rise to chamber size and
+      genetic background.
+    used_for: "TEST-OR67D-MALE (the fly result is contested; Fix-day Task 2, stated limit)"
+
+  wang2011:
+    citation: >
+      Wang L, Han X, Mehren J, Hiroi M, Billeter J-C, Miyamoto T, Amrein H, Levine JD, Anderson DJ (2011).
+      Hierarchical chemosensory regulation of male-male social interactions in Drosophila. Nature Neuroscience
+      14:757-762.
+    doi: 10.1038/nn.2800
+    file: courtship/Wang2011_male-male-chemosensory-hierarchy.pdf
+    access: open
+    summary: >
+      Shows that the male cuticular hydrocarbon 7-tricosene, sensed through Gr32a, both promotes aggression and
+      suppresses male-male courtship by independent routes, and that cVA's aggression-promoting effect needs it. The
+      raised courtship of males stripped of their hydrocarbons needs Or47b, yet Or47b mutants court virgin females
+      normally (Fig. 4g-h). Cites Krstic et al. 2009 as failing to replicate the Or67d mutants' raised male-male
+      courtship, and notes that applied cVA does not reduce it. (Library PDF: HHMI author manuscript.)
+    used_for: "Fix-day Task 2 (Or67d loss in males, stated limit); Gr32a in profiles.male; ISS-024 (Or47b)"
+
+  koganezawa2010:
+    citation: >
+      Koganezawa M, Haba D, Matsuo T, Yamamoto D (2010). The shaping of male courtship posture by lateralized
+      gustatory inputs to male-specific interneurons. Current Biology 20:1-8.
+    doi: 10.1016/j.cub.2009.11.038
+    file: courtship/Koganezawa2010_gr32a-courtship-posture.pdf
+    access: unverified
+    summary: >
+      Males without Gr32a input, or without the foreleg tarsus, often extend both wings at once instead of one; the
+      foreleg Gr32a neurons end on the male-specific mAL interneurons in the subesophageal ganglion. So a gustatory
+      pheromone input shapes the song posture. Silencing Gr32a neurons also lowers the courtship index towards
+      females in a large chamber, but not in a small one (Fig. 1A, Fig. S1A). In a mosaic screen of fru clusters,
+      two-wing extension goes with mAL inactivation (Fig. 5).
+    used_for: "Fix-day Task 4 (male song beside P1, ISS-011): a documented Gr32a -> mAL route to the wing pattern"
+
+  laughlin2008:
+    citation: >
+      Laughlin JD, Ha TS, Jones DNM, Smith DP (2008). Activation of pheromone-sensitive neurons is mediated by
+      conformational activation of pheromone-binding protein. Cell 133:1255-1265.
+    doi: 10.1016/j.cell.2008.04.046
+    file: olfaction/Laughlin2008_lush-pheromone-activation.pdf
+    access: open
+    summary: >
+      Shows that cVA activates T1 (Or67d) neurons through a shape change of the binding protein LUSH. Fig. 1C
+      records T1 sensilla of virgin females while a live male is moved closer: firing rises above 5 spikes/s within
+      1 cm and inversely with distance up to ~50 spikes/s at 0.1 mm; 5-50 spikes/s "probably represent" the cVA
+      levels of single-fly interactions (0.03-10% cVA on their apparatus). Checked in the library PDF (author
+      manuscript, PMC4397981), 2026-11-24; figure points not read.
+    used_for: "courtship.cva_rate_sweep_hz (top), courtship.pre_tap_rate_hz (DEC-035)"
+  kohl2013:
+    citation: >
+      Kohl J, Ostrovsky AD, Frechter S, Jefferis GSXE (2013). A bidirectional circuit switch reroutes pheromone
+      signals in male and female brains. Cell 155:1610-1623.
+    doi: 10.1016/j.cell.2013.11.025
+    file: null
+    access: open
+    summary: >
+      Whole-cell recordings of fru+ lateral horn neurons downstream of the cVA glomerulus DA1. Male aSP-f neurons
+      (= Ruta 2010's DC1; 23.2 per side) receive DA1 input and respond selectively to cVA: 8/20 neurons in control
+      males responded, range 4-36 Hz; female aSP-g neurons respond instead. Fruitless reroutes the input by dendrite
+      position. Table 1 also counts aSP-k (29.2 per side) and Ruta's LC1 (25.8 per side). Checked online (Europe PMC
+      full text, PMC3898676), 2026-11-18; not in the library.
+    used_for: "courtship.cva_dc1_ceiling_hz (DEC-035 step 0b)"
+  vonphilipsborn2011:
+    citation: >
+      von Philipsborn AC, Liu T, Yu JY, Masser C, Bidaye SS, Dickson BJ (2011). Neuronal control of Drosophila
+      courtship song. Neuron 69:509-522.
+    doi: 10.1016/j.neuron.2011.01.011
+    file: courtship/vonPhilipsborn2011_courtship-song-control.pdf
+    access: unverified
+    summary: >
+      Identifies the fruitless-expressing neurons that trigger and pattern courtship song. Thermogenetic
+      activation of small neuron sets, combined with stochastic labelling, shows that P1 neurons and the
+      descending pIP10 neuron in the brain mediate the decision to sing, while thoracic neurons dPR1, vPR6 and
+      vMS11 form a pattern generator that sets the timing and shape of song pulses. Activating P1 or pIP10 makes
+      isolated males sing; silencing the brain neuron set that includes P1 with tetanus toxin makes males paired
+      with females sing less and copulate less. pIP10 links the brain's decision to the thoracic song circuits,
+      and sex differences in these neurons may explain why only males sing.
+    used_for: "C3 (song readout pIP10), C9 (P1 lesion), positive control, ISS-007 (closed), RES-P1-LESION and CHK-ZHANG-6I (Fig. 2C; DEC-036)"
+
+  rubin2025:
+    citation: Rubin GM, et al. (2025). Networks of sexually dimorphic neurons that regulate social behaviors in Drosophila. bioRxiv.
+    doi: 10.1101/2025.10.21.683766
+    file: courtship/Rubin2025_dimorphic-networks-p1-preprint.pdf
+    access: preprint
+    summary: >
+      Characterises the pC1 neuron lineage in the male connectome (about 78 cells per hemisphere in 48 types,
+      including 44 male-specific P1 types) and builds genetic driver lines for most of them. Activating individual
+      types shows that they have distinct roles: particular P1 types promote courtship song, others produce
+      persistent song followed by aggression, and none fully reproduces the song neuron pIP10. Connectome analysis
+      shows that P1 and pC1x neurons form an interconnected network with mAL, aSP-a and other sexually dimorphic
+      neurons, through which social cues and internal states are combined to choose between courtship and
+      aggression.
+    used_for: "populations.p1 (all 44 P1 types), ISS-002, song-promoting P1 types"
+
+  rubin2026:
+    citation: >
+      Rubin GM, Managan CM, Dreher M, et al., Branson K, Schretter CE, Otopalik AG (2026). Networks of sexually
+      dimorphic neurons that regulate social behaviors in Drosophila. Current Biology 36:4697-4716.
+    doi: 10.1016/j.cub.2026.08.013
+    file: courtship/Rubin2026_dimorphic-networks.pdf
+    access: open
+    summary: >
+      The published version of rubin2025. Maps the pC1/pC1x types' sensory inputs and descending outputs in the male
+      connectome: the female-pheromone ascending neurons (AN09B017, vAB3) give their strongest input to pC1_3, and
+      cVA reaches pC1 types through LC1 and aSP-f neurons. Optogenetic activation of single driver lines shows that
+      pC1_13 and pC1_14 are necessary and sufficient for pulse song, pC1_15 and pC1_16 stop song, and P1a (pC1_4a, 4b,
+      12b) gives persistent song (Fig. 5). Chemical-synapse weight propagation from pC1 types to the song premotor
+      neurons failed to explain more than a dozen lines with song phenotypes; the authors suggest gap junctions or
+      neuromodulation, which the connectome does not record. Supplement (courtship/Rubin2026_supplements/): Fig. S5D
+      gives isolated-male activation results for 33 pC1/pC1x lines (evoked pulses and sine, during and after the LED,
+      significance at the highest or at several LED powers); Tables S1-S2 give each type's top 100 inputs and outputs
+      as percent of synapses.
+    used_for: "ISS-001, ISS-011 (vAB3 onto pC1_3; pC1_3 barely reaches the song neurons), pC1 type song phenotypes, population p1a (P1a = pC1_4a, 4b, 12b; DEC-043, C10c)"
+
+  toda2012:
+    citation: Toda H, Zhao X, Dickson BJ (2012). The Drosophila female aphrodisiac pheromone activates ppk23+ sensory neurons to elicit male courtship behavior. Cell Reports 1:599-607.
+    doi: 10.1016/j.celrep.2012.05.007
+    file: courtship/Toda2012_female-pheromone-ppk23.pdf
+    access: open
+    summary: >
+      Shows that the female aphrodisiac pheromone 7,11-heptacosadiene (7,11-HD) activates ppk23-expressing
+      gustatory neurons on the male's forelegs. Recordings show that 7,11-HD drives these neurons to fire at high
+      frequency (about 60 Hz on average) on contact. Activating ppk23 neurons promotes courtship, even toward
+      males, and silencing them impairs courtship of females, so these leg neurons are the entry point for the
+      female pheromone signal that sexually arouses males.
+    used_for: "C1 (F cells), courtship.f_cell_rate_hz (59.6 +/- 21.6 Hz SEM, Fig. 2F-G), courtship.m_cell_rate_hz (same rate, borrowed; DEC-041), F6"
+
+  lin2016:
+    citation: Lin HH, et al. (2016). Hormonal modulation of pheromone detection enhances male courtship success. Neuron 90:1272-1285.
+    doi: 10.1016/j.neuron.2016.05.004
+    file: null
+    access: open
+    summary: >
+      Finds that palmitoleic acid, a fatty acid on both males and females (similar cuticular profiles, Fig. S3C),
+      activates Or47b olfactory neurons (at4A), and that perfuming the chamber with it raises copulation in wild-type
+      but not Or47b-mutant males. Or47b neurons grow more sensitive with male age under juvenile hormone, which gives
+      older males their competitive copulation advantage. Rates are given only in plots (Fig. 6E). Read on PMC
+      (verbatim to the Fig. 6 section), 2026-11-24.
+    used_for: "ISS-024 (Or47b stated as a limit: the cue is on both sexes and its documented effect is copulation success, not the choice to court)"
+
+  dweck2015:
+    citation: Dweck HKM, et al. (2015). Pheromones mediating copulation and attraction in Drosophila. PNAS 112:E2829-E2835.
+    doi: 10.1073/pnas.1504527112
+    file: null
+    access: open
+    summary: >
+      Shows that methyl laurate is the only fly-produced ligand of Or47b (at4A) neurons, about 100 pg per fly, and
+      that coating females with it raises males' copulation attempts and success, while other steps of courtship are
+      unchanged (Fig. S4). A separate receptor, Or88a, mediates short-range attraction to the methyl esters in both
+      sexes, apart from sexual behaviour. Dose-response curves are plots only (Fig. 1E). Read on PMC (text), 2026-11-24.
+    used_for: "ISS-024 (Or47b stated as a limit, with lin2016)"
+
+  lacaille2007:
+    citation: Lacaille F, Hiroi M, Twele R, Inoshita T, Umemoto D, et al. (2007). An inhibitory sex pheromone tastes bitter for Drosophila males. PLoS ONE 2:e661.
+    doi: 10.1371/journal.pone.0000661
+    file: courtship/Lacaille2007_inhibitory-pheromone-bitter.pdf
+    access: open
+    summary: >
+      Examines how males detect 7-tricosene (7-T), a cuticular hydrocarbon carried by males that suppresses
+      courtship between males. 7-T activates bitter-sensing gustatory neurons, whose firing increases with its
+      concentration, and males whose bitter detection is impaired court other males more. The inhibitory male
+      pheromone is therefore sensed like a bitter taste, linking aversive taste pathways to the suppression of
+      male-male courtship.
+    used_for: "C1 (male cue 7-T), courtship.gr32a_rate_sweep_hz (Fig. 3E L2 spikes per 2 s at 10^-12 and 10^-8 M; DEC-041, evidence C2a), C2b (7-T is a male cuticular hydrocarbon)"
+
+  hoopfer2015:
+    citation: Hoopfer ED, Jung Y, Inagaki HK, Rubin GM, Anderson DJ (2015). P1 interneurons promote a persistent internal state that enhances inter-male aggression in Drosophila. eLife 4:e11346.
+    doi: 10.7554/eLife.11346
+    file: courtship/Hoopfer2015_p1-persistent-state.pdf
+    access: open
+    summary: >
+      Shows that P1 neurons, known as courtship-promoting cells, also promote aggression between males. Brief
+      optogenetic activation of P1 produces a state of social arousal that persists for minutes and increases
+      aggression when the male later meets another male; weaker activation favours aggression and stronger
+      activation favours courtship behaviours such as wing extension. P1 therefore does not act only as a moment-
+      to-moment command but creates a lasting internal state that biases later social behaviour.
+    used_for: "H3 (state beyond the cue), C10 and courtship.p1_activation_sweep_hz (P1 positive-control drive range), population p1a (the P1a split; DEC-043, C10c), 'no' = possible aggression"
+
+  jung2020:
+    citation: >
+      Jung Y, Kennedy A, Chiu H, Mohammad F, Claridge-Chang A, Anderson DJ (2020). Neurons that function within an
+      integrator to promote a persistent behavioral state in Drosophila. Neuron 105:322-333.e5.
+    doi: 10.1016/j.neuron.2019.10.028
+    file: null
+    access: open
+    summary: >
+      Finds that the male P1 neurons, which trigger courtship and a lasting state of social arousal, are not
+      themselves persistently active. Persistence instead lives in pCd neurons, indirect targets of P1 that stay active
+      after P1 stimulation and are necessary for the lasting courtship and aggression P1 triggers; activating pCd alone
+      does little beyond amplifying responses to female cues. Silencing pCd abolishes the persistent activity and the
+      lasting rise in aggression after a brief exposure to a female. (Read from the abstract; full text free via PMC.)
+    used_for: "H3 and ANA-H3-01 (persistence after P1 drive: pCd persists, P1 does not), DEC-013"
+
+  hindmarshsten2021:
+    citation: >
+      Hindmarsh Sten T, Li R, Otopalik A, Ruta V (2021). Sexual arousal gates visual processing during Drosophila
+      courtship. Nature 595:549-553.
+    doi: 10.1038/s41586-021-03714-w
+    file: courtship/HindmarshSten2021_arousal-gates-vision.pdf
+    access: open
+    summary: >
+      Shows in tethered males courting a moving dot that P1 activity, imaged with calcium indicators, rises at
+      courtship onset and then tracks the moment-to-moment intensity of pursuit, while barely following the visual
+      stimulus itself. P1 sets the gain of the LC10a visual pathway that steers pursuit: a model in which P1 acts
+      as a continuous gain, not an on-off threshold, reproduces the males' turning. P1 activity decays when a male
+      pauses even though his arousal lasts, so the persistent state is held downstream of P1 or within cells.
+    used_for: "H1 (graded rather than threshold P1 control), H3 (persistent arousal held downstream of P1), C10"
+
+  mckellar2019:
+    citation: McKellar CE, Lillvis JL, Bath DE, Fitzgerald JE, Cannon JG, Simpson JH, Dickson BJ (2019). Threshold-based ordering of sequential actions during Drosophila courtship. Current Biology 29:426-434.
+    doi: 10.1016/j.cub.2018.12.019
+    file: courtship/McKellar2019_threshold-ordering.pdf
+    access: unverified
+    summary: >
+      Asks how courtship actions are executed in a fixed order. Activating the descending neuron aSP22 at
+      increasing strength recruits successive courtship actions (proboscis extension, foreleg lifting, abdomen
+      bending), each needing a higher level of activity, while wing extension is driven by a separate command
+      (pIP10). The sequence emerges from different thresholds applied to one graded signal rather than from a
+      chain of separate triggers, and the same principle can explain how a single drive organises behaviour over
+      time.
+    used_for: "C3 (spike count, not rate, as the readout), E6b"
+
+  steinfath2025:
+    citation: Steinfath E, et al. (2025). A neural circuit for context-dependent multimodal signaling in Drosophila. Nature Communications 16:9472.
+    doi: 10.1038/s41467-025-64907-9
+    file: courtship/Steinfath2025_context-dependent-signaling.pdf
+    access: open
+    summary: >
+      Studies how male flies choose between different courtship signals, such as song and other wing or body
+      displays, depending on context and on feedback from the female. It maps the descending neurons that carry
+      this choice from the brain to the nerve cord, including the song neurons pIP10 and pMP2, and shows that
+      context-dependent switching between signal modes is implemented by distinct descending pathways that can be
+      recruited separately.
+    used_for: "populations.song_dn (pIP10, pMP2), C3 (readout limits)"
+
+  rings2019:
+    citation: Rings A, Goodwin SF (2019). To court or not to court - a multimodal sensory decision in Drosophila males. Current Opinion in Insect Science 35:48-53.
+    doi: 10.1016/j.cois.2019.06.009
+    file: courtship/Rings2019_to-court-or-not.pdf
+    access: unverified
+    summary: >
+      Reviews how male flies decide whether to court, fight or pursue another fly. Visual, auditory and chemical
+      cues, including female pheromones that promote courtship and male pheromones that inhibit it, converge on
+      the male-specific P1 cluster, described as a decision-making centre. P1's activity is tuned by internal
+      state, such as recent mating and age, and by the balance of excitatory and inhibitory inputs, and its
+      outputs engage downstream command neurons for courtship song and other actions.
+    used_for: "H2 (P1 as integrator), C3"
+
+  keleman2012:
+    citation: Keleman K, Vrontou E, Krüttner S, Yu JY, Kurtovic-Kozaric A, Dickson BJ (2012). Dopamine neurons modulate pheromone responses in Drosophila courtship learning. Nature 489:145-149.
+    doi: 10.1038/nature11345
+    file: courtship/Keleman2012_dopamine-courtship-learning.pdf
+    access: paywalled
+    summary: >
+      Shows that courtship learning depends on dopamine. Males rejected by mated females subsequently court less,
+      and the experience makes them more sensitive to cVA, a pheromone that mated females carry. This learning
+      requires a specific group of dopamine neurons (aSP13) signalling through the DopR1 receptor on mushroom-body
+      gamma neurons, and activating those dopamine neurons can substitute for the rejection experience, so
+      dopamine-gated plasticity in the mushroom body links a social outcome to a lasting change in pheromone
+      responses.
+    used_for: "profiles.mated_female (cVA transferred at mating), H6 (future work), literature review"
+
+  shohatophir2012:
+    citation: Shohat-Ophir G, Kaun KR, Azanchi R, Mohammed H, Heberlein U (2012). Sexual deprivation increases ethanol intake in Drosophila. Science 335:1351-1355.
+    doi: 10.1126/science.1218094
+    file: courtship/ShohatOphir2012_deprivation-ethanol.pdf
+    access: paywalled
+    summary: >
+      Links sexual experience to the reward system. Males that are repeatedly rejected or kept from mating prefer
+      ethanol-containing food, whereas mated males do not. Levels of neuropeptide F (NPF) rise after mating and
+      fall after deprivation, manipulating NPF signalling changes ethanol preference, and activating NPF neurons
+      is itself rewarding. NPF therefore encodes the state of the reward system, and a lack of social reward
+      drives the animal to seek other rewards.
+    used_for: "SQ1, H3 (internal state; background)"
+
+  certel2007:
+    citation: >
+      Certel SJ, Savella MG, Schlegel DCF, Kravitz EA (2007). Modulation of Drosophila male behavioral choice.
+      Proceedings of the National Academy of Sciences USA 104:4706-4711.
+    doi: 10.1073/pnas.0700328104
+    file: courtship/Certel2007_male-behavioral-choice.pdf
+    access: open
+    summary: >
+      Asks how octopamine shapes a male's choice between courting and fighting. Males lacking tyramine
+      beta-hydroxylase (a null with no detectable octopamine, and a hypomorph with little) still court females but
+      also court other males: with two males and one female, wing extension towards males rises from about 3% of
+      courtship time in revertant controls to about 16% in the null and 30% in the hypomorph, while singing to females
+      is unchanged in the null and lower in the hypomorph. Feminising octopamine and tyramine neurons gives the same
+      male-directed courtship. Three octopaminergic neurons in the suboesophageal ganglion express male Fruitless.
+      No neurons are silenced, no rescue is shown and tyramine is not measured. Numbers checked against the
+      held PDF (text of the Fig. 2 results, 2026-11-16).
+    used_for: "DEC-025, scaffold C12 (octopamine loss: direction and target size), COND-OA-01"
+
+  andrews2014:
+    citation: >
+      Andrews JC, Fernandez MP, Yu Q, Leary GP, Leung AKW, Kavanaugh MP, Kravitz EA, Certel SJ (2014). Octopamine
+      neuromodulation regulates Gr32a-linked aggression and courtship pathways in Drosophila males. PLoS Genetics
+      10:e1004356.
+    doi: 10.1371/journal.pgen.1004356
+    file: null
+    access: open
+    summary: >
+      Traces how the male pheromone receptor Gr32a reaches octopamine neurons. Gr32a neurons in the mouthparts
+      contact octopaminergic neurons in the suboesophageal ganglion, including the three male-specific Fruitless
+      octopamine neurons, and these neurons' calcium responses to male cuticular hydrocarbons need Gr32a. Males
+      lacking octopamine, lacking Gr32a, or lacking both court other males more than controls (Fig. 3F), and losing
+      octopamine adds nothing in the Gr32a-null background, consistent with octopamine acting downstream of Gr32a.
+      The authors note courtship and aggression may run in parallel. Read from the open full text (PMC4031044), not
+      held locally.
+    used_for: "DEC-028 (RES-OA-MALE), scaffold C12"
+
+  lee2008:
+    citation: >
+      Lee HG, Kim YC, Dunning JS, Han KA (2008). Recurring ethanol exposure induces disinhibited courtship in
+      Drosophila. PLoS ONE 3:e1391.
+    doi: 10.1371/journal.pone.0001391
+    file: courtship/Lee2008_ethanol-disinhibited-courtship.pdf
+    access: open
+    summary: >
+      Exposes groups of males to ethanol vapour once a day and finds that they start to court other males, a
+      behaviour absent on the first exposure that grows over exposures to about a third of males (Fig. 2). Chronic
+      exposure raises courtship towards both sexes while females stay preferred (Fig. 6A) and cuts copulation.
+      The courtship needs vision (none under infrared light), Fruitless, the White transporter and dopamine:
+      blocking dopamine-neuron output strongly reduces it on every exposure, the first included (Fig. 5). GABA is
+      not examined. Figures 2 and 6 are held as images in courtship/Lee2008_supplements/ for reading values.
+    used_for: "DEC-025, DEC-026, scaffold C13 (the ethanol-like state's comparison behaviour), COND-ETOH-01"
+
+  dzitoyeva2003:
+    citation: >
+      Dzitoyeva S, Dimitrijevic N, Manev H (2003). Gamma-aminobutyric acid B receptor 1 mediates behavior-impairing
+      actions of alcohol in Drosophila: adult RNA interference and pharmacological evidence. Proceedings of the
+      National Academy of Sciences USA 100:5485-5490.
+    doi: 10.1073/pnas.0830111100
+    file: null
+    access: open
+    summary: >
+      Measures how long flies stay immobile after an ethanol injection. Knocking down the GABA-B receptor subunit
+      GABABR1 in adults by RNA interference, or blocking GABA-B receptors with an antagonist, partly shortens the
+      immobility, and a GABA-B agonist blocks rapid tolerance. So ethanol's motor impairment depends in part on
+      GABA-B signalling. Courtship is not studied. Read from the open full text (PMC154371); the PDF is not yet held.
+    used_for: "DEC-025, scaffold C13 (fly GABA evidence for ethanol; motor behaviour only)"
+
+  aranda2017:
+    citation: >
+      Aranda GP, Hinojos SJ, Sabandal PR, Evans PD, Han K-A (2017). Behavioral sensitization to the disinhibition
+      effect of ethanol requires the dopamine/ecdysone receptor in Drosophila. Frontiers in Systems Neuroscience
+      11:56.
+    doi: 10.3389/fnsys.2017.00056
+    file: courtship/Aranda2017_ethanol-sensitization-dopecr.pdf
+    access: open
+    summary: >
+      Follows up Lee et al. 2008 by asking which dopamine receptor makes ethanol-induced courtship between males
+      grow with repeated exposure. Mutants for the D1-like receptors dumb and damb sensitise normally, but males
+      lacking the dopamine/ecdysone receptor DopEcR sensitise much less while their tolerance to ethanol sedation is
+      normal. Restoring DopEcR in adulthood, and in mushroom-body alpha/beta and gamma neurons, rescues
+      sensitisation, while knocking DopEcR down in Fruitless neurons leaves sensitisation normal. So the build-up
+      runs through a mushroom-body receptor, not through the courtship neurons.
+    used_for: "DEC-025, scaffold C13 (why repeated exposure has no cell-level copy in the model)"
+
+  roberto2003:
+    citation: >
+      Roberto M, Madamba SG, Moore SD, Tallent MK, Siggins GR (2003). Ethanol increases GABAergic transmission at
+      both pre- and postsynaptic sites in rat central amygdala neurons. Proceedings of the National Academy of
+      Sciences USA 100:2053-2058.
+    doi: 10.1073/pnas.0437926100
+    file: null
+    access: open
+    summary: >
+      Records GABA-A synaptic responses in slices of the rat central amygdala while applying ethanol at 11-66 mM.
+      Ethanol enlarges evoked GABA-A currents in most neurons, to 161 +/- 7% of control at 44 mM (apparent EC50
+      20 mM; 66 mM less effective), and raises responses to applied GABA to a similar degree, with presynaptic
+      effects on release as well. A mammalian measurement in one nucleus; no comparable fly measurement was found.
+      Read from the open full text (PMC149957), not held locally.
+    used_for: "ethanol.gaba_gain_points (scaffold C13): the size of the sweep's ends"
+
+  hardie1989:
+    citation: Hardie RC (1989). A histamine-activated chloride channel involved in neurotransmission at a photoreceptor synapse. Nature 339:704-706.
+    doi: 10.1038/339704a0
+    file: null
+    access: paywalled
+    summary: >
+      Shows that fly photoreceptors release histamine and that it opens chloride channels in their postsynaptic
+      targets, hyperpolarising them, so the photoreceptor synapse is inhibitory.
+    used_for: "signs.inhibitory_nts (histamine inhibitory), B1 decision D2"
+
+  pantazis2008:
+    citation: Pantazis A, Segaran A, Liu CH, et al. (2008). Distinct roles for two histamine receptors (hclA and hclB) at the Drosophila photoreceptor synapse. Journal of Neuroscience 28:7250-7259.
+    doi: 10.1523/JNEUROSCI.1654-08.2008
+    file: null
+    access: open
+    summary: >
+      Identifies the two histamine-gated chloride channels of the fly, HclA (Ort) and HclB (HisCl1), and shows their
+      separate roles at the photoreceptor synapse, both mediating inhibitory transmission.
+    used_for: "signs.inhibitory_nts (histamine inhibitory), B1 decision D2"
+
+  vandergoes2007:
+    citation: van der Goes van Naters W, Carlson JR (2007). Receptors and neurons for fly odors in Drosophila. Current Biology 17:606-612.
+    doi: 10.1016/j.cub.2007.02.043
+    file: olfaction/vanderGoes2007_receptors-fly-odors.pdf
+    access: open
+    summary: >
+      Records the antennal trichoid neurons that respond to fly-derived odours and identifies Or67d neurons as the
+      cVA detectors; these fire above 200 spikes/s at moderate cVA doses with almost no spontaneous activity.
+      Table 1 (receptors in the empty neuron): genital material of females mated 1-4 h earlier drives Or67d at 150
+      spikes/s or more, the same band as male genital material, and virgin genital material drives none; Or47b
+      responds alike to male and virgin-female extracts.
+    used_for: "courtship.cva_rate_sweep_hz; Fix-day Task 3 (the mated female's Or67d drive equals the male's); ISS-024 (Or47b on both sexes)"
+
+  ribeiro2018:
+    citation: >
+      Ribeiro IMA, Drews M, Bahl A, Machacek C, Borst A, Dickson BJ (2018). Visual projection neurons mediating
+      directed courtship in Drosophila. Cell 174:607-621.
+    doi: 10.1016/j.cell.2018.06.020
+    file: courtship/Ribeiro2018_lc10-directed-courtship.pdf
+    access: paywalled
+    summary: >
+      Shows that males need LC10 visual projection neurons, mostly the LC10a subtype, to orient to and follow a
+      female during courtship, and to track a fly-sized moving object but not a long bar. Blind males extend their
+      wings about as often as sighted ones, which the authors read as visual cues having little bearing on the
+      initial decision to court in their chambers. Calcium imaging finds
+      that LC10 neurons respond to moving objects with a motion-based centre-surround. During courtship the female
+      spans 10 to 140 degrees of the male's view, peaking near 80 degrees, and moves at under 70 degrees per second.
+      Activating LC10 on one side makes an isolated male turn and extend the wing on that side, at a low rate that a
+      P1-induced arousal state enhances.
+    used_for: "vision extension research (LC10a stimulus and calibration targets); not yet in the spec"
+
+  # --- olfaction -----------------------------------------------------------------------------------------------
+  benton2025:
+    citation: >
+      Benton R, Mermet J, Jang A, Endo K, Cruchet S, Menuz K (2025). An integrated anatomical, functional and
+      evolutionary view of the Drosophila olfactory system. EMBO Reports 26:3204-3225.
+    doi: 10.1038/s44319-025-00476-8
+    file: olfaction/Benton2025_integrated-olfactory-system.pdf
+    access: open
+    summary: >
+      Completes the map of the fly's peripheral olfactory system: identifies the last uncharacterised antennal
+      neuron class (Or46aB, the B neuron of ab6 sensilla beside Or13a, which the authors infer innervates VA7m, the last
+      orphan glomerulus), describes a hybrid neuron class
+      expressing both Or and Ir receptors, and integrates development, anatomy, physiology and evolution across
+      species. Dataset EV1 (data/odours/benton2025_dataset_ev1.xlsx, read) tabulates every neuron class: sensillum,
+      tuning receptor, glomerulus and spike-amplitude name (e.g. ab6B = Or46aB -> VA7m, ab11A = Or49b -> VA5,
+      ac1A = Amt -> VM6, ac2A = Ir75a, ac3A = Ir75b/c, ac4A = Ir84a), plus neuron and synapse counts.
+    used_for: "ambient.wildtype_rest_hz (which glomerulus each recorded neuron class feeds), C8a"
+
+  debruyne2001:
+    citation: >
+      de Bruyne M, Foster K, Carlson JR (2001). Odor coding in the Drosophila antenna. Neuron 30:537-552.
+    doi: 10.1016/S0896-6273(01)00289-6
+    file: olfaction/deBruyne2001_odor-coding-antenna.pdf
+    access: open
+    summary: >
+      Records the antennal basiconic sensilla of wild-type flies and defines 16 olfactory neuron classes in seven
+      sensillum types (ab1-ab7), each neuron identified by spike amplitude and odour responses; responses are given
+      as changes from the spontaneous rate. Fig. 3 prints each class's spontaneous rate: ab1 A 9 +/- 2, B 3 +/- 2,
+      C 15 +/- 4, D 6 +/- 3; ab2 A 5 +/- 1, B 1 +/- 1; ab3 A 4 +/- 2, B 8 +/- 2; ab4 A 14 +/- 3, B 3 +/- 1; ab5 A 9 +/- 3,
+      B 2 +/- 1; ab6 A 14 +/- 3, B 6 +/- 3; ab7 A 11 +/- 6, B 3 +/- 2 (n = 10-15, ab1 n = 6). The basis Churgin et al.
+      2025 cite for their 10 Hz background. Supplied and read (page image), 2026-11-04; free to read on the
+      publisher's site (Unpaywall: bronze open access).
+    used_for: "ambient.wildtype_rest_hz (16 antennal neuron classes), C8a"
+
+  debruyne1999:
+    citation: >
+      de Bruyne M, Clyne PJ, Carlson JR (1999). Odor coding in a model olfactory organ: the Drosophila maxillary
+      palp. Journal of Neuroscience 19:4520-4532.
+    doi: 10.1523/JNEUROSCI.19-11-04520.1999
+    file: null
+    access: open
+    summary: >
+      Single-sensillum recordings from the fly's maxillary palp define three sensillum types, each housing two
+      olfactory neurons that can be told apart by spike amplitude, and map their responses to a panel of odours.
+      Fig. 6 gives each neuron's spontaneous rate (+/- SD): pb1 A 11 +/- 1, B 6 +/- 1; pb2 A 7 +/- 1, B 32 +/- 7; pb3
+      A 6 +/- 2, B 9 +/- 2, and a cell's rate stays within about 3 spikes per second over recordings of up to an hour.
+      With Benton et al. 2025's map these are VM7d, VC2, VC1, VA7l, VM7v and VA4. Checked online (PMC6782632, text and
+      Fig. 6 image), 2026-11-04.
+    used_for: "ambient.wildtype_rest_hz (palp glomeruli), C8a"
+
+  gomezdiaz2013:
+    citation: >
+      Gomez-Diaz C, Reina JH, Cambillau C, Benton R (2013). Ligands for pheromone-sensing neurons are not
+      conformationally activated odorant binding proteins. PLoS Biology 11:e1001546.
+    doi: 10.1371/journal.pbio.1001546
+    file: null
+    access: open
+    summary: >
+      Tests whether the odorant binding protein LUSH must change shape to activate the cVA-sensing Or67d neurons.
+      Recording T1 sensilla, the authors measure spontaneous firing over 13 s windows (about 1-3 spikes per second
+      in LUSH rescue lines, 0.05 in LUSH-null flies) and quantify cVA responses as increments over the spontaneous
+      rate (about 112 spikes per second above rest for a close-range stimulus in wild type). Checked online, 2026-11-04.
+    used_for: "ambient.da1_rate_hz (sweep 1-3 Hz), ambient.cue_combination (responses reported above rest), C8a"
+
+  munch2016:
+    citation: >
+      Munch D, Galizia CG (2016). DoOR 2.0 - comprehensive mapping of Drosophila melanogaster odorant responses.
+      Scientific Reports 6:21841.
+    doi: 10.1038/srep21841
+    file: null
+    access: open
+    summary: >
+      The Database of Odorant Responses: it collects published recordings of fly olfactory receptors and neurons
+      (spikes and imaging, from many labs), stores each study's values, including a spontaneous firing rate row
+      where reported (a missing rate is stored as 0), and merges them into one normalised response profile per
+      receptor, mapped to its glomerulus. The pinned DoOR files under data/odours/raw are its data.
+    used_for: "C8 (the pinned DoOR files: Hallem 2006 table, receptor-to-glomerulus map); cross-check of resting rates (C8a)"
+
+  ronderos2014:
+    citation: >
+      Ronderos DS, Lin C-C, Potter CJ, Smith DP (2014). Farnesol-detecting olfactory neurons in Drosophila. Journal
+      of Neuroscience 34:3959-3968.
+    doi: 10.1523/JNEUROSCI.4582-13.2014
+    file: null
+    access: open
+    summary: >
+      Identifies the receptor Or83c, in intermediate sensilla projecting to DC3, as a detector of farnesol. In
+      introducing the pheromone neurons it states that wild-type at1 (Or67d) neurons have a typical spontaneous
+      firing rate of about 1 spike per second without pheromone (citing Clyne 1997 and Xu 2005); Or83c expressed in
+      at1 neurons gives a higher spontaneous rate, given only as a figure. Checked online (PMC3951695), 2026-11-04.
+    used_for: "ambient.da1_rate_hz (native at1 ~1 Hz), ambient.wildtype_rest_hz (DC3 ~3.3 Hz, Fig. 3E, read off), C8a"
+
+  yao2005:
+    citation: >
+      Yao CA, Ignell R, Carlson JR (2005). Chemosensory coding by neurons in the coeloconic sensilla of the
+      Drosophila antenna. Journal of Neuroscience 25:8359-8367.
+    doi: 10.1523/JNEUROSCI.2432-05.2005
+    file: null
+    access: open
+    summary: >
+      Defines four functional types of coeloconic sensilla (ac1-ac4), each with at least two neurons, by
+      single-sensillum recording. Spikes of ac3's two neurons are sorted (ac3B fires 26 +/- 2 spikes per second
+      spontaneously); ac1's classes are hard to resolve, and for ac4 "we summed the activities of all ORNs ...
+      because we could not resolve the spikes with confidence", so its values are sensillum totals. Checked online
+      (PMC6725686), 2026-11-04.
+    used_for: "ambient.wildtype_rest_hz (ac2A, ac3A, ac3B; ac2B unnamed and ac4 a sum, so VC5, VL2a, VM4 and VL1 stay undriven), C8a"
+
+  hallem2004:
+    citation: Hallem EA, Ho MG, Carlson JR (2004). The molecular basis of odor coding in the Drosophila antenna. Cell 117:965-979.
+    doi: 10.1016/j.cell.2004.05.012
+    file: olfaction/Hallem2004_odor-coding-molecular-basis.pdf
+    access: unverified
+    summary: >
+      Determines how individual odorant receptors give antennal neurons their odour responses. Expressing single
+      receptors in an antennal neuron lacking its own receptor shows that each receptor dictates the neuron's
+      odour response profile, its spontaneous firing and the sign of its responses, and allows receptors to be
+      matched to the antennal neuron classes, providing a molecular map of odour coding in the antenna.
+    used_for: "C8 background (receptor-to-neuron map); the nose's rates come from hallem2006; ISS-016 (spontaneous rate set by the receptor, Fig. 4); ambient.rest_priority (empty-neuron rates as the second source; tested on four receptors), C8a"
+
+  hallem2006:
+    citation: Hallem EA, Carlson JR (2006). Coding of odors by a receptor repertoire. Cell 125:143-160.
+    doi: 10.1016/j.cell.2006.01.050
+    file: olfaction/Hallem2006_odor-coding-receptor-repertoire.pdf
+    access: unverified
+    summary: >
+      Measures the responses of 24 Drosophila odorant receptors to 110 odorants by expressing each receptor in an
+      empty antennal neuron, giving each receptor's spontaneous firing rate and its excitatory or inhibitory
+      change for every odour. Odours are encoded combinatorially across the receptor repertoire, with some
+      receptors broadly tuned and others narrowly tuned, and the dataset became a standard input for models of fly
+      olfaction.
+    used_for: "C8, STIM-ODOUR-01; ISS-014 (Experimental Procedures: responses net of 500 ms unstimulated activity; Figure 1 legend: diluent response subtracted; inhibition not quantified below 5 spikes/s); ambient.rest_priority (second source: empty-neuron rates), ambient.cue_combination, C8a"
+
+  kazama2009:
+    citation: >
+      Kazama H, Wilson RI (2009). Origins of correlated activity in an olfactory circuit. Nature Neuroscience
+      12:1136-1144.
+    doi: 10.1038/nn.2376
+    file: null
+    access: open
+    summary: >
+      Paired recordings of projection neurons in the same glomerulus ('sister' PNs) show synchronised spontaneous
+      spikes, which arise mainly because each receptor neuron diverges onto every PN of its glomerulus. Sister PNs
+      are also reciprocally coupled by mixed electrical and chemical synapses: hyperpolarising steps pass unaffected
+      by Cd2+, depolarising steps pass more strongly and are partly blocked by Cd2+, coupling was always reciprocal,
+      and PNs of different glomeruli were not coupled at that strength. Checked online (PMC2751859), 2026-11-04.
+    used_for: "C11 (sister PN-PN coupling is mixed, so the chemical PN-PN synapses stay; recorded in DM6)"
+
+  tsai2018:
+    citation: >
+      Tsai K-T, Hu C-K, Li K-W, Hwang W-L, Chou Y-H (2018). Circuit variability interacts with excitatory-inhibitory
+      diversity of interneurons to regulate network encoding capacity. Scientific Reports 8:8027.
+    doi: 10.1038/s41598-018-26286-8
+    file: null
+    access: open
+    summary: >
+      Counts antennal-lobe local neurons labelled by four Gal4 lines that together cover almost all of them, staining
+      for GABA and the vesicular glutamate transporter: local neurons negative for both are classed as excitatory,
+      giving an excitatory to inhibitory ratio of about 1:5.4. A network model then asks how this mix and circuit
+      variability shape encoding capacity. Checked online (PMC5966413), 2026-11-04.
+    used_for: "C11 (eLN count check: 1:5.4 implies about 66 of MaleCNS's 420 local neurons; 47 confirmed cholinergic used)"
+
+  huang2010:
+    citation: Huang J, Zhang W, Qiao W, Hu A, Wang Z (2010). Functional connectivity and selective odor responses of excitatory local interneurons in Drosophila antennal lobe. Neuron 67:1021-1033.
+    doi: 10.1016/j.neuron.2010.08.025
+    file: olfaction/Huang2010_excitatory-local-interneurons.pdf
+    access: unverified
+    summary: >
+      Records excitatory, cholinergic local neurons in the antennal lobe. These neurons respond selectively to
+      odours and connect to projection neurons mainly through electrical synapses (gap junctions), with a smaller
+      chemical component, so they spread excitation laterally between glomeruli. The work clarifies how much
+      lateral excitation exists in the fly's first olfactory centre and how it is transmitted.
+    used_for: "ISS-001 (eLN-to-PN coupling mostly electrical, Fig. 3); C11, gap_junctions.cc_eln_eln (Fig. 4D eLN-eLN coupling; Fig. 3A cholinergic part of eLN-to-PN; Fig. 3D PN-to-eLN coupling); ISS-016 (iLNs act through presynaptic inhibition of ORN axon terminals, citing Olsen and Wilson 2008)"
+
+  yaksi2010:
+    citation: Yaksi E, Wilson RI (2010). Electrical coupling between olfactory glomeruli. Neuron 67:1034-1047.
+    doi: 10.1016/j.neuron.2010.08.041
+    file: olfaction/Yaksi2010_electrical-coupling-glomeruli.pdf
+    access: open
+    summary: >
+      Paired recordings show that excitatory local neurons pass both depolarisation and hyperpolarisation to
+      projection neurons, that this survives blocking chemical transmission and is abolished by a gap-junction
+      mutation, which also removes odour-evoked lateral excitation between glomeruli. Excitatory local neurons also
+      synapse onto inhibitory local neurons, so they drive both direct excitation and indirect inhibition of
+      projection neurons.
+    used_for: "ISS-001 (eLN-to-PN lateral excitation is electrical); C11, gap_junctions.* (Figs. 4C, 4F, 6C coupling coefficients; eLNs reach most or all PNs; eLN-to-PN mainly electrical)"
+
+  turner2008:
+    citation: Turner GC, Bazhenov M, Laurent G (2008). Olfactory representations by Drosophila mushroom body neurons. Journal of Neurophysiology 99:734-746.
+    doi: 10.1152/jn.01283.2007
+    file: olfaction/Turner2008_mushroom-body-odor-representations.pdf
+    access: unverified
+    summary: >
+      Compares odour representations in antennal-lobe projection neurons and their targets, the mushroom-body
+      Kenyon cells. Projection neurons fire spontaneously and respond to many odours, whereas Kenyon cells are
+      nearly silent at rest and respond sparsely and selectively, each integrating input from several projection
+      neurons. The paper reports projection-neuron spontaneous rates, the fraction responding to each odour and
+      the convergence onto Kenyon cells, showing how a dense code is transformed into a sparse one.
+    used_for: "ISS-001, DEC-024 (PN spontaneous rate 4.6 +/- 4.2 Hz, Fig. 3F; results/c2/background_check.md)"
+
+  olsen2008:
+    citation: Olsen SR, Wilson RI (2008). Lateral presynaptic inhibition mediates gain control in an olfactory circuit. Nature 452:956-960.
+    doi: 10.1038/nature06864
+    file: null
+    access: open
+    summary: >
+      Shows that a projection neuron's odour response is suppressed by activity in other glomeruli, and that much of
+      this lateral inhibition acts presynaptically, by suppressing transmitter release from receptor-neuron axon
+      terminals through GABA-A and GABA-B receptors, with an additional postsynaptic part. The inhibition scales with
+      the total receptor-neuron input to the antennal lobe, so it acts as gain control. Read online (PMC2824883).
+    used_for: "DEC-024, ISS-016 (central input onto ORNs acts on release, not on their firing)"
+
+  root2008:
+    citation: Root CM, Masuyama K, Green DS, Enell LE, Nassel DR, Lee CH, Wang JW (2008). A presynaptic gain control mechanism fine-tunes olfactory behavior. Neuron 59:311-321.
+    doi: 10.1016/j.neuron.2008.07.003
+    file: null
+    access: open
+    summary: >
+      Images receptor-neuron axon terminals in the antennal lobe and shows that GABA-B receptors on them suppress
+      presynaptic calcium and transmitter release, setting the gain of olfactory input, with receptor types differing
+      in how much they express; the presynaptic gain control tunes odour-guided behaviour. Read online (PMC2539065).
+    used_for: "DEC-024, ISS-016 (presynaptic inhibition of ORN release)"
+
+  churgin2025:
+    citation: >
+      Churgin MA, Lavrentovich DO, Smith MA-Y, Gao R, Boyden ES, de Bivort BL (2025). A neural correlate of individual
+      odor preference in Drosophila. eLife 12:RP90511.
+    doi: 10.7554/eLife.90511
+    file: olfaction/Churgin2025_individual-odor-preference.pdf
+    access: open
+    summary: >
+      Links a fly's individual odour preference to its projection-neuron (not receptor-neuron) odour responses, and
+      reproduces the individual variation with a leaky integrate-and-fire model of the antennal lobe built from the
+      hemibrain connectome (3,062 neurons; synapse counts as weights; four hand-tuned cell-class gains). Without odour,
+      every receptor neuron fires Poisson spikes at 10 Hz "to match reported spontaneous firing rates" (de Bruyne et
+      al. 2001). Of 197 local neurons, 31 are made excitatory from the estimated 1:5.4 ratio of excitatory to
+      inhibitory local neurons (Tsai et al. 2018), chosen from the most broadly innervating half; no gap junctions are
+      modelled. Stated deviations: local-neuron rates more heterogeneous than in flies, and some projection neurons'
+      off-odour rates too high.
+    used_for: "ISS-001 (a connectome antennal-lobe model with ambient receptor-neuron firing; precedent for the ambient background and the eLN count in the ladder DEC); ISS-016 (ORN spikes induced regardless of network currents)"
+
+  # --- vision --------------------------------------------------------------------------------------------------
+  zhao2025:
+    citation: >
+      Zhao A, Gruntman E, Nern A, Iyer N, Rogers EM, Koskela S, Siwanowicz I, Dreher M, Flynn MA, Laughland C,
+      Ludwig H, et al., Reiser MB (2025). Eye structure shapes neuron function in Drosophila motion vision. Nature
+      646:135-142.
+    doi: 10.1038/s41586-025-09276-5
+    file: vision/Zhao2025_eye-structure-motion-vision.pdf
+    access: open
+    summary: >
+      Maps where each ommatidium of the fly eye points, from micro-CT scans of whole heads of three females, and
+      links the map to the medulla columns of an electron-microscopy volume. Ommatidia are irregularly packed;
+      inter-ommatidial angles run from about 3.5 to 6 degrees and are smallest at the front near the equator. The
+      field of view spans from overhead to 70 degrees below the horizon and from just past the midline in front to
+      about 155 degrees behind, with a binocular overlap under 20 degrees and a rear blind spot of about 50 degrees.
+      The authors show that this organisation of the eye shapes how the preferred directions of T4 and T5 motion
+      detectors vary across the visual field. The eye maps and code are public.
+    used_for: "vision extension research (eye geometry and column orientation); not yet in the spec"
+
+  dombrovski2023:
+    citation: >
+      Dombrovski M, Peek MY, Park JY, Vaccari A, Sumathipala M, Morrow C, Breads P, Zhao A, et al., Zipursky SL,
+      Card GM (2023). Synaptic gradients transform object location to action. Nature 613:534-542.
+    doi: 10.1038/s41586-022-05562-8
+    file: vision/Dombrovski2023_synaptic-gradients-object-location.pdf
+    access: open
+    summary: >
+      Shows that the axons of each visual projection neuron type carry where a stimulus is on the retina as graded
+      synapse weights onto their central partners, not as a map. For the looming-sensitive LC4 neurons, cells viewing
+      the front and the back synapse unevenly onto two descending neurons that drive escape takeoffs in opposite
+      directions, so a looming object is escaped in the right direction. The same gradient pattern appears across all
+      20 primary visual projection types.
+    used_for: "vision extension research (independent check of eye-map orientation); not yet in the spec"
+
+  ache2019:
+    citation: >
+      Ache JM, Polsky J, Alghailani S, Parekh R, Breads P, Peek MY, Bock DD, von Reyn CR, Card GM (2019). Neural basis
+      for looming size and velocity encoding in the Drosophila giant fiber escape pathway. Current Biology
+      29:1073-1081.
+    doi: 10.1016/j.cub.2019.01.079
+    file: vision/Ache2019_looming-size-velocity-gf.pdf
+    access: paywalled
+    summary: >
+      Identifies LPLC2 and LC4 as the main direct visual inputs to the giant fibre, the neuron that triggers fast
+      escape. Recording the giant fibre's membrane potential while silencing one input or the other shows that LPLC2
+      input follows a looming object's angular size and LC4 input its angular speed, and that the giant fibre sums the
+      two; a model adding the two variables reproduces its responses. Responses are reported as depolarisation in
+      millivolts; no visual neuron's firing rate is given. The supplemental information is in Ache2019_supplements/.
+    used_for: "vision extension research (looming pathway as a calibration check); not yet in the spec"
+
+  vonreyn2017:
+    citation: >
+      von Reyn CR, Nern A, Williamson WR, Breads P, Wu M, Namiki S, Card GM (2017). Feature integration drives
+      probabilistic behavior in the Drosophila escape response. Neuron 94:1190-1204.
+    doi: 10.1016/j.neuron.2017.05.036
+    file: vision/vonReyn2017_feature-integration-escape.pdf
+    access: paywalled
+    summary: >
+      Shows that the giant fibre combines two features of a looming object, angular speed carried by LC4 neurons and
+      angular size carried by a then-unidentified population, and that its summed depolarisation sets the probability
+      of a short rather than a long escape sequence. Whole-cell recordings of the giant fibre give its responses in
+      millivolts; LC4 firing rates are not reported.
+    used_for: "vision extension research (looming pathway as a calibration check); not yet in the spec"
+
+  wangchen2024:
+    citation: >
+      Wang-Chen S, Stimpfling VA, Lam TKC, Ozdil PG, Genoud L, Hurtak F, Ramdya P (2024). NeuroMechFly v2: simulating
+      embodied sensorimotor control in adult Drosophila. Nature Methods 21:2353-2362.
+    doi: 10.1038/s41592-024-02497-y
+    file: null
+    access: open
+    summary: >
+      Extends a physics-based body model of the adult fly with vision, smell, leg adhesion and ascending feedback, and
+      shows controllers for path integration, head stabilisation and multimodal navigation. For a fly-following task
+      it feeds the simulated fly's view to the best pretrained connectome-constrained visual network of Lappalainen et
+      al. 2024, reads its output cell types, and compares each cell's activity with its mean and spread in an empty
+      arena before a decoder steers the fly; the visual network is not coupled to a spiking brain. Read from the
+      authors' open postprint (EPFL); citation details from PubMed (39533006).
+    used_for: "vision extension (DEC-027): precedent for the empty-scene baseline of the flyvis hand-off (scaffold C15)"
+
+  schretter2025:
+    citation: >
+      Schretter CE, Hindmarsh Sten T, Klapoetke N, Shao M, Nern A, Dreher M, Bushey D, Robie AA, Taylor AL, Branson K,
+      Otopalik A, Ruta V, Rubin GM (2025). Social state alters vision using three circuit mechanisms in Drosophila.
+      Nature 637:646-653.
+    doi: 10.1038/s41586-024-08255-6
+    file: null
+    access: open
+    summary: >
+      Shows how an aggressive state in females changes what the visual projection neurons of the LC10 group pass on,
+      through three motifs read from the connectomes and tested with physiology and behaviour: state neurons (aIPg)
+      excite targets that also get LC input; they disinhibit LC10 dendrites through IB112 and Li22; and they flip a
+      toggle of two single glutamatergic cells per side, TuTuA_1 (inhibiting LC10c) and TuTuA_2 (inhibiting LC10a),
+      the latter through a GABAergic interneuron (SMP054). In tethered males courting a fictive female, TuTuA_1
+      activity rises and TuTuA_2 activity falls, so the switch appears to work in males too. The fictive female
+      oscillated over a 107 degree arc at about 75 degrees per second; LC10a prefers dark targets about 15-30 degrees
+      across. Firing is shown as instantaneous frequencies in figures only. Read from the open full text
+      (PMC11735400), first 100,000 characters; citation from PubMed (39567699). The bioRxiv preprint
+      (10.1101/2024.03.15.585289, v1, read in full 2026-11-27 from a local copy) Fig. S8: whole-cell recordings of
+      TuTuA_1 and TuTuA_2 in male and female explants; both fire at rest, male medians about 12 Hz (TuTuA_1, IQR
+      7-15) and 5 Hz (TuTuA_2, IQR 4-7), read from the rendered violin plot (axis labelled "Firing Freq (ms)"; the
+      caption's 1,185 events from 4 male cells over about a minute each give about 5 per second, so Hz).
+      Supp. Fig. 6e-i: pC1d/pC1e inhibit TuTuA_2 through SMP054.
+    used_for: "vision extension (DEC-027): the dot's size and speed (scaffold C14) and a wiring route for state-gated LC10a (TEST-VIS-GAIN); resting TuTuA firing (C17, DEC-048)"
+
+  klapoetke2017:
+    citation: >
+      Klapoetke NC, Nern A, Peek MY, Rogers EM, Breads P, Rubin GM, Reiser MB, Card GM (2017). Ultra-selective
+      looming detection from radial motion opponency. Nature 551:237-241.
+    doi: 10.1038/nature24626
+    file: null
+    access: open
+    summary: >
+      LPLC2 visual projection neurons respond to dark looming and not to wide-field translation, contraction or
+      darkening; each cell's four dendritic arms sit in the four T4/T5 lobula-plate layers, sum outward motion
+      supralinearly, and receive directional inhibition from LPi4-3 interneurons. Fig. 2f-g and Extended Data Fig.
+      3a-b (population calcium, N = 8 flies): a looming disk gives mean dF/F about 55%; every wide-field stimulus (a
+      single 10 deg dark bar, a dark edge, gratings, 20 deg/s edge speed) gives about 0-5% per fly, the highest fly
+      about 8-10%. Extended Data Fig. 10f (one neuron): outward edge motion on one arm gives a small response (about
+      10-15% dF against about 70% for a 5-60 deg loom). Translating small objects not tested. Read from the
+      author manuscript (PMC7457385, a local copy of the NIHMS PDF, 2026-11-27), figures rendered.
+    used_for: "vision extension (DEC-048): the LPLC2-quiet upper bound on the eye gain (CAL-VIS-LPLC2-QUIET, scaffold C15d) and the wide-field bar scene"
+
+  stadele2020:
+    citation: >
+      Städele C, Keleş MF, Mongeau JM, Frye MA (2020). Non-canonical receptive field properties and neuromodulation
+      of feature-detecting neurons in flies. Current Biology 30(13):2508-2519.
+    doi: 10.1016/j.cub.2020.04.069
+    file: null
+    access: open
+    summary: >
+      A calcium-imaging screen of 17 lobula columnar and 2 lobula plate/lobula columnar visual projection types,
+      LPLC2 among them (driver R19G02), with three standard stimuli moving at 22 deg/s: a dark 8.8 x 8.8 deg small
+      object, a dark 8.8 x 70 deg bar and a wide-field grating. Only five types responded to the bar or the small
+      object (LC11, LC12, LC15, LC16, LC26; Fig. 1D); LPLC2 was not among them, and no type responded strongly to
+      the grating. LC12 and LC15 are then characterised as ON-OFF object-motion detectors modulated by octopamine.
+      Read from the author manuscript (PMC7343589, 2026-11-29).
+    used_for: "vision extension (DEC-046 amendment): a real LPLC2 does not answer a small moving dark object, so the model's dot-driven LPLC2 -> PVLP069 -> AVLP710m suppression of song is a model error"
+
+  brand2025:
+    citation: >
+      Brand P, Keller K, Coleman RT, Eghbali NB, Zylka S, Prieto-Godino L, Ruta V (2025). Ecological cues orchestrate
+      concerted courtship in a Drosophila host specialist. bioRxiv 10.1101/2025.10.13.681913.
+    doi: 10.1101/2025.10.13.681913
+    file: null
+    access: preprint
+    summary: >
+      Compares how a host-specialist Drosophila species and D. melanogaster combine host-plant odours with social cues
+      to court, in groups and in a tethered virtual-reality rig adapted from Hindmarsh Sten et al. 2021 with odour
+      delivery added. The rig shows the male a high-contrast dot of about 28 degrees, the size of a female 2 mm away,
+      oscillating over a 150 degree arc at 50 degrees per second. Read from the bioRxiv PDF (v1); a Nature version
+      (2026) was not read.
+    used_for: "vision extension (DEC-027): a second use of the ~28 degree courtship dot (scaffold C14)"
+
+  mu2012:
+    citation: >
+      Mu L, Ito K, Bacon JP, Strausfeld NJ (2012). Optic glomeruli and their inputs in Drosophila share an
+      organizational ground pattern with the antennal lobes. Journal of Neuroscience 32:6061-6071.
+    doi: 10.1523/JNEUROSCI.0221-12.2012
+    file: null
+    access: open
+    summary: >
+      Compares the optic glomeruli of the fly's lateral protocerebrum, where lobula columnar neurons of one type
+      converge, with the glomeruli of the antennal lobe, and finds a shared plan of columnar inputs, local
+      interneurons and projection neurons. Whole-cell recordings from lobula columnar and lobula plate-lobula
+      columnar neurons show graded membrane potentials with fast and slow fluctuations but no action potentials, even
+      under depolarising current, whereas Kenyon cells recorded the same way do spike; the authors conclude that these
+      thin-axoned outputs conduct electrotonically. Single outputs are noisy, and the ensemble carries the visual
+      signal reliably. No firing rates are reported. Read from the open full text (PMC3358351), not held locally.
+    used_for: "vision extension (DEC-027): why the flyvis hand-off gain has no measured rate (scaffold C15)"
+
+  liew2026:
+    citation: >
+      Liew J-N, Lin S, Chen B, Zhang W, Zhu X, Zhang W, Hu X (2026). Connectome-based modelling reveals orientation
+      maps in the Drosophila optic lobe. arXiv:2609.01330.
+    doi: 10.48550/arXiv.2609.01330
+    file: null
+    access: preprint
+    summary: >
+      Runs a leaky integrate-and-fire model of the whole adult fly brain in the style of Shiu et al. 2024, with
+      parameters from earlier fly models, and drives it with Poisson spike trains on the lamina neurons L1-L3 rather
+      than the photoreceptors, whose column assignments the connectome lacks. The input rate of each lamina cell
+      falls with the distance of an oriented bar from its ommatidium, with layer-specific gains fitted to calcium
+      imaging data, a maximum of 200 Hz and a 20 Hz baseline, neither of which is given a source. Oriented stimuli
+      produce coherent orientation maps in downstream visual neurons from the wiring alone. Read from the arXiv
+      HTML (v1), not held locally.
+    used_for: "vision extension (DEC-027): precedent for a Poisson visual hand-off with an unsourced 200 Hz ceiling (scaffold C15)"
+
+  # --- cognition -----------------------------------------------------------------------------------------------
+  giurfa2013:
+    citation: >
+      Giurfa M (2013). Cognition with few neurons: higher-order learning in insects. Trends in Neurosciences 36:285-294.
+    doi: 10.1016/j.tins.2012.12.011
+    file: cognition/Giurfa2013_cognition-few-neurons.pdf
+    access: paywalled
+    summary: >
+      Reviews evidence that insects, despite small brains, show forms of learning usually considered higher-order:
+      learning abstract concepts such as same and different, extracting rules, configural learning in which a
+      compound means something different from its parts, and learning from others. The review describes the neural
+      circuits thought to support these abilities, especially the mushroom bodies, and argues that claims of
+      concept learning require transfer to novel stimuli, not just learned associations with trained ones.
+    used_for: "SQ1 (elemental versus concept learning; background)"
+
+  mocaiber2011:
+    citation: >
+      Mocaiber I, David IA, Oliveira L, Pereira MG, Volchan E, Figueira I, Vila J, Machado-Pinheiro W (2011).
+      Alcohol, emotion and attention: revisiting the Alcohol Myopia Theory. Psicologia: Reflexao e Critica
+      24:403-410.
+    doi: 10.1590/S0102-79722011000200022
+    file: cognition/Mocaiber2011_alcohol-myopia-revisited.pdf
+    access: open
+    summary: >
+      Reviews Steele and Josephs's alcohol myopia theory and the experiments that followed it. Intoxication is held
+      to shrink attentional capacity, so attention goes to the most salient and provoking cues while subtler cues,
+      such as inhibitory cues about consequences, are processed less; behaviour then follows whichever cues stay in
+      view. The review relates this to emotion and attention studies and treats it as complementing
+      pharmacological accounts. It does not name general disinhibition as a rival account. The open source the
+      study cites for alcohol myopia (Steele and Josephs 1990 and Giancola et al. 2010 have no open copy).
+    used_for: "DEC-026 (the ethanol-like state's rival accounts: myopia against disinhibition)"
+
+  juslin2008:
+    citation: >
+      Juslin P, Karlsson L, Olsson H (2008). Information integration in multiple cue judgment: a division of labor
+      hypothesis. Cognition 106:259-298.
+    doi: 10.1016/j.cognition.2007.02.003
+    file: null
+    access: paywalled
+    summary: >
+      Argues that people judge from several cues either by explicitly abstracting each cue's additive effect and
+      summing them, or, when cues combine non-additively, by memory for whole exemplars, and that the task decides
+      which. The two accounts are separated by how judgments extend to cue combinations not seen in training. Abstract
+      and secondary descriptions read; the experiments were not checked.
+    used_for: "DEC-028 (H1's held-out cue combinations), ANA-H1-01"
+
+  bechtel1998:
+    citation: >
+      Bechtel W, Abrahamsen A, Graham G (1998). The life of cognitive science. In: Bechtel W, Graham G (eds.), A
+      Companion to Cognitive Science. Blackwell, pp. 1-104.
+    doi: null
+    file: null
+    access: paywalled
+    summary: >
+      A history of cognitive science from behaviourism through the computational, connectionist and neural turns,
+      told through its people, institutions and ideas. Among the methods it records psychology taking up, it names
+      signal detection theory, adopted from psychophysics (Green and Swets 1966), as the statistical procedure for
+      separating sensitivity from bias (p. 49). A course reading (held in the course's Readings folder, not in
+      docs/papers/).
+    used_for: "analysis.decision_scale (scaffold C16): course grounding for reading a state as a change in sensitivity or criterion; app Home §7, Mind Q2"
+
+  hautus1995:
+    citation: >
+      Hautus MJ (1995). Corrections for extreme proportions and their biasing effects on estimated values of d'.
+      Behavior Research Methods, Instruments, & Computers 27:46-51.
+    doi: 10.3758/BF03203619
+    file: null
+    access: paywalled
+    summary: >
+      Compares by Monte Carlo simulation two ways to keep d' finite when a hit or false-alarm rate is 0 or 1: the
+      1/(2N) rule, which replaces only the extreme proportions, and the log-linear rule, which adds 0.5 to every
+      count and 1 to every total. The log-linear rule gives less biased estimates, always slightly below the true
+      d'; the 1/(2N) rule is more biased in either direction. Abstract and secondary descriptions read; full text not
+      checked.
+    used_for: "analysis.rate_correction (scaffold C16), ANA-STATE-01"
+
+  perry2017:
+    citation: Perry CJ, Barron AB, Chittka L (2017). The frontiers of insect cognition. Current Opinion in Behavioral Sciences 16:111-118.
+    doi: 10.1016/j.cobeha.2017.05.011
+    file: cognition/Perry2017_frontiers-insect-cognition.pdf
+    access: unverified
+    summary: >
+      Surveys recent research that pushes the limits of insect cognition, including tool use, social learning,
+      numerical abilities and emotion-like states. It asks whether insects should be seen as simple reflex
+      machines or as cognitive-affective agents, argues that evidence for internal states that change how stimuli
+      are evaluated is growing, and identifies the mechanisms behind these states as a frontier where small,
+      mappable insect brains offer an advantage.
+    used_for: "SQ1 (internal states)"
+
+  chittka2019:
+    citation: Chittka L, Giurfa M, Riffell JA (2019). Editorial - The mechanisms of insect cognition. Frontiers in Psychology 10:2751.
+    doi: 10.3389/fpsyg.2019.02751
+    file: cognition/Chittka2019_mechanisms-insect-cognition-editorial.pdf
+    access: open
+    summary: >
+      An editorial introducing a collection of articles on the mechanisms of insect cognition. It argues that the
+      view of insects as rigid reflex machines is outdated, that insects show flexible learning, decision-making
+      and internal states, and that their small nervous systems, increasingly mapped down to individual neurons,
+      make it possible to identify the circuit mechanisms behind cognition. It summarises how the collected
+      articles address perception, learning, memory and decision-making.
+    used_for: "SQ1 (background)"
+
+  danchin2018:
+    citation: >
+      Danchin E, Nöbel S, Pocheville A, et al. (2018). Cultural flies: conformist social learning in fruitflies predicts long-lasting mate-choice traditions. Science 362:1025-1030.
+    doi: 10.1126/science.aat1590
+    file: cognition/Danchin2018_cultural-flies.pdf
+    access: paywalled
+    summary: >
+      Shows that female flies copy the mate choices they observe in other females. Observer females prefer males
+      of the colour they saw being chosen, they conform to the majority choice rather than to single examples, and
+      the preferences are remembered long enough to spread through groups and persist over generations in
+      simulations. These results meet the criteria for culture, suggesting that cultural transmission of mate
+      preferences can occur in insects.
+    used_for: "literature review (social learning; future work)"
+
+  wilson1927:
+    citation: >
+      Wilson EB (1927). Probable inference, the law of succession, and statistical inference. Journal of the
+      American Statistical Association 22(158):209-212.
+    doi: 10.1080/01621459.1927.10502953
+    file: null
+    access: paywalled
+    summary: >
+      The source of the score interval for a binomial proportion now called the Wilson interval. Citation and DOI
+      checked online 2026-11-27 (MaRDI portal; JSTOR lists the same paper as 10.2307/2276774); the paper itself not
+      read, so only the attribution is used here.
+    used_for: "app.saved (the 95% interval on every saved yes rate, DEC-047)"
+
+
+  # --- course readings (CS 6795 Readings folder; appended so no existing [n] moves) ---------------------------
+  shapsoncoe2024:
+    citation: >
+      Shapson-Coe A, Januszewski M, Berger DR, Pope A, Wu Y, Blakely T, Schalek RL, Li PH, Wang S, Maitin-Shepard J,
+      et al. (2024). A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution. Science
+      384:eadk4858.
+    doi: 10.1126/science.adk4858
+    file: null
+    access: open
+    summary: >
+      H01: a cubic millimetre of human temporal cortex, removed in surgery for epilepsy, imaged by electron microscopy
+      and reconstructed. The abstract reports about 57,000 cells, about 230 mm of blood vessels and about 150 million
+      synapses (1.4 petabytes); glia outnumber neurons 2:1. Checked online (abstract), 2026-12-08.
+    used_for: "app Home §4 (how much of a human brain is mapped)"
+
+  microns2025:
+    citation: >
+      MICrONS Consortium (2025). Functional connectomics spanning multiple areas of mouse visual cortex. Nature
+      640:435-447.
+    doi: 10.1038/s41586-025-08790-w
+    file: null
+    access: open
+    summary: >
+      Calcium imaging of about 75,000 neurons in primary and higher visual areas of an awake mouse, co-registered
+      with an electron-microscopy reconstruction of the same cubic millimetre of cortex. Checked online (abstract and
+      PMC record), 2026-12-08.
+    used_for: "app Home §4 (how much of a mouse brain is mapped)"
+
+  azevedo2009:
+    citation: >
+      Azevedo FAC, Carvalho LRB, Grinberg LT, Farfel JM, Ferretti REL, Leite REP, Jacob Filho W, Lent R,
+      Herculano-Houzel S (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically
+      scaled-up primate brain. Journal of Comparative Neurology 513:532-541.
+    doi: 10.1002/cne.21974
+    file: null
+    access: paywalled
+    summary: >
+      Counts the cells of adult male human brains with the isotropic fractionator: 86.1 +/- 8.1 billion neurons
+      (NeuN-positive) and 84.6 +/- 9.8 billion non-neuronal cells. Checked online (abstract, PubMed 19226510),
+      2026-12-08.
+    used_for: "app Home §4 (neurons in a human brain)"
+
+  herculanohouzel2006:
+    citation: >
+      Herculano-Houzel S, Mota B, Lent R (2006). Cellular scaling rules for rodent brains. PNAS 103:12138-12143.
+    doi: 10.1073/pnas.0604911103
+    file: null
+    access: open
+    summary: >
+      Counts neurons and other cells in the brains of six rodent species, mouse to capybara. The mouse brain holds about
+      70.9 million neurons of about 108.7 million cells. Checked online (PMC1567708), 2026-12-08.
+    used_for: "app Home §4 (neurons in a mouse brain)"
+
+  marr1982:
+    citation: >
+      Marr D (1982). Vision: A computational investigation into the human representation and processing of visual
+      information. W. H. Freeman.
+    doi: null
+    file: null
+    access: paywalled
+    summary: >
+      Chapter 1 argues that an information-processing system must be understood at three loosely coupled levels: the
+      computational theory (what problem is solved and why), the representation and algorithm, and the hardware
+      implementation. It warns against inferring algorithms from neurophysiology alone and notes that different
+      algorithms fail in different ways when pushed or deprived of information. The course PDF is the MIT Press 2010
+      reissue (doi 10.7551/mitpress/9780262514620.001.0001). A course reading (held in the course's Readings folder,
+      not in docs/papers/).
+    used_for: "spec §2.1 course grounding (the frame, H2; DEC-030); app Home §7, Mind (framing, Q3, close), glossary marr"
+
+  simon1996:
+    citation: >
+      Simon HA (1996). The sciences of the artificial. MIT Press, Cambridge, MA. 3rd edition.
+    doi: null
+    file: null
+    access: paywalled
+    summary: >
+      Treats artifacts and adaptive systems as interfaces between an inner environment and an outer one, whose inner
+      properties show through only when the environment taxes them. Chapter 2 describes choice by satisficing,
+      accepting an alternative that meets aspirations on every dimension rather than maximising a single score. A
+      course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (the frame, H1, H3, H5; DEC-030); app Home §7, Mind Q4"
+
+  newell1982:
+    citation: >
+      Newell A (1982). The knowledge level. Artificial Intelligence 18:87-127.
+    doi: 10.1016/0004-3702(82)90012-1
+    file: null
+    access: paywalled
+    summary: >
+      Newell's first presidential address to the American Association for Artificial Intelligence. It proposes a
+      knowledge level above the symbol level, at which a system is described by what it knows and its goals, with
+      behaviour predicted by the principle of rationality, and allows that some animals are usefully described at that
+      level. A course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (the frame; DEC-030)"
+
+  rogers2014:
+    citation: >
+      Rogers TT, McClelland JL (2014). Parallel distributed processing at 25: Further explorations in the
+      microstructure of cognition. Cognitive Science 38:1024-1077.
+    doi: 10.1111/cogs.12148
+    file: null
+    access: paywalled
+    summary: >
+      Introduces a special issue marking 25 years of parallel distributed processing, the use of neural network
+      (connectionist) models to explain cognition. It restates the framework's core ideas, among them that knowledge
+      lies in the connection weights and that recognition comes from many individually inconclusive cues processed at
+      once, and cautions that a double dissociation need not reveal separate modules. A course reading (held in the
+      course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (H0, H4, H1, H2; DEC-030); app Home §5 and §7, Mind Q1, Q3, Q4"
+
+  thagard2005:
+    citation: >
+      Thagard P (2005). Mind: Introduction to cognitive science. MIT Press, Cambridge, MA. 2nd edition.
+    doi: null
+    file: null
+    access: paywalled
+    summary: >
+      An introductory textbook that compares the main approaches to explaining the mind (logic, rules, concepts,
+      analogies, images, connections) by their representations and computations. Its later chapters on the brain argue
+      that findings about neurons and chemistry call for expanding and supplementing earlier theories rather than
+      abandoning them. A course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (H4, H5; DEC-030); app Home §7, Mind Q1 and close"
+
+  markman1999:
+    citation: >
+      Markman AB (1999). Knowledge representation. Lawrence Erlbaum Associates, Mahwah, NJ.
+    doi: null
+    file: null
+    access: paywalled
+    summary: >
+      A book on the formats minds use to represent information. Its opening chapter, following Anderson (1978), argues
+      that data from a set of studies can rarely rule out a particular form of mental representation decisively. A
+      course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (H1; DEC-030); app Mind Q4"
+
+  langley2009:
+    citation: >
+      Langley P, Laird JE, Rogers S (2009). Cognitive architectures: Research issues and challenges. Cognitive Systems
+      Research 10:141-160.
+    doi: 10.1016/j.cogsys.2006.07.004
+    file: null
+    access: paywalled
+    summary: >
+      Reviews cognitive architectures, the fixed infrastructure of an intelligent system (its memories,
+      representations and processes), and the open issues they raise. It notes that most architectures decide through
+      one or a few decision modules, typically first judging which actions are allowable and then selecting among them
+      by a score. A course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (H1, H2; DEC-030); app Home §7, Mind Q3, Q4, glossary module"
+
+  brooks1991:
+    citation: >
+      Brooks RA (1991). Intelligence without representation. Artificial Intelligence 47:139-159.
+    doi: 10.1016/0004-3702(91)90053-M
+    file: null
+    access: paywalled
+    summary: >
+      Argues, from mobile robots built at the MIT Artificial Intelligence Laboratory, that intelligent behaviour can
+      be built incrementally from layers that each connect perception directly to action, with no central
+      representation or locus of control. Layers interact by suppressing and inhibiting each other. A course reading
+      (held in the course's Readings folder, not in docs/papers/).
+    used_for: "spec §2.1 course grounding (H2; DEC-030); app Home §7, Mind Q3, glossary layers"
+
+  lecun2015:
+    citation: >
+      LeCun Y, Bengio Y, Hinton G (2015). Deep learning. Nature 521:436-444.
+    doi: 10.1038/nature14539
+    file: null
+    access: paywalled
+    summary: >
+      A review of deep learning, in which networks of many processing layers learn representations of data. It
+      explains supervised learning: the network's adjustable weights are changed over many labelled examples,
+      following the error gradient computed by backpropagation, until its outputs match the labels. The course file is
+      named for Bengio. A course reading (held in the course's Readings folder, not in docs/papers/).
+    used_for: "app Home §5 (what machine learning and neural networks are), glossary ml"
+
+files:
+  tastekin2026_grns:
+    paper: tastekin2026
+    doi: 10.1016/j.cell.2026.08.016
+    path: "connectome/Tastekin2026_supplements/mmc2.xlsx"
+    sha256: 7b28d5f3ae45d68c510b8a3616700f0df2a5a6f2e2d2dba490d172939f2b64c9
+    access: paywalled
+    provides: >
+      Sheet "GRNs": per-body GRN type and subtype for maleCNS, MANC and FAFB-FlyWire (Connectome,
+      Body_ID, Root_Side, Superclass, Class, Subclass, Type, Subtype, Entry_Nerve; "-" = no subtype).
+      Sheet "MNs": feeding motor neurons. Used to validate the taste populations (tests/connectome/test_populations.py).
+
+  shiu2024_connectivity_783:
+    paper: shiu2024
+    doi: 10.1038/s41586-024-07763-9
+    root: data
+    path: "flywire/shiu2024/Connectivity_783.parquet"
+    sha256: efeb23fb99098e9c390f6869969b2a121a2ee92c833cfc45ecb2c1d8e1af0347
+    access: open
+    provides: >
+      Shiu et al.'s published FlyWire v783 connectivity table (github.com/philshiu/Drosophila_brain_model): columns
+      Presynaptic_ID, Postsynaptic_ID, Connectivity (synapse count). Used by scripts/c2/synapse_ratio.py (ISS-008).
+
+  shiu2024_connectivity_630:
+    paper: shiu2024
+    doi: 10.1038/s41586-024-07763-9
+    root: data
+    path: "flywire/shiu2024/2023_03_23_connectivity_630_final.parquet"
+    sha256: 94db8c650533bc36ffa3223f2e62325d5648b8d6bd31c3a4e1c804628c7557b3
+    access: open
+    provides: >
+      The v630 table Shiu et al. calibrated W_syn on (same repository). scripts/c2/synapse_ratio.py compares it with
+      the v783 table on shared neurons to show the factor holds for the calibration table.
+
+  flywire_annotations:
+    paper: schlegel2024
+    doi: 10.1038/s41586-024-07686-5
+    root: data
+    path: "flywire/annotations/Supplemental_file1_neuron_annotations.tsv"
+    sha256: b214970b55d2fbe0853bba536fdcb9e28730f4eb7ab06f600491df795da683cd
+    access: open
+    provides: >
+      FlyWire v783 neuron annotations (github.com/flyconnectome/flywire_annotations): root_id, super_class,
+      cell_type, side (soma side; nerve-entry side for sensory neurons) and dimorphism (from Berg et al.). Used by
+      scripts/c2/synapse_ratio.py to keep cross-matched isomorphic types.
+
+  shiu2024_supplementary_tables:
+    paper: shiu2024
+    doi: 10.1038/s41586-024-07763-9
+    root: data
+    path: "flywire/shiu2024/41586_2024_7763_MOESM2_ESM.xlsx"
+    sha256: 6922e16825aa0c92a28e2a634b073dcad7641e9c9283c4b9d8ee1e34e6d9b8d9
+    access: open
+    provides: >
+      Shiu et al.'s Supplementary Tables (Europe PMC, PMC11446845). Sheet "Supplemental Table 1A Sugar Fir": mean
+      firing rate (30 trials) of every responding FlyWire neuron at sugarR_10Hz..sugarR_200Hz, including MN9_r and
+      MN9_l; also shuffled-network MN9 (1D), MN9 at +/-30% W_syn (11B, 11C) and the prediction scorecard (10). Used
+      by scripts/c2/mn9_check.py as the reference MN9 curve.

@@ -1,0 +1,2485 @@
+{
+ "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+ "c3a_k": null,
+ "settings": {
+  "alpha": 0.05,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 0,
+  "taps_per_cell": 200,
+  "saturation_yes_rate": 0.9,
+  "ceiling_item": "CAL-MALE"
+ },
+ "dopamine": {
+  "condition": "edge_gain:mal->p1=0.0",
+  "points": {
+   "0": {
+    "sdt": {
+     "d": {
+      "change": 0.07534710701321307,
+      "ci": [
+       -0.2669788220517965,
+       0.4163512831645293
+      ],
+      "verdict": "unchanged"
+     },
+     "c": {
+      "change": -0.037673553506606505,
+      "ci": [
+       -0.20967522147793247,
+       0.13496038880697486
+      ],
+      "verdict": "unchanged"
+     },
+     "base": {
+      "d": -0.31765981749861844,
+      "c": 0.11915766481277815
+     },
+     "state": {
+      "d": -0.24231271048540537,
+      "c": 0.08148411130617164
+     }
+    },
+    "saturated": false,
+    "cells": {
+     "base": [
+      [
+       53,
+       136
+      ],
+      [
+       81,
+       157
+      ]
+     ],
+     "state": [
+      [
+       57,
+       136
+      ],
+      [
+       81,
+       157
+      ]
+     ]
+    },
+    "reading": {
+     "row": "neither",
+     "result": "Neither changes",
+     "accounts": [
+      "Can't tell, or deny if cells saturate",
+      "Same"
+     ]
+    }
+   },
+   "1": {
+    "sdt": {
+     "d": {
+      "change": 2.187983018741662,
+      "ci": [
+       1.7449517035249174,
+       2.6200558383576564
+      ],
+      "verdict": "changed"
+     },
+     "c": {
+      "change": -1.1548059489906186,
+      "ci": [
+       -1.372414954811319,
+       -0.9291474038186821
+      ],
+      "verdict": "changed"
+     },
+     "base": {
+      "d": -1.1750223442752878,
+      "c": -1.021586726363596
+     },
+     "state": {
+      "d": 1.0129606744663742,
+      "c": -2.1763926753542147
+     }
+    },
+    "saturated": true,
+    "cells": {
+     "base": [
+      [
+       91,
+       136
+      ],
+      [
+       149,
+       157
+      ]
+     ],
+     "state": [
+      [
+       136,
+       136
+      ],
+      [
+       150,
+       157
+      ]
+     ]
+    },
+    "reading": {
+     "row": "saturated",
+     "result": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')",
+     "accounts": [],
+     "reading": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')"
+    }
+   }
+  }
+ },
+ "octopamine": {
+  "condition": "lesion:octopamine",
+  "points": {
+   "0": {
+    "sdt": {
+     "d": {
+      "change": -0.6408494953063106,
+      "ci": [
+       -0.9919134356495487,
+       -0.30498006976531694
+      ],
+      "verdict": "changed"
+     },
+     "c": {
+      "change": 0.20880683706921307,
+      "ci": [
+       0.04026111908537265,
+       0.3812360283926313
+      ],
+      "verdict": "unchanged"
+     },
+     "base": {
+      "d": -0.31765981749861844,
+      "c": 0.11915766481277815
+     },
+     "state": {
+      "d": -0.9585093128049291,
+      "c": 0.3279645018819912
+     }
+    },
+    "saturated": false,
+    "cells": {
+     "base": [
+      [
+       53,
+       136
+      ],
+      [
+       81,
+       157
+      ]
+     ],
+     "state": [
+      [
+       36,
+       173
+      ],
+      [
+       88,
+       157
+      ]
+     ]
+    },
+    "male_rises": false,
+    "reading": {
+     "row": "wiring",
+     "result": "No change, or yes to male falls",
+     "accounts": [
+      "Expected from the wiring (supplement: octopamine is a modulator the model gives fast synapses, C12)"
+     ]
+    }
+   },
+   "1": {
+    "sdt": {
+     "d": {
+      "change": -1.0521715911275054,
+      "ci": [
+       -1.389084961306755,
+       -0.6477994246009611
+      ],
+      "verdict": "changed"
+     },
+     "c": {
+      "change": -0.5950411678849807,
+      "ci": [
+       -0.7630216792593881,
+       -0.3924261005268237
+      ],
+      "verdict": "changed"
+     },
+     "base": {
+      "d": -1.1750223442752878,
+      "c": -1.021586726363596
+     },
+     "state": {
+      "d": -2.227193935402793,
+      "c": -1.6166278942485768
+     }
+    },
+    "saturated": true,
+    "cells": {
+     "base": [
+      [
+       91,
+       136
+      ],
+      [
+       149,
+       157
+      ]
+     ],
+     "state": [
+      [
+       120,
+       173
+      ],
+      [
+       157,
+       157
+      ]
+     ]
+    },
+    "male_rises": true,
+    "reading": {
+     "row": "saturated",
+     "result": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')",
+     "accounts": [],
+     "reading": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')"
+    }
+   }
+  },
+  "item": {
+   "id": "RES-OA-MALE",
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+   "phenotype": "Octopamine loss raises courtship of males",
+   "source": "certel2007 Fig. 2a-b (male-directed wing extension ~3% vs 16% of courtship time); andrews2014 Fig. 3F; expected to fail on the wiring (C12b, DEC-028)",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 157,
+     "n_b": 157,
+     "a": 0.5605095541401274,
+     "b": 0.5159235668789809,
+     "difference": 0.04458598726114649,
+     "ratio": 1.0864197530864197,
+     "p": 0.2485428818063597,
+     "passes": false,
+     "ci": [
+      -0.06369426751592355,
+      0.15923566878980888
+     ]
+    },
+    "1": {
+     "n_a": 157,
+     "n_b": 157,
+     "a": 1.0,
+     "b": 0.9490445859872612,
+     "difference": 0.05095541401273884,
+     "ratio": 1.0536912751677852,
+     "p": 0.003565181637176273,
+     "passes": true,
+     "ci": [
+      0.019108280254777066,
+      0.08917197452229297
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  }
+ },
+ "ethanol": {
+  "gains": {
+   "0.625": {
+    "0": {
+     "reading": {
+      "row": "ignition",
+      "result": "The network ignites (yes to everything)",
+      "accounts": [
+       "Can't tell: the result is ignition (DEC-025)",
+       "Same"
+      ]
+     },
+     "effect": null,
+     "base_weights": null,
+     "sdt": {
+      "sdt": null,
+      "saturated": null
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 53,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 52,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 88,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 48,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 56,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 96,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 90,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 88,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 42,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 63,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 46,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 40,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 81,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 86,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 69,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 0,
+        "decided_n": 1,
+        "already_singing": 0.995
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 1,
+        "already_singing": 0.995
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       }
+      }
+     }
+    },
+    "1": {
+     "reading": {
+      "row": "ignition",
+      "result": "The network ignites (yes to everything)",
+      "accounts": [
+       "Can't tell: the result is ignition (DEC-025)",
+       "Same"
+      ]
+     },
+     "effect": null,
+     "base_weights": null,
+     "sdt": {
+      "sdt": null,
+      "saturated": null
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 91,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 114,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 26,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 4,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 143,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 11,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 139,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 52,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 8,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 149,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 146,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 124,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 0,
+        "decided_n": 1,
+        "already_singing": 0.995
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 1,
+        "already_singing": 0.995
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       },
+       "combo:or67d_orn": {
+        "yes": 0,
+        "decided_n": 0,
+        "already_singing": 1.0
+       }
+      }
+     }
+    }
+   },
+   "0.8": {
+    "0": {
+     "reading": {
+      "row": "ignition",
+      "result": "The network ignites (yes to everything)",
+      "accounts": [
+       "Can't tell: the result is ignition (DEC-025)",
+       "Same"
+      ]
+     },
+     "effect": {
+      "interaction_lr": 7.267933580109457,
+      "interaction_p": 0.12238866362289902,
+      "weights": {
+       "f_cells_fore": {
+        "change": 0.19755865741956347,
+        "ci": [
+         -0.14395750008029648,
+         0.5549602593448795
+        ]
+       },
+       "m_cells_fore": {
+        "change": -0.2460052053114237,
+        "ci": [
+         -0.5886725032989775,
+         0.08796855069828742
+        ]
+       },
+       "gr32a_grn": {
+        "change": 0.12428667229634804,
+        "ci": [
+         -0.21133226483966355,
+         0.4567221010591177
+        ]
+       },
+       "or67d_orn": {
+        "change": -0.4488766403802453,
+        "ci": [
+         -0.7935285739272236,
+         -0.10329839826421566
+        ]
+       }
+      },
+      "intercept": {
+       "change": 0.7222249777665032,
+       "ci": [
+        0.269675265202365,
+        1.1852187038005118
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": -0.5017550460633015,
+      "f_cells_fore": 0.18565129506627173,
+      "m_cells_fore": 0.03873504556243893,
+      "gr32a_grn": -0.07984629643692415,
+      "or67d_orn": 0.5878501558413247
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": 0.4490727231761801,
+        "ci": [
+         -0.3141937326718671,
+         1.2482939111387354
+        ],
+        "verdict": "can't tell"
+       },
+       "c": {
+        "change": -0.3527581224396644,
+        "ci": [
+         -0.7679148190863446,
+         0.02535363292823111
+        ],
+        "verdict": "can't tell"
+       },
+       "base": {
+        "d": -0.31765981749861844,
+        "c": 0.11915766481277815
+       },
+       "state": {
+        "d": 0.13141290567756164,
+        "c": -0.23360045762688628
+       }
+      },
+      "saturated": false,
+      "cells": {
+       "base": [
+        [
+         53,
+         136
+        ],
+        [
+         81,
+         157
+        ]
+       ],
+       "state": [
+        [
+         10,
+         16
+        ],
+        [
+         8,
+         14
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 53,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 52,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 88,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 48,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 56,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 96,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 90,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 88,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 42,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 63,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 46,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 40,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 81,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 86,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 69,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 10,
+        "decided_n": 16,
+        "already_singing": 0.92
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 7,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 5,
+        "decided_n": 5,
+        "already_singing": 0.975
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 9,
+        "decided_n": 11,
+        "already_singing": 0.945
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 8,
+        "already_singing": 0.96
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 7,
+        "decided_n": 10,
+        "already_singing": 0.95
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 6,
+        "decided_n": 9,
+        "already_singing": 0.955
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 5,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:gr32a_grn": {
+        "yes": 2,
+        "decided_n": 4,
+        "already_singing": 0.98
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 6,
+        "decided_n": 9,
+        "already_singing": 0.955
+       },
+       "combo:m_cells_fore": {
+        "yes": 4,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 11,
+        "already_singing": 0.945
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 8,
+        "decided_n": 14,
+        "already_singing": 0.93
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 6,
+        "decided_n": 10,
+        "already_singing": 0.95
+       },
+       "combo:or67d_orn": {
+        "yes": 6,
+        "decided_n": 8,
+        "already_singing": 0.96
+       }
+      }
+     }
+    },
+    "1": {
+     "reading": {
+      "row": "ignition",
+      "result": "The network ignites (yes to everything)",
+      "accounts": [
+       "Can't tell: the result is ignition (DEC-025)",
+       "Same"
+      ]
+     },
+     "effect": {
+      "interaction_lr": 12.945256051450997,
+      "interaction_p": 0.01154640347699153,
+      "weights": {
+       "f_cells_fore": {
+        "change": 0.6598132766431951,
+        "ci": [
+         0.3399809816344671,
+         0.9947439938403164
+        ]
+       },
+       "m_cells_fore": {
+        "change": 0.055003468649794135,
+        "ci": [
+         -0.22539254787263976,
+         0.35040322295204207
+        ]
+       },
+       "gr32a_grn": {
+        "change": 0.16310848347555296,
+        "ci": [
+         -0.12500774247894703,
+         0.4525136704032244
+        ]
+       },
+       "or67d_orn": {
+        "change": -0.8180128466554148,
+        "ci": [
+         -1.0706490051065423,
+         -0.554966812124502
+        ]
+       }
+      },
+      "intercept": {
+       "change": 0.06737043925939687,
+       "ci": [
+        -0.3506551979713281,
+        0.4866569060180881
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": 0.27720240170895016,
+      "f_cells_fore": -0.41139747370264146,
+      "m_cells_fore": -0.3817370410845636,
+      "gr32a_grn": -1.5557854212898408,
+      "or67d_orn": 2.98389073975406
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": 0.9426021766946582,
+        "ci": [
+         0.02069527099934303,
+         1.9435018402684061
+        ],
+        "verdict": "changed"
+       },
+       "c": {
+        "change": -0.1437547553906895,
+        "ci": [
+         -0.6886818191041929,
+         0.24418803025275215
+        ],
+        "verdict": "can't tell"
+       },
+       "base": {
+        "d": -1.1750223442752878,
+        "c": -1.021586726363596
+       },
+       "state": {
+        "d": -0.23242016758062967,
+        "c": -1.1653414817542855
+       }
+      },
+      "saturated": false,
+      "cells": {
+       "base": [
+        [
+         91,
+         136
+        ],
+        [
+         149,
+         157
+        ]
+       ],
+       "state": [
+        [
+         14,
+         16
+        ],
+        [
+         13,
+         14
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 91,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 114,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 26,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 4,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 143,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 11,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 139,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 52,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 8,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 149,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 146,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 124,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 14,
+        "decided_n": 16,
+        "already_singing": 0.92
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 5,
+        "decided_n": 5,
+        "already_singing": 0.975
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 8,
+        "decided_n": 11,
+        "already_singing": 0.945
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 8,
+        "already_singing": 0.96
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 9,
+        "decided_n": 10,
+        "already_singing": 0.95
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 9,
+        "decided_n": 9,
+        "already_singing": 0.955
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 7,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 4,
+        "already_singing": 0.98
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 9,
+        "decided_n": 9,
+        "already_singing": 0.955
+       },
+       "combo:m_cells_fore": {
+        "yes": 3,
+        "decided_n": 7,
+        "already_singing": 0.965
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 11,
+        "already_singing": 0.945
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 13,
+        "decided_n": 14,
+        "already_singing": 0.93
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 10,
+        "decided_n": 10,
+        "already_singing": 0.95
+       },
+       "combo:or67d_orn": {
+        "yes": 8,
+        "decided_n": 8,
+        "already_singing": 0.96
+       }
+      }
+     }
+    }
+   },
+   "1.25": {
+    "0": {
+     "reading": {
+      "row": "floor",
+      "result": "The network ignites, signs reversed (no to everything)",
+      "accounts": [
+       "Can't tell: the result is a floor",
+       "Same"
+      ]
+     },
+     "effect": {
+      "interaction_lr": 8.422396875196682,
+      "interaction_p": 0.07727470705793119,
+      "weights": {
+       "f_cells_fore": {
+        "change": -0.34759814677734735,
+        "ci": [
+         -0.5615331301720469,
+         -0.14845732543890716
+        ]
+       },
+       "m_cells_fore": {
+        "change": 0.024696348168898378,
+        "ci": [
+         -0.1898780079770994,
+         0.24304265674296893
+        ]
+       },
+       "gr32a_grn": {
+        "change": 0.1913170979025202,
+        "ci": [
+         -0.01169590647989623,
+         0.40713317901265084
+        ]
+       },
+       "or67d_orn": {
+        "change": -0.027773253297494083,
+        "ci": [
+         -0.2347582013809109,
+         0.18966374415481765
+        ]
+       }
+      },
+      "intercept": {
+       "change": -2.1195952129617237,
+       "ci": [
+        -2.4462361892246705,
+        -1.8429947390045474
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": -0.5017550460633015,
+      "f_cells_fore": 0.18565129506627173,
+      "m_cells_fore": 0.03873504556243893,
+      "gr32a_grn": -0.07984629643692415,
+      "or67d_orn": 0.5878501558413247
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": -0.19548262022396018,
+        "ci": [
+         -0.7980001291901132,
+         0.33275996151617804
+        ],
+        "verdict": "can't tell"
+       },
+       "c": {
+        "change": 2.0584559076155253,
+        "ci": [
+         1.8322391887675766,
+         2.3970712910539334
+        ],
+        "verdict": "changed"
+       },
+       "base": {
+        "d": -0.31765981749861844,
+        "c": 0.11915766481277815
+       },
+       "state": {
+        "d": -0.5131424377225786,
+        "c": 2.1776135724283034
+       }
+      },
+      "saturated": false,
+      "cells": {
+       "base": [
+        [
+         53,
+         136
+        ],
+        [
+         81,
+         157
+        ]
+       ],
+       "state": [
+        [
+         1,
+         200
+        ],
+        [
+         5,
+         200
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 53,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 52,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 88,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 48,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 56,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 96,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 90,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 88,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 42,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 63,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 46,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 40,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 81,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 86,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 69,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 2,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 6,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 2,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 4,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 5,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 6,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:or67d_orn": {
+        "yes": 4,
+        "decided_n": 200,
+        "already_singing": 0.0
+       }
+      }
+     }
+    },
+    "1": {
+     "reading": {
+      "row": "saturated",
+      "result": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')",
+      "accounts": [],
+      "reading": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')"
+     },
+     "effect": {
+      "interaction_lr": 185.1649798839901,
+      "interaction_p": 5.79602291179659e-39,
+      "weights": {
+       "f_cells_fore": {
+        "change": 0.17497890201754018,
+        "ci": [
+         -0.0130666852599898,
+         0.3645654717524355
+        ]
+       },
+       "m_cells_fore": {
+        "change": 0.11127791545614142,
+        "ci": [
+         -0.09377957046387922,
+         0.3224486781703752
+        ]
+       },
+       "gr32a_grn": {
+        "change": 0.6596134407032677,
+        "ci": [
+         0.41998733023660684,
+         0.8986012484663659
+        ]
+       },
+       "or67d_orn": {
+        "change": 1.3267667323107872,
+        "ci": [
+         1.0910635632208017,
+         1.5982290014843539
+        ]
+       }
+      },
+      "intercept": {
+       "change": -1.8091852221080909,
+       "ci": [
+        -2.0533688045496614,
+        -1.594534190286046
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": 0.27720240170895016,
+      "f_cells_fore": -0.41139747370264146,
+      "m_cells_fore": -0.3817370410845636,
+      "gr32a_grn": -1.5557854212898408,
+      "or67d_orn": 2.98389073975406
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": -1.9457503046741784,
+        "ci": [
+         -2.4308727576501203,
+         -1.4877485847558187
+        ],
+        "verdict": "changed"
+       },
+       "c": {
+        "change": 0.9584498691878023,
+        "ci": [
+         0.7356271898371648,
+         1.2115968594015085
+        ],
+        "verdict": "changed"
+       },
+       "base": {
+        "d": -1.1750223442752878,
+        "c": -1.021586726363596
+       },
+       "state": {
+        "d": -3.1207726489494663,
+        "c": -0.06313685717579376
+       }
+      },
+      "saturated": false,
+      "cells": {
+       "base": [
+        [
+         91,
+         136
+        ],
+        [
+         149,
+         157
+        ]
+       ],
+       "state": [
+        [
+         13,
+         200
+        ],
+        [
+         190,
+         200
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 91,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 114,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 26,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 4,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 143,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 11,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 139,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 52,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 8,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 149,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 146,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 124,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 13,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 178,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 2,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 186,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 199,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 1,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 190,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 199,
+        "decided_n": 199,
+        "already_singing": 0.005
+       },
+       "combo:or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       }
+      }
+     }
+    }
+   },
+   "1.6": {
+    "0": {
+     "reading": {
+      "row": "floor",
+      "result": "The network ignites, signs reversed (no to everything)",
+      "accounts": [
+       "Can't tell: the result is a floor",
+       "Same"
+      ]
+     },
+     "effect": {
+      "interaction_lr": 5.9861369078153075,
+      "interaction_p": 0.20018597239848654,
+      "weights": {
+       "f_cells_fore": {
+        "change": -0.18565129490314403,
+        "ci": [
+         -0.27548521291282124,
+         -0.09590701112041569
+        ]
+       },
+       "m_cells_fore": {
+        "change": -0.038735045442657406,
+        "ci": [
+         -0.12999637587287108,
+         0.05115392879754165
+        ]
+       },
+       "gr32a_grn": {
+        "change": 0.07984629620557708,
+        "ci": [
+         -0.010676101506402327,
+         0.17163847034695587
+        ]
+       },
+       "or67d_orn": {
+        "change": -0.5878501558117187,
+        "ci": [
+         -0.6795174327651179,
+         -0.4979515004770001
+        ]
+       }
+      },
+      "intercept": {
+       "change": -2.3068849648349223,
+       "ci": [
+        -2.42322040734473,
+        -2.1878262755112425
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": -0.5017550460633015,
+      "f_cells_fore": 0.18565129506627173,
+      "m_cells_fore": 0.03873504556243893,
+      "gr32a_grn": -0.07984629643692415,
+      "or67d_orn": 0.5878501558413247
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": 0.31765981749861844,
+        "ci": [
+         0.08069431279569711,
+         0.5580385070371853
+        ],
+        "verdict": "can't tell"
+       },
+       "c": {
+        "change": 2.689482346056596,
+        "ci": [
+         2.565885310914951,
+         2.811546187164609
+        ],
+        "verdict": "changed"
+       },
+       "base": {
+        "d": -0.31765981749861844,
+        "c": 0.11915766481277815
+       },
+       "state": {
+        "d": 0.0,
+        "c": 2.8086400108693743
+       }
+      },
+      "saturated": true,
+      "cells": {
+       "base": [
+        [
+         53,
+         136
+        ],
+        [
+         81,
+         157
+        ]
+       ],
+       "state": [
+        [
+         0,
+         200
+        ],
+        [
+         0,
+         200
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 53,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 52,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 88,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 48,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 56,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 96,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 90,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 88,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 42,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 63,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 46,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 40,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 81,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 86,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 69,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:or67d_orn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       }
+      }
+     }
+    },
+    "1": {
+     "reading": {
+      "row": "saturated",
+      "result": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')",
+      "accounts": [],
+      "reading": "Can't tell: a cell is saturated (outcomes.md, 'Saturated cells')"
+     },
+     "effect": {
+      "interaction_lr": 341.79832170615714,
+      "interaction_p": 1.0344541261837987e-72,
+      "weights": {
+       "f_cells_fore": {
+        "change": 0.23840061838844948,
+        "ci": [
+         0.018027631125073423,
+         0.46238354487151173
+        ]
+       },
+       "m_cells_fore": {
+        "change": 0.42275197857216074,
+        "ci": [
+         0.19837132110743383,
+         0.6627873001819116
+        ]
+       },
+       "gr32a_grn": {
+        "change": 1.1168713206041228,
+        "ci": [
+         0.9291011012603358,
+         1.3540120343862314
+        ]
+       },
+       "or67d_orn": {
+        "change": 2.2887460547107756,
+        "ci": [
+         2.115270038746013,
+         2.483124721833628
+        ]
+       }
+      },
+      "intercept": {
+       "change": -2.8166045334356626,
+       "ci": [
+        -3.0211702708125014,
+        -2.6378638407219457
+       ]
+      }
+     },
+     "base_weights": {
+      "intercept": 0.27720240170895016,
+      "f_cells_fore": -0.41139747370264146,
+      "m_cells_fore": -0.3817370410845636,
+      "gr32a_grn": -1.5557854212898408,
+      "or67d_orn": 2.98389073975406
+     },
+     "sdt": {
+      "sdt": {
+       "d": {
+        "change": -3.7439949606509124,
+        "ci": [
+         -4.3127793165218,
+         -3.286535398786582
+        ],
+        "verdict": "changed"
+       },
+       "c": {
+        "change": 1.3707180847698706,
+        "ci": [
+         1.0871156198521894,
+         1.600360130392013
+        ],
+        "verdict": "changed"
+       },
+       "base": {
+        "d": -1.1750223442752878,
+        "c": -1.021586726363596
+       },
+       "state": {
+        "d": -4.9190173049262,
+        "c": 0.3491313584062745
+       }
+      },
+      "saturated": true,
+      "cells": {
+       "base": [
+        [
+         91,
+         136
+        ],
+        [
+         149,
+         157
+        ]
+       ],
+       "state": [
+        [
+         0,
+         200
+        ],
+        [
+         197,
+         200
+        ]
+       ]
+      }
+     },
+     "cells": {
+      "base": {
+       "combo:f_cells_fore": {
+        "yes": 91,
+        "decided_n": 136,
+        "already_singing": 0.32
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 5,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 114,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 26,
+        "decided_n": 142,
+        "already_singing": 0.29
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 4,
+        "decided_n": 144,
+        "already_singing": 0.28
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 143,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 148,
+        "decided_n": 148,
+        "already_singing": 0.26
+       },
+       "combo:gr32a_grn": {
+        "yes": 11,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 139,
+        "decided_n": 139,
+        "already_singing": 0.305
+       },
+       "combo:m_cells_fore": {
+        "yes": 52,
+        "decided_n": 140,
+        "already_singing": 0.3
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 8,
+        "decided_n": 155,
+        "already_singing": 0.225
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 149,
+        "decided_n": 157,
+        "already_singing": 0.215
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 146,
+        "decided_n": 146,
+        "already_singing": 0.27
+       },
+       "combo:or67d_orn": {
+        "yes": 124,
+        "decided_n": 124,
+        "already_singing": 0.38
+       }
+      },
+      "state": {
+       "combo:f_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 194,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 199,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+m_cells_fore+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:f_cells_fore+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:gr32a_grn+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn": {
+        "yes": 0,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+gr32a_grn+or67d_orn": {
+        "yes": 197,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:m_cells_fore+or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       },
+       "combo:or67d_orn": {
+        "yes": 200,
+        "decided_n": 200,
+        "already_singing": 0.0
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "h4": {
+  "rates": {
+   "0": [
+    [
+     0.0,
+     57,
+     136
+    ],
+    [
+     0.2,
+     57,
+     136
+    ],
+    [
+     0.4,
+     52,
+     136
+    ],
+    [
+     0.6,
+     52,
+     136
+    ],
+    [
+     0.8,
+     54,
+     136
+    ],
+    [
+     1.0,
+     53,
+     136
+    ]
+   ],
+   "1": [
+    [
+     0.0,
+     136,
+     136
+    ],
+    [
+     0.2,
+     136,
+     136
+    ],
+    [
+     0.4,
+     128,
+     136
+    ],
+    [
+     0.6,
+     125,
+     136
+    ],
+    [
+     0.8,
+     111,
+     136
+    ],
+    [
+     1.0,
+     91,
+     136
+    ]
+   ]
+  },
+  "fit": {
+   "0": null,
+   "1": null
+  },
+  "fit_target": 0.442,
+  "p1_silent": {
+   "0": false,
+   "1": false
+  },
+  "item": {
+   "id": "RES-DA-NO-INHIBITION",
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+   "phenotype": "Removing mAL inhibition of P1 raises courtship far above the no-dopamine state (H4)",
+   "source": "zhang2018 Table S1 rows 38, 36 (P1>pHCl-RNAi in DopR2 mutants 41.2%, 31.9-54.7, vs DopR2 mutants 4.4%; DEC-028); row 31 (88.5%, 0-96.2) is context only",
+   "direction": "greater",
+   "measure": "yes_rate",
+   "points": {
+    "0": {
+     "n_a": 136,
+     "n_b": 136,
+     "a": 0.41911764705882354,
+     "b": 0.3897058823529412,
+     "difference": 0.02941176470588236,
+     "ratio": 1.0754716981132075,
+     "p": 0.3554963435269077,
+     "passes": false,
+     "ci": [
+      -0.08823529411764702,
+      0.14705882352941174
+     ]
+    },
+    "1": {
+     "n_a": 136,
+     "n_b": 136,
+     "a": 1.0,
+     "b": 0.6691176470588235,
+     "difference": 0.3308823529411765,
+     "ratio": 1.4945054945054945,
+     "p": 3.560611099355166e-16,
+     "passes": true,
+     "ci": [
+      0.25735294117647056,
+      0.4117647058823529
+     ]
+    }
+   },
+   "scored": true,
+   "passes": false
+  },
+  "reading": {
+   "row": "against",
+   "result": "g = 0 vs g = 1 fails",
+   "accounts": [
+    "n/a",
+    "Against C4's account (P1 fires, the gain acts, the item fails)"
+   ],
+   "ratios": {
+    "0": 1.0754716981132075,
+    "1": 1.4945054945054945
+   },
+   "fly_ratio": 9.363636363636363,
+   "per_point": {
+    "0": "against",
+    "1": "passes"
+   }
+  }
+ },
+ "rungs": {
+  "first_pass": {
+   "CAL-FEMALE-NOCUE": null,
+   "CAL-FEMALE-SHUFFLED": "m1",
+   "CAL-MALE": null,
+   "CAL-MATED": null,
+   "CAL-OR67D-FEMALE": null,
+   "CAL-P1-GRADED": "m0",
+   "CAL-P1-THRESHOLD": null
+  },
+  "rows": [
+   "first_later",
+   "no_rung"
+  ],
+  "readings": [
+   {
+    "row": "first_later",
+    "result": "Items first pass on M1 or M2",
+    "accounts": [
+     "Against: supplement (electrical synapses and receptor signs the connectome can't record)",
+     "Supported, naming the rung"
+    ]
+   },
+   {
+    "row": "no_rung",
+    "result": "No rung passes",
+    "accounts": [
+     "Against",
+     "Against both; the report names the items that fail on every rung"
+    ]
+   }
+  ]
+ },
+ "synthesis": {
+  "0": {
+   "states": {
+    "dopamine": {
+     "c": "unchanged",
+     "d": "unchanged",
+     "reweighting": "not measured"
+    },
+    "octopamine": {
+     "c": "unchanged",
+     "d": "falls",
+     "reweighting": "not measured"
+    },
+    "ethanol=0.625": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=0.8": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=1.25": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=1.6": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    }
+   },
+   "readable": [
+    "dopamine",
+    "octopamine"
+   ],
+   "moving": [
+    "octopamine"
+   ],
+   "reading": "can't tell: only octopamine moves a term"
+  },
+  "1": {
+   "states": {
+    "dopamine": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "not measured"
+    },
+    "octopamine": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "not measured"
+    },
+    "ethanol=0.625": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=0.8": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=1.25": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    },
+    "ethanol=1.6": {
+     "c": "can't tell",
+     "d": "can't tell",
+     "reweighting": "can't tell"
+    }
+   },
+   "readable": [],
+   "moving": [],
+   "reading": "can't tell"
+  }
+ }
+}

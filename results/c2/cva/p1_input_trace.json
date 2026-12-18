@@ -1,0 +1,258 @@
+{
+ "model": "m2",
+ "modifications": [
+  {
+   "value": 0,
+   "k": {
+    "eln_pn": 0.001084660083192197,
+    "eln_eln": 0.032441038576223546,
+    "pn_pn": 0.00799463530045162
+   },
+   "pairs": {
+    "eln_pn": 12592,
+    "eln_eln": 1081,
+    "pn_pn": 859
+   },
+   "synapses_removed": 175798,
+   "connections_removed": 12433,
+   "condition": "gap_junctions:antennal_lobe",
+   "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+  },
+  {
+   "made_excitatory": [
+    "f_cells_fore",
+    "vab3"
+   ],
+   "n_neurons": 71,
+   "condition": "sign_excitatory:f_cells_fore+vab3",
+   "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+  }
+ ],
+ "seeds": [
+  0,
+  63
+ ],
+ "sweep_point": 1,
+ "git": {
+  "head": "300e7d65263c1b03aa11327d86389c17c86f6da7",
+  "clean": false
+ },
+ "targets": {
+  "p1": {
+   "spikes_per_tap": {
+    "or67d_female": 65.46875,
+    "virgin_female": 48.375
+   },
+   "top": [
+    {
+     "type": "LH008m",
+     "sign": 1,
+     "drive": 28772.359375
+    },
+    {
+     "type": "LH004m",
+     "sign": -1,
+     "drive": -27319.578125
+    },
+    {
+     "type": "AVLP743m",
+     "sign": -1,
+     "drive": -25071.40625
+    },
+    {
+     "type": "LH007m",
+     "sign": -1,
+     "drive": -20234.328125
+    },
+    {
+     "type": "LH003m",
+     "sign": 1,
+     "drive": 11328.0625
+    },
+    {
+     "type": "oviIN",
+     "sign": -1,
+     "drive": -10083.125
+    },
+    {
+     "type": "PVLP206m",
+     "sign": 1,
+     "drive": 9514.390625
+    },
+    {
+     "type": "SIP101m",
+     "sign": -1,
+     "drive": -9206.9375
+    },
+    {
+     "type": "PVLP208m",
+     "sign": 1,
+     "drive": 8461.96875
+    },
+    {
+     "type": "VES205m",
+     "sign": 1,
+     "drive": 8005.890625
+    },
+    {
+     "type": "AVLP720m",
+     "sign": 1,
+     "drive": 7679.53125
+    },
+    {
+     "type": "SIP111m",
+     "sign": 1,
+     "drive": 6881.765625
+    },
+    {
+     "type": "DA1_lPN",
+     "sign": 1,
+     "drive": 6782.609375
+    },
+    {
+     "type": "LHAV4c1",
+     "sign": -1,
+     "drive": -4782.140625
+    },
+    {
+     "type": "OA-VUMa8",
+     "sign": 1,
+     "drive": 4732.4375
+    },
+    {
+     "type": "LH006m",
+     "sign": 1,
+     "drive": 4695.015625
+    },
+    {
+     "type": "pC1x_c",
+     "sign": 1,
+     "drive": 4013.453125
+    },
+    {
+     "type": "SMP702m",
+     "sign": -1,
+     "drive": -3903.3125
+    },
+    {
+     "type": "LH002m",
+     "sign": 1,
+     "drive": 3751.796875
+    },
+    {
+     "type": "OA-VUMa1",
+     "sign": 1,
+     "drive": 3704.4375
+    }
+   ]
+  },
+  "pip_e_song": {
+   "spikes_per_tap": {
+    "or67d_female": 172.90625,
+    "virgin_female": 0.03125
+   },
+   "top": [
+    {
+     "type": "AL-AST1",
+     "sign": 1,
+     "drive": 48772.734375
+    },
+    {
+     "type": "LH008m",
+     "sign": 1,
+     "drive": 17162.34375
+    },
+    {
+     "type": "SIP111m",
+     "sign": 1,
+     "drive": 8645.703125
+    },
+    {
+     "type": "VES205m",
+     "sign": 1,
+     "drive": 8140.53125
+    },
+    {
+     "type": "AN06B004",
+     "sign": -1,
+     "drive": -7141.59375
+    },
+    {
+     "type": "SIP110m_b",
+     "sign": 1,
+     "drive": 5466.203125
+    },
+    {
+     "type": "SIP110m_a",
+     "sign": 1,
+     "drive": 2631.9375
+    },
+    {
+     "type": "LH002m",
+     "sign": 1,
+     "drive": 2318.28125
+    },
+    {
+     "type": "LH006m",
+     "sign": 1,
+     "drive": 2134.828125
+    },
+    {
+     "type": "VES001",
+     "sign": -1,
+     "drive": -1906.9375
+    },
+    {
+     "type": "OA-VUMa1",
+     "sign": 1,
+     "drive": 1846.265625
+    },
+    {
+     "type": "PLP019",
+     "sign": -1,
+     "drive": -1785.796875
+    },
+    {
+     "type": "GNG494",
+     "sign": 1,
+     "drive": 1722.90625
+    },
+    {
+     "type": "SMP163",
+     "sign": -1,
+     "drive": -1594.265625
+    },
+    {
+     "type": "GNG149",
+     "sign": -1,
+     "drive": -1540.921875
+    },
+    {
+     "type": "pC1x_c",
+     "sign": 1,
+     "drive": 1536.25
+    },
+    {
+     "type": "GNG583",
+     "sign": 1,
+     "drive": 1378.59375
+    },
+    {
+     "type": "CL248",
+     "sign": -1,
+     "drive": -1241.4375
+    },
+    {
+     "type": "SAD043",
+     "sign": -1,
+     "drive": -1217.6875
+    },
+    {
+     "type": "LH007m",
+     "sign": -1,
+     "drive": -1137.140625
+    }
+   ]
+  }
+ }
+}

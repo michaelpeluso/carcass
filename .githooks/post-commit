@@ -1,0 +1,9 @@
+#!/bin/sh
+# Regenerate docs/CODEBASE.md (git-ignored) after every commit.
+# Never blocks or fails a commit.
+root="$(git rev-parse --show-toplevel)" || exit 0
+py="$root/.venv/Scripts/python"
+[ -x "$py" ] || py="$root/.venv/bin/python"
+[ -x "$py" ] || py="python"
+"$py" -m flytrap.tools.codebase_map >/dev/null 2>&1 || true
+exit 0

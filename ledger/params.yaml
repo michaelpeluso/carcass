@@ -1,0 +1,153 @@
+# Every model constant, one per line: value (and sweep), unit, desc, scaffold, source, note.
+# `source` is a paper key in ledger/literature.yaml (e.g. shiu2024); `scaffold` an ID in ledger/scaffolds.yaml, which
+# holds the full evidence and decisions. `value: null` means "not chosen yet": code that asks for it fails.
+# New entries go through the /ledger-review skill (rule 4: options, citation, justification, sweep).
+# A value fitted on a fly result rather than measured (DEC-034) opens its note with "fitted, not measured (on
+# behaviour|physiology: <target>)" (2026-11-22), so every such number can be listed by one search.
+
+lif:  # shiu2024 Methods; identical in the published code (model.py)
+  v_rest:                        {value: -52.0, unit: mV, desc: "resting potential", source: shiu2024}
+  v_reset:                       {value: -52.0, unit: mV, desc: "potential after a spike", source: shiu2024}
+  v_threshold:                   {value: -45.0, unit: mV, desc: "spike threshold", source: shiu2024}
+  r_membrane:                    {value: 10.0, unit: kohm*cm^2, desc: "membrane resistance", source: shiu2024, note: "documentation only"}
+  c_membrane:                    {value: 2.0, unit: uF/cm^2, desc: "membrane capacitance", source: shiu2024, note: "documentation only"}
+  tau_membrane:                  {value: 20.0, unit: ms, desc: "membrane time constant", source: shiu2024, note: "= r_membrane * c_membrane"}
+  t_refractory:                  {value: 2.2, unit: ms, desc: "refractory period", source: shiu2024}
+  tau_syn:                       {value: 5.0, unit: ms, desc: "synaptic decay time", source: shiu2024}
+  t_delay:                       {value: 1.8, unit: ms, desc: "spike-to-synapse delay", source: shiu2024}
+  dt:                            {value: 0.1, unit: ms, desc: "simulation time step", source: shiu2024, note: "Brian2 default in Shiu's code"}
+  w_syn:                         {value: 0.275, unit: mV, desc: "weight per synapse (FlyWire)", scaffold: "B2", source: shiu2024, note: "fitted, not measured (Shiu 2024, on physiology: 100 Hz sugar input drives MN9 to mn9_calibration_fraction of its max); the one free parameter; MaleCNS runs use malecns_calibration.w_syn_malecns"}
+
+stimulation:  # how a sensory neuron is driven at a requested rate
+  f_poi:                         {value: 250, unit: dimensionless, desc: "input weight multiplier", source: shiu2024, note: "kick = w_syn x f_poi: 68.75 mV at 0.275, 39.75 mV at 0.159; fires from rest unless inhibited past it (ISS-016)"}
+  t_refractory_stimulated:       {value: 0.0, unit: ms, desc: "refractory period of driven neurons", source: shiu2024}
+
+signs:  # scaffold B1 decisions D1/D2, scaffold B3
+  inhibitory_nts:                {value: [gaba, glutamate, histamine], desc: "inhibitory transmitters", scaffold: "B1", source: "shiu2024, hardie1989, pantazis2008"}
+  inhibitory_fraction_threshold: {value: 0.5, unit: fraction, desc: "inhibitory-site share for a minus sign", scaffold: "B1", source: shiu2024, note: "inhibitory iff more than this"}
+  no_fast_transmission_nts:      {value: [dopamine], desc: "transmitters with no fast output", scaffold: "B3", source: "karam2020, zhang2018, bargmann2013", note: "the four cloned fly dopamine receptors are all GPCRs (Karam); dopamine alone does not excite P1 (Zhang Fig. S4H-I); by consensus_nt, not the per-synapse vote; reviewed 2026-11-04"}
+  min_synapse_confidence:        {value: 0.5, unit: probability, desc: "synapse detection cutoff", scaffold: "B1", source: "berg2025, berg2026, nern2025", note: "the release's own cutoff, precision 0.82 / recall 0.81 (Berg 2025 Fig. S9e; Berg 2026 Fig. S1I); neuPrint default (Nern 2025); stands in for Shiu's cleft score 50; reviewed 2026-11-04"}
+  rule:                          {value: consensus_first, desc: "how a neuron's sign is chosen", scaffold: "B1", source: berg2026, note: "consensusNt first, else per-neuron vote (D1b)"}
+  consensus_excitatory_nts:      {value: [acetylcholine], desc: "excitatory consensus transmitters", scaffold: "B1", source: "shiu2024, berg2026"}
+
+inclusion:
+  neuron_rule:                   {value: "status == Traced OR type annotated", desc: "which bodies become neurons", source: berg2026, note: "scaffolds.yaml choices.neuron_inclusion"}
+
+characterisation:  # engine characterisation protocol
+  trial_ms:                      {value: 1000, unit: ms, desc: "trial length", source: shiu2024}
+  n_trials:                      {value: 30, desc: "trials per experiment", source: shiu2024}
+  taste_rates_hz:                {value: [10, 50, 100, 200], unit: Hz, desc: "taste drive rates", source: shiu2024}
+  mn9_calibration_fraction:      {value: 0.8, unit: fraction of max MN9 rate, desc: "MN9 target at 100 Hz sugar", source: shiu2024, note: "read from Phase 2"}
+  mn9_reference_rate_hz:         {value: 100, unit: Hz, desc: "sugar rate for the MN9 fraction", scaffold: "C6", source: shiu2024, note: "Shiu's calibration point (Methods); measured sucrose responses 60-86 spikes/s at 100 mM, 200-700 ms after onset (dahanukar2007); reviewed 2026-11-04"}
+  mn9_rates_hz:                  {value: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200], unit: Hz, desc: "sugar rates for the MN9 check", scaffold: "C6", source: shiu2024, note: "Shiu's grid, Supplementary Table 1A; max over it = maximal MN9; reviewed 2026-10-25"}
+  ignition_mean_rate_hz:         {value: 1.0, unit: Hz (whole-network mean), desc: "ignited-trial threshold", scaffold: "C6", source: huang2019, note: "borrowed from a different model type; histogram reported too; reviewed 2026-10-25"}
+
+courtship:  # courtship study stimuli; evidence in scaffold C2 (C2a); decided with the 2026-10-18
+  tap_window_ms:                 {value: 500, unit: ms, desc: "tap drive and decision window", scaffold: "C2", source: zhang2018, note: "chosen; no tap duration published (C2a)"}
+  pre_tap_ms:                    {value: 500, unit: ms, desc: "cues at rest before each tap", scaffold: "C2", source: "churgin2025, zhang2018", note: "2.5x M0a's settling (under 200 ms, measured 2026-11-05) and equal to the window; Churgin's model paused 300 ms between odours; 2026-11-05 (ISS-017)"}
+  cva_rate_sweep_hz:             {value: [10, 52.5], unit: Hz, desc: "Or67d drive range", scaffold: "C2", source: "kohl2013, laughlin2008, vandergoes2007", note: "fitted, not measured (top, on physiology: Or67d contact rate unpublished); top calibrated on DC1 (Kohl 2013 4-36 Hz; results/c2/cva/dc1_sweep.md), = Laughlin 2008 ~50 spikes/s at 0.1 mm from a live male; was [10, 200]; DEC-035; 2026-11-18"}
+  cva_dc1_grid_hz:               {value: [40, 42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60], unit: Hz, desc: "Or67d drive grid of the DC1 sweep", scaffold: "C2", source: "vandergoes2007, ruta2010", note: "DEC-035 step 0b; first grid [10, 20, 40, 60, 80, 120, 160, 200] found DC1 silent to 40 Hz, 58 Hz at 60 (results/c2/cva/dc1_sweep_coarse.md); 2026-11-18 chose 40-60"}
+  cva_dc1_ceiling_hz:            {value: 36, unit: Hz, desc: "max per-cell DC1 rate under cVA", scaffold: "C2", source: kohl2013, note: "top of the 4-36 Hz range of responding male aSP-f neurons; DEC-035; 2026-11-18"}
+  cva_dc1_floor_hz:              {value: 4, unit: Hz, desc: "min per-cell DC1 rate: DC1 responds", scaffold: "C2", source: kohl2013, note: "bottom of the 4-36 Hz range of responding male aSP-f neurons; DEC-035; 2026-11-18"}
+  pre_tap_rate_hz:               {value: {or67d_orn: 9}, unit: Hz above rest, desc: "cue drive before contact", scaffold: "C2", source: "laughlin2008, clowney2015", note: "Or67d at 3 mm (Clowney 6E: DA1 active from 3-6 mm), power law through Laughlin 2008 5 spikes/s at 1 cm and 50 at 0.1 mm (interpolated); DEC-035; 2026-11-18"}
+  f_cell_rate_hz:                {value: 60, sweep: [38, 81], unit: Hz, desc: "F-cell rate during a tap", scaffold: "C2", source: toda2012, note: "mean +/- 1 SEM (Fig. 2G, first 1 s, n = 4; 1 SD ~43 Hz; relabelled from SD, DEC-041, 2026-11-23); 2026-10-19"}
+  m_cell_rate_hz:                {value: 60, sweep: [38, 81], unit: Hz, desc: "M-cell rate during a tap", scaffold: "C2", source: toda2012, note: "borrowed from the 7,11-HD-responsive ppk23 cells (Fig. 2G, mean +/- 1 SEM, n = 4); no 7-T rate published; DEC-041; 2026-11-23"}
+  gr32a_rate_sweep_hz:           {value: [3.75, 14.75], unit: Hz, desc: "Gr32a drive range", scaffold: "C2", source: lacaille2007, note: "Fig. 3E L2 spikes per 2 s at 10^-12 and 10^-8 M (7.5, 29.5; plot reading); labellar; likely a lower bound (doses far below a male's ~1 ug; 2 s mean of an adapting response); DEC-041; 2026-11-23"}
+  p1_activation_sweep_hz:        {value: [10, 50], unit: Hz, desc: "P1 positive-control drive range", scaffold: "C10", source: hoopfer2015, note: "light-pulse frequency as a firing-rate proxy; reviewed 2026-10-25"}
+  p1_titration_hz:               {value: [10, 20, 30, 40, 50], unit: Hz, desc: "P1 titration curve frequencies", scaffold: "C10", source: hoopfer2015, note: "Fig. 3A-D frequencies within the measured P1 response range (Fig. 3-S1); reported, not scored; reviewed 2026-10-26"}
+
+ambient:  # resting ORN background (STIM-AMBIENT-01, DEC-016), scaffold C8 decision C8a; decided 2026-11-04
+  wildtype_rest_hz:              {value: {DM1: 9, VA2: 3, V: 15, DL1: 6, DM4: 5, DM5: 1, DM2: 4, VM5d: 8, DL5: 14, DA2: 3, VA6: 9, DM3: 2, DC2: 14, VA7m: 6, VM5v: 11, VC4: 3, VM7d: 11, VC2: 6, VC1: 7, VA7l: 32, VM7v: 6, VA4: 9, DL2d: 16, DL2v: 16, DP1l: 19, VC3: 26, DC3: 3.3}, unit: Hz, desc: "native resting rate by glomerulus", scaffold: "C8", source: "debruyne2001, debruyne1999, yao2005, ronderos2014, benton2025", note: "read from Phase 2"}
+  da1_rate_hz:                   {value: 1, sweep: [0.12, 3], unit: Hz, desc: "Or67d (DA1) ORN resting rate", scaffold: "C8", source: "ronderos2014, gomezdiaz2013, vandergoes2007", note: "sweep low end widened to van der Goes 2007 T1 spontaneous 0.12 +/- 0.04 Hz; 2026-11-18"}
+  rest_priority:                 {value: [da1_rate_hz, wildtype_rest_hz, hallem2006], desc: "resting-rate sources in order; other glomeruli undriven", scaffold: "C8", source: "hallem2004, hallem2006", note: "read from Phase 2"}
+  cue_combination:               {value: add, desc: "cue rate added to the resting rate", scaffold: "C8", source: "gomezdiaz2013, hallem2006", note: "read from Phase 2"}
+
+tonic:  # resting firing of non-sensory cells with a measured rate (background ambient_tutua), scaffold C17; decided 2026-11-27 (DEC-048)
+  tutua_rest_hz:                 {value: {TuTuA_1: 12, TuTuA_2: 5}, unit: Hz, desc: "TuTuA resting rate (male median)", scaffold: "C17", source: schretter2025, note: "preprint Fig. S8b, read from the rendered plot (IQR TuTuA_1 7-15, TuTuA_2 4-7); drive rate equals the measured rate, as the ORN rest's (C8)"}
+  tutua_rest_iqr_hz:             {value: {TuTuA_1: [7, 15], TuTuA_2: [4, 7]}, unit: Hz, desc: "TuTuA resting rate, male interquartile range", scaffold: "C17", source: schretter2025, note: "preprint Fig. S8b, read from the rendered plot with tonic.tutua_rest_hz; the DEC-048 gate needs TuTuA_2 at rest inside it"}
+
+gap_junctions:  # M1 antennal-lobe electrical synapses (ENG-GAP-01, DEC-016), scaffold C11; decided 2026-11-04/05
+  eln_set:                       {value: alln_ground_truth_acetylcholine, desc: "experimentally cholinergic local neurons (47)", scaffold: "C11", source: "berg2026, tsai2018", note: "read from Phase 2"}
+  pair_rule:                     {value: glomerulus_overlap, desc: "coupled pairs by shared glomerulus", scaffold: "C11", source: "yaksi2010, kazama2009", note: "read from Phase 2"}
+  cc_eln_pn:                     {value: 0.0022, sweep: [0.0022, 0.0088], unit: coupling coefficient, desc: "target mean eLN-PN pair coupling", scaffold: "C11", source: yaksi2010, note: "read from Phase 2"}
+  cc_eln_eln:                    {value: 0.025, sweep: [0.025, 0.027], unit: coupling coefficient, desc: "target mean eLN-eLN pair coupling", scaffold: "C11", source: huang2010, note: "read from Phase 2"}
+  cc_pn_pn:                      {value: 0.0076, sweep: [0.0076, 0.018], unit: coupling coefficient, desc: "target mean sister PN-PN pair coupling", scaffold: "C11", source: yaksi2010, note: "read from Phase 2"}
+  chemical_removed:              {value: [cholinergic_alln_to_uniglomerular_pn], desc: "chemical synapses replaced by gap junctions", scaffold: "C11", source: "yaksi2010, huang2010, berg2026", note: "every cholinergic ALLN (ground truth, else consensus, else vote; 163), coupling stays on eln_set; ledger review 2026-11-17 (DEC-032; was eln_to_uniglomerular_pn, 47)"}
+
+dopamine:  # scaffold C4 (zhang2018); decided with the 2026-10-19
+  inhibition_gain:               {value: null, sweep: [0, 1], unit: fraction of baseline mAL->P1 weight, desc: "dopamine gain on mAL->P1", scaffold: "C4", source: zhang2018, note: "calibrated to Table S1, then frozen"}
+  gain_points:                   {value: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], unit: fraction of baseline mAL->P1 weight, desc: "H4 sweep points of the gain", scaffold: "C4", source: zhang2018, note: "read from Phase 2"}
+  fit_target_yes:                {value: 0.442, unit: probability per tap, desc: "naive yes rate for the gain fit", scaffold: "C4", source: zhang2018, note: "Table S1 row 1 (WT, 35.7-56.6, n = 55); DEC-016's fit, tried only if the sweep brackets it; no other paper gives a per-tap rate; decided 2026-11-17"}
+  knockdown_yes:                 {value: 0.412, unit: probability per tap, desc: "yes rate with mAL inhibition knocked down", scaffold: "C4", source: zhang2018, note: "Table S1 row 38 (P1-B>pHCl; DopR2, 31.9-54.7, n = 42); RES-DA-NO-INHIBITION's target (DEC-028), ratio reported against readout.fallback_target_yes; decided 2026-11-17"}
+  fitted_gain:                   {value: 0.138, sweep: [0, 1], unit: fraction of baseline mAL->P1 weight, desc: "H4 gain fitted on the corrected model", scaffold: "C4", source: zhang2018, note: "fitted, not measured (on behaviour: Zhang Table S1 row 1, dopamine.fit_target_yes); DEC-016 rule on h4_sweep_m2 after DEC-035: point 1 crosses 44.2% between g 0 (0.56) and 0.2 (0.39); point 0 flat ~2% (ends only); results/c2/cva/h4_fit_h4_sweep_m2.md; 2026-11-19"}
+
+ethanol:  # scaffold C13 (C13b); DEC-025; decided 2026-11-09
+  gaba_gain_points:              {value: [0.625, 0.8, 1.0, 1.25, 1.6], unit: fraction of baseline GABAergic weight, desc: "ethanol-like gain points on GABA output", scaffold: "C13", source: roberto2003, note: "read from Phase 2"}
+
+cva_fit:  # DEC-035 fit items F1-F5 (Taisz 2023 Fig. 1H-I, 1L; Clowney 2015 Fig. 6H); decided 2026-11-18
+  activation_hz:                 {value: 150, unit: Hz, desc: "DA1-PN drive in the fit tests", scaffold: "C2", source: "ruta2010, taisz2023", note: "Ruta: DA1 PNs to ~250 Hz under cVA; no Chrimson rate published (Taisz: 20 min 627 nm light)"}
+  activation_sensitivity_hz:     {value: 50, unit: Hz, desc: "DA1-PN drive, sensitivity run", scaffold: "C2", source: "ruta2010, taisz2023", note: "reported, not scored"}
+  alpha:                         {value: 0.05, unit: probability, desc: "one-sided test level per item", scaffold: "C2", source: zhang2018, note: "as the split (experiments/ladder/split.yaml settings.alpha)"}
+  equivalence_margin:            {value: 0.1, unit: yes-rate difference, desc: "TOST margin for unchanged (F4)", scaffold: "C2", source: taisz2023, note: "split rule: no-difference claims need an equivalence test"}
+  p1_alone_max_fraction:         {value: 0.25, unit: fraction of the virgin-female P1 response, desc: "DA1 alone gives little P1 (F5)", scaffold: "C2", source: clowney2015, note: "Fig. 6H: DA1 stimulation elicited little excitation of P1"}
+  saturation_band:               {value: [0.1, 0.9], unit: probability per tap, desc: "baseline yes rates an item can score", scaffold: "C2", source: zhang2018, note: "outside: cant_tell"}
+  seeds:                         {value: 200, unit: taps per cell, desc: "taps per fit-item cell", scaffold: "C2", source: zhang2018, note: "as the split taps_per_cell"}
+  g_points:                      {value: [1.0, 0.75, 0.5, 0.25, 0.0], unit: fraction of baseline weight, desc: "cVA bypass gain sweep", scaffold: "C2", source: "taisz2023, clowney2015", note: "largest g where F1-F4 pass (DEC-034)"}
+  lc1_gain_points:               {value: [1.0, 1.5, 2.0, 3.0, 4.0], unit: fraction of baseline weight, desc: "LC1->pC1 gain sweep", scaffold: "C2", source: clowney2015, note: "smallest k where F5 passes (DEC-034)"}
+  bypass_gain:                   {value: 0.5, sweep: [0, 1], unit: fraction of baseline weight, desc: "cVA bypass gain", scaffold: "C2", source: "kurtovic2007, taisz2023, clowney2015", note: "fitted, not measured (on behaviour: CAL-OR67D-FEMALE-DA, Kurtovic 2007 Fig. 4c); largest cva_fit.g_points value where the item passes (DEC-039, DEC-034; results/c2/cva_fa/fit.md); F1-F5 unchanged at every g; 2026-11-22"}
+  lc1_gain:                      {value: null, sweep: [1, 4], unit: fraction of baseline weight, desc: "LC1->pC1 gain (if needed)", scaffold: "C2", source: clowney2015, note: "fitted on F5 only if it fails (DEC-034); set by ledger review"}
+
+analysis:  # scaffold C16; DEC-026, ANA-STATE-01; decided 2026-11-09
+  decision_scale:                {value: probit, desc: "scale for sensitivity, criterion, cue weights", scaffold: "C16", source: "bechtel1998, hautus1995", note: "read from Phase 2"}
+  rate_correction:               {value: log_linear, desc: "yes-rate correction before z", scaffold: "C16", source: hautus1995, note: "read from Phase 2"}
+  smallest_change_z:             {value: 0.5, unit: z, desc: "smallest sensitivity or criterion change", scaffold: "C16", source: "certel2007, lee2008", note: "read from Phase 2"}
+
+lesions:  # scaffold C9; ANA-H2-01; decided 2026-11-16
+  phenotype_fraction:            {value: 0.8, unit: fraction of intact output, desc: "silencing phenotype cutoff", scaffold: "C9", source: shiu2024, note: "Shiu p. 212: output-neuron firing 80% or lower of the unsilenced control (MN9 there; the song neurons' spike count here, RES-P1-LESION); reported beside the item's test, not its pass rule; pre-registered in experiments/ladder/outcomes.md H2"}
+
+malecns_calibration:  # scaffold C6; DEC-007
+  w_syn_malecns:                 {value: 0.159, unit: mV, desc: "weight per synapse (MaleCNS)", scaffold: "C6", source: "shiu2024, berg2026, scheffer2025", note: "fitted, not measured (derived from w_syn, Shiu 2024's fit); DEC-007: 0.275 x 0.579 (results/c2/synapse_ratio.md); reviewed 2026-10-25"}
+
+readout:  # scaffold C3; decided 2026-10-19
+  yes_min_spikes:                {value: 1, unit: spikes in pIP10+pMP2 within courtship.tap_window_ms, desc: "song spikes for a yes", scaffold: "C3", source: shiu2024, note: "any firing = behaviour"}
+  fallback_target_yes:           {value: 0.044, unit: probability per tap, desc: "fallback yes-rate if rule saturates", scaffold: "C3", source: zhang2018, note: "read from Phase 2"}
+
+profiles:  # scaffold C2 (C2b); populations from scaffold C1; decided 2026-10-19
+  virgin_female:                 {value: [f_cells_fore], desc: "virgin female cues", scaffold: "C2", source: "kallman2015, toda2012"}
+  mated_female:                  {value: [f_cells_fore, m_cells_fore, gr32a_grn, or67d_orn], desc: "mated female cues", scaffold: "C2", source: "keleman2012, kurtovic2007, miyamoto2008", note: "Gr32a added (DEC-038, ISS-023)"}
+  male:                          {value: [m_cells_fore, gr32a_grn, or67d_orn], desc: "male cues", scaffold: "C2", source: "kallman2015, miyamoto2008, kurtovic2007"}
+  or67d_female:                  {value: [f_cells_fore, or67d_orn], desc: "virgin female plus Or67d ORN activation", scaffold: "C2", source: "kurtovic2007, taisz2023", note: "read from Phase 2"}
+  cue_groups:                    {value: [f_cells_fore, m_cells_fore, gr32a_grn, or67d_orn], desc: "the four cue groups H1 combines", scaffold: "C2", source: "kallman2015, toda2012, miyamoto2008, kurtovic2007", note: "read from Phase 2"}
+
+vision:  # scaffolds C14, C15; DEC-027; decided 2026-11-08 (reasons in C14a, C15a)
+  gain_hz:                       {value: 200, sweep: [10, 200], unit: Hz per normalised unit, desc: "flyvis activity to rate", scaffold: "C15", source: "liew2026, shiu2024", note: "fitted, not measured (on physiology and behaviour: CAL-VIS-LC10A, CAL-VIS-INDIFFERENT); largest of vision.gain_points where both pass, DEC-046 rule; results/vision/calibration.json, 2026-11-26"}
+  frame_ms:                      {value: 5, unit: ms, desc: "eye-model frame length", scaffold: "C14", source: lappalainen2024, note: "read from Phase 2"}
+  normalisation:                 {value: sintel_rms, desc: "per-type activity scale", scaffold: "C15", source: lappalainen2024, note: "read from Phase 2"}
+  baseline:                      {value: empty_scene_relu, desc: "activity counted as drive", scaffold: "C15", source: "lappalainen2024, wangchen2024", note: "read from Phase 2"}
+  models_best_n:                 {value: 10, unit: models, desc: "best models by task error", scaffold: "C14", source: lappalainen2024, note: "read from Phase 2"}
+  model_rule:                    {value: best_model_only, desc: "which models enter and how", scaffold: "C14", source: lappalainen2024, note: "model 000 (best task error, most direction-selective: 7 of 8 T4/T5 types above the symmetric-input threshold); no model passed all 8, so dsi_pass_then_average left none; 2026-11-26 (DEC-046, C14d)"}
+  dot_diameter_deg:              {value: 28, unit: deg, desc: "dot size", scaffold: "C14", source: "hindmarshsten2021, brand2025, schretter2025", note: "read from Phase 2"}
+  dot_intensity:                 {value: 0.0, unit: greyscale 0-1, desc: "dot luminance", scaffold: "C14", source: "lappalainen2024, hindmarshsten2021", note: "read from Phase 2"}
+  background_intensity:          {value: 0.5, unit: greyscale 0-1, desc: "scene background luminance", scaffold: "C14", source: lappalainen2024, note: "read from Phase 2"}
+  dot_speed_deg_s:               {value: 75, unit: deg/s, desc: "dot angular speed", scaffold: "C14", source: "hindmarshsten2021, schretter2025", note: "read from Phase 2"}
+  dot_path:                      {value: {side: right, start_azimuth_deg: 0, direction: progressive}, desc: "where the dot moves", scaffold: "C14", source: "hindmarshsten2021, ribeiro2018", note: "read from Phase 2"}
+  dot_elevation_deg:             {value: 0, unit: deg, desc: "dot height (eye level)", scaffold: "C14", source: hindmarshsten2021, note: "read from Phase 2"}
+  patch_centre_hex:              {value: {left: [19, 19], right: [19, 20]}, unit: "MaleCNS hex1, hex2", desc: "flyvis patch centre", scaffold: "C15", source: "berg2026, nern2025", note: "read from Phase 2"}
+  scene_timing:                  {value: {pre_tap: empty, window: dot}, desc: "scene in each tap period", scaffold: "C15", source: hindmarshsten2021, note: "read from Phase 2"}
+  gain_points:                   {value: [10, 25, 50, 100, 200], unit: Hz per normalised unit, desc: "calibration grid of the hand-off gain", scaffold: "C15", source: "liew2026, shiu2024", note: "log-spaced inside vision.gain_hz's sweep; decided 2026-11-26 (DEC-046)"}
+  column_spacing_deg:            {value: 5.8, unit: deg, desc: "angle between neighbouring eye columns", scaffold: "C14", source: lappalainen2024, note: "Fig. 4: 1 column ~ 5.8 deg; real eyes 3.5-6 deg (Zhao et al. 2025)"}
+  frontal_edge_azimuth_deg:      {value: -7.5, unit: deg, desc: "azimuth of the eye's frontmost columns", scaffold: "C14", source: "hindmarshsten2021, zhao2025", note: "half the 15 deg binocular overlap Hindmarsh Sten model (their ref 28); Zhao: overlap under 20 deg; decided 2026-11-26 (DEC-046)"}
+  loom:                          {value: {start_deg: 10, end_deg: 90, r_over_v_ms: 40, azimuth_deg: 50, elevation_deg: 11}, desc: "loom positive control (reach test)", scaffold: "C14", source: ache2019, note: "dark disk on light, Ache Methods; r/v mid-range of their 10-80 ms; descriptive only; decided 2026-11-26 (DEC-046)"}
+  bar:                           {value: {width_deg: 10, speed_deg_s: 20, direction: progressive, start: loom_azimuth_minus_half_width}, desc: "wide-field bar (LPLC2-quiet item)", scaffold: "C15", source: klapoetke2017, note: "Fig. 2f condition ii: a single dark 10 deg bar at 20 deg/s edge speed, full height; started on the loom's azimuth so it crosses the same columns; DEC-048"}
+  patch_centre_hex_frontal:      {value: {left: [20, 18], right: [21, 18]}, unit: "MaleCNS hex1, hex2", desc: "flyvis patch centre, frontal", scaffold: "C15", source: "berg2026, nern2025", note: "patch_centre_hex moved forward along the equator (hex1 +k, hex2 -k: v falls 2k, elevation kept) the least amount that puts each eye's frontmost labelled equatorial column one column inside the 15-column patch edge (its six neighbours inside); flyvis_scene.py --frontal-centre; right k 2, left k 1; the loom stays inside (C15d, DEC-048)"}
+
+app:  # the localhost app (DEC-047, scaffold C7); presentation choices inside documented ranges
+  cue_levels:                    {value: 10, unit: levels per cue range, desc: "evenly spaced cue levels, ends included", scaffold: "C7", note: "each level lies inside the cue's ledger sweep; 2026-11-27"}
+  frame_ms:                      {value: 10, unit: ms, desc: "replay frame length", scaffold: "C7", note: "divides courtship.pre_tap_ms and tap_window_ms, a multiple of vision.frame_ms; 1.37 s per tap (benchmark 2026-11-27); 2026-11-27"}
+  quickrate_taps:                {value: 32, unit: taps, desc: "taps in a live quick rate", scaffold: "C7", note: "one GPU batch (scripts/c2/run_ladder.py GPU_BATCH), ~10 s; 2026-11-27"}
+  date_female_hz:                {value: [66.7, 68.3, 69.9, 71.5, 73.1, 74.6, 76.2, 77.8, 79.4, 81.0], unit: Hz, desc: "F-cell rate per face-score step", scaffold: "C18", source: toda2012, note: "ten even steps from app cue level 7 (66.7) to the top of courtship.f_cell_rate_hz's sweep, where simulated males respond (typical male 12% at 67 Hz, 45% at 81); presentation, not a result; 2026-12-12"}
+  date_motivation_gains:         {value: [0, 0.138, 0.3333, 0.6667, 1], unit: fraction of baseline mAL->P1 weight, desc: "dopamine gain of the five male kinds", scaffold: "C18", source: zhang2018, note: "highest, typical (= dopamine.fitted_gain, kept equal by a test), middling, low, lowest (wiring alone); typical, low and lowest near Zhang Table S1 naive, 1 h and 4.5 h mated; 2026-12-12"}
+  date_crowd:                    {value: [5, 10, 4, 2, 1, 2], unit: males per kind, desc: "crowd of 24, in kind order", scaffold: "C18", note: "highest, typical, middling, low, lowest, mAL silenced; no published spread of male motivation; keener crowd (2026-12-10, 4/8/5/3/2/2 gave too few matches); 2026-12-12"}
+  date_warmth_steps:             {value: 2, unit: motivation steps per reply, desc: "most one reply moves his motivation", scaffold: "C19", note: "chosen, not measured: no study shows words changing a male's motivation; warmth -2..2, one step per point along app.date_motivation_gains; 2026-12-12"}
+  date_female_steps:             {value: 3, unit: face-score steps per reply, desc: "most one reply moves her scent", scaffold: "C19", note: "chosen, not measured: no study links words to a pheromone; -3..3 steps of app.date_female_hz (74 Hz 25%, 81 Hz 43% for a typical male); 2026-12-12"}
+  date_seeds:                    {value: 128, unit: taps per grid cell, desc: "saved taps per grid cell", scaffold: "C7", note: "four GPU batches of 32 (app.quickrate_taps); chance +/- 9 points at 95%; a male's n-th tap uses seed (his seed + n) mod 128; 2026-12-12"}

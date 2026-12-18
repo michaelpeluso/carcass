@@ -1,0 +1,15 @@
+# H2 on M2 (DEC-013, ANA-H2-01): the P1 and mAL losses, twin of calibration_m2. The Or67d and Gr32a losses
+# on M2 run in h0_test_m2 (held out).
+name: h2_lesions_m2
+conditions:
+  - {name: "lesion:p1"}
+  - {name: "lesion:mal"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

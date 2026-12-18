@@ -1,0 +1,512 @@
+{
+ "item": "CAL-OR67D-FEMALE-DA",
+ "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+ "per_g": {
+  "1.0": {
+   "id": "CAL-OR67D-FEMALE-DA",
+   "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+   "source": "kurtovic2007 Fig. 4c (DEC-022)",
+   "a": {
+    "condition": "edge_gain_exc:cva_bypass=1.0",
+    "profile": "or67d_female"
+   },
+   "b": {
+    "condition": "edge_gain_exc:cva_bypass=1.0",
+    "profile": "virgin_female"
+   },
+   "direction": "less",
+   "measure": "yes_rate",
+   "sweep_points": [
+    0,
+    1
+   ],
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+   "alpha": 0.05,
+   "band": [
+    0.1,
+    0.9
+   ],
+   "points": {
+    "0": {
+     "n_a": 193,
+     "n_b": 195,
+     "a": 0.015544041450777202,
+     "b": 0.020512820512820513,
+     "difference": -0.004968779062043311,
+     "ratio": 0.7577720207253886,
+     "p": 0.505681933182085,
+     "passes": false,
+     "ci": [
+      -0.030716088747176826,
+      0.02083167264514415
+     ],
+     "outcome": "cant_tell"
+    },
+    "1": {
+     "n_a": 193,
+     "n_b": 195,
+     "a": 0.9326424870466321,
+     "b": 0.46153846153846156,
+     "difference": 0.47110402550817054,
+     "ratio": 2.020725388601036,
+     "p": 1.0,
+     "passes": false,
+     "ci": [
+      0.39386209645277004,
+      0.5530490235153447
+     ],
+     "outcome": "fail"
+    }
+   },
+   "outcome": "fail",
+   "cells": [
+    {
+     "profile": "or67d_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 193,
+     "already_singing": 7,
+     "yes_rate": 0.015544041450777202,
+     "p1_spikes": 3.555,
+     "song_dn_spikes": 0.015
+    },
+    {
+     "profile": "or67d_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 193,
+     "already_singing": 7,
+     "yes_rate": 0.9326424870466321,
+     "p1_spikes": 51.425,
+     "song_dn_spikes": 2.3
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.020512820512820513,
+     "p1_spikes": 3.84,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.46153846153846156,
+     "p1_spikes": 61.295,
+     "song_dn_spikes": 0.865
+    }
+   ]
+  },
+  "0.75": {
+   "id": "CAL-OR67D-FEMALE-DA",
+   "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+   "source": "kurtovic2007 Fig. 4c (DEC-022)",
+   "a": {
+    "condition": "edge_gain_exc:cva_bypass=0.75",
+    "profile": "or67d_female"
+   },
+   "b": {
+    "condition": "edge_gain_exc:cva_bypass=0.75",
+    "profile": "virgin_female"
+   },
+   "direction": "less",
+   "measure": "yes_rate",
+   "sweep_points": [
+    0,
+    1
+   ],
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+   "alpha": 0.05,
+   "band": [
+    0.1,
+    0.9
+   ],
+   "points": {
+    "0": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.020100502512562814,
+     "b": 0.020512820512820513,
+     "difference": -0.00041231800025769844,
+     "ratio": 0.9798994974874372,
+     "p": 0.6268800229127489,
+     "passes": false,
+     "ci": [
+      -0.026053343641283342,
+      0.02512562814070352
+     ],
+     "outcome": "cant_tell"
+    },
+    "1": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.6834170854271356,
+     "b": 0.46153846153846156,
+     "difference": 0.22187862388867408,
+     "ratio": 1.4807370184254605,
+     "p": 0.9999976123536232,
+     "passes": false,
+     "ci": [
+      0.12557660095348544,
+      0.31756216982347635
+     ],
+     "outcome": "fail"
+    }
+   },
+   "outcome": "fail",
+   "cells": [
+    {
+     "profile": "or67d_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.020100502512562814,
+     "p1_spikes": 3.64,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "or67d_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.6834170854271356,
+     "p1_spikes": 51.1,
+     "song_dn_spikes": 1.08
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.020512820512820513,
+     "p1_spikes": 3.83,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.46153846153846156,
+     "p1_spikes": 61.29,
+     "song_dn_spikes": 0.87
+    }
+   ]
+  },
+  "0.5": {
+   "id": "CAL-OR67D-FEMALE-DA",
+   "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+   "source": "kurtovic2007 Fig. 4c (DEC-022)",
+   "a": {
+    "condition": "edge_gain_exc:cva_bypass=0.5",
+    "profile": "or67d_female"
+   },
+   "b": {
+    "condition": "edge_gain_exc:cva_bypass=0.5",
+    "profile": "virgin_female"
+   },
+   "direction": "less",
+   "measure": "yes_rate",
+   "sweep_points": [
+    0,
+    1
+   ],
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+   "alpha": 0.05,
+   "band": [
+    0.1,
+    0.9
+   ],
+   "points": {
+    "0": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.020100502512562814,
+     "b": 0.020512820512820513,
+     "difference": -0.00041231800025769844,
+     "ratio": 0.9798994974874372,
+     "p": 0.6268800229127489,
+     "passes": false,
+     "ci": [
+      -0.026053343641283342,
+      0.02512562814070352
+     ],
+     "outcome": "cant_tell"
+    },
+    "1": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.27638190954773867,
+     "b": 0.46153846153846156,
+     "difference": -0.1851565519907229,
+     "ratio": 0.5988274706867671,
+     "p": 0.00010052098381324023,
+     "passes": true,
+     "ci": [
+      -0.28115191341321993,
+      -0.09315809818322385
+     ],
+     "outcome": "pass"
+    }
+   },
+   "outcome": "pass",
+   "cells": [
+    {
+     "profile": "or67d_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.020100502512562814,
+     "p1_spikes": 3.64,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "or67d_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.27638190954773867,
+     "p1_spikes": 51.66,
+     "song_dn_spikes": 0.365
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.020512820512820513,
+     "p1_spikes": 3.83,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.46153846153846156,
+     "p1_spikes": 61.29,
+     "song_dn_spikes": 0.87
+    }
+   ]
+  },
+  "0.25": {
+   "id": "CAL-OR67D-FEMALE-DA",
+   "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+   "source": "kurtovic2007 Fig. 4c (DEC-022)",
+   "a": {
+    "condition": "edge_gain_exc:cva_bypass=0.25",
+    "profile": "or67d_female"
+   },
+   "b": {
+    "condition": "edge_gain_exc:cva_bypass=0.25",
+    "profile": "virgin_female"
+   },
+   "direction": "less",
+   "measure": "yes_rate",
+   "sweep_points": [
+    0,
+    1
+   ],
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+   "alpha": 0.05,
+   "band": [
+    0.1,
+    0.9
+   ],
+   "points": {
+    "0": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.020100502512562814,
+     "b": 0.020512820512820513,
+     "difference": -0.00041231800025769844,
+     "ratio": 0.9798994974874372,
+     "p": 0.6268800229127489,
+     "passes": false,
+     "ci": [
+      -0.026053343641283342,
+      0.02512562814070352
+     ],
+     "outcome": "cant_tell"
+    },
+    "1": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.18592964824120603,
+     "b": 0.46153846153846156,
+     "difference": -0.2756088132972555,
+     "ratio": 0.4028475711892797,
+     "p": 3.214478280506465e-09,
+     "passes": true,
+     "ci": [
+      -0.3626852209766782,
+      -0.18422883649014304
+     ],
+     "outcome": "pass"
+    }
+   },
+   "outcome": "pass",
+   "cells": [
+    {
+     "profile": "or67d_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.020100502512562814,
+     "p1_spikes": 3.64,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "or67d_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.18592964824120603,
+     "p1_spikes": 51.685,
+     "song_dn_spikes": 0.2
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.020512820512820513,
+     "p1_spikes": 3.83,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.46153846153846156,
+     "p1_spikes": 61.29,
+     "song_dn_spikes": 0.87
+    }
+   ]
+  },
+  "0.0": {
+   "id": "CAL-OR67D-FEMALE-DA",
+   "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+   "source": "kurtovic2007 Fig. 4c (DEC-022)",
+   "a": {
+    "condition": "edge_gain_exc:cva_bypass=0.0",
+    "profile": "or67d_female"
+   },
+   "b": {
+    "condition": "edge_gain_exc:cva_bypass=0.0",
+    "profile": "virgin_female"
+   },
+   "direction": "less",
+   "measure": "yes_rate",
+   "sweep_points": [
+    0,
+    1
+   ],
+   "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+   "alpha": 0.05,
+   "band": [
+    0.1,
+    0.9
+   ],
+   "points": {
+    "0": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.020100502512562814,
+     "b": 0.020512820512820513,
+     "difference": -0.00041231800025769844,
+     "ratio": 0.9798994974874372,
+     "p": 0.6268800229127489,
+     "passes": false,
+     "ci": [
+      -0.026053343641283342,
+      0.02512562814070352
+     ],
+     "outcome": "cant_tell"
+    },
+    "1": {
+     "n_a": 199,
+     "n_b": 195,
+     "a": 0.18592964824120603,
+     "b": 0.46153846153846156,
+     "difference": -0.2756088132972555,
+     "ratio": 0.4028475711892797,
+     "p": 3.214478280506465e-09,
+     "passes": true,
+     "ci": [
+      -0.3626852209766782,
+      -0.18422883649014304
+     ],
+     "outcome": "pass"
+    }
+   },
+   "outcome": "pass",
+   "cells": [
+    {
+     "profile": "or67d_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.020100502512562814,
+     "p1_spikes": 3.64,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "or67d_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 199,
+     "already_singing": 1,
+     "yes_rate": 0.18592964824120603,
+     "p1_spikes": 51.685,
+     "song_dn_spikes": 0.2
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 0,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.020512820512820513,
+     "p1_spikes": 3.83,
+     "song_dn_spikes": 0.02
+    },
+    {
+     "profile": "virgin_female",
+     "sweep_point": 1,
+     "taps": 200,
+     "decided_n": 195,
+     "already_singing": 5,
+     "yes_rate": 0.46153846153846156,
+     "p1_spikes": 61.29,
+     "song_dn_spikes": 0.87
+    }
+   ]
+  }
+ },
+ "chosen": 0.5,
+ "matches_before": true,
+ "git": {
+  "head": "56cb78f40005520a9167c038fff93e96defa9055",
+  "clean": true
+ }
+}

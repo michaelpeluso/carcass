@@ -1,0 +1,18 @@
+# DEC-045 check file: twin of calibration_m2_cva_fa (same modifications, seeds, sweep points), wiring alone (descriptive).
+# Copies Clowney et al. 2015 Fig. 5D-F: lesion:antenna silences every sensory neuron of the antennal nerve
+# (antennaectomy); P1's response to mated females rises, to virgins stays similar (scripts/c2/cva_checks.py
+# --antenna). The baseline rows are the leak check against the twin. Post-test-set (DEC-032).
+name: antenna_m2_cva_fa
+conditions:
+  - {name: baseline}
+  - {name: "lesion:antenna"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

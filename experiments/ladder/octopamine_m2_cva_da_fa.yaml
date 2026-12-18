@@ -1,0 +1,16 @@
+# DEC-042: octopamine_m2 on the F1 model in the fitted dopamine state, where RES-OA-MALE is scored (Certel et al.
+# 2007's TbH mutants keep wild-type dopamine; DEC-037's rule). Post-test-set (DEC-032).
+name: octopamine_m2_cva_da_fa
+conditions:
+  - {name: "lesion:octopamine"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

@@ -1,0 +1,23 @@
+# F-A fit (DEC-039): the cVA bypass gain (edge_gain_exc:cva_bypass, DEC-034's one type-level gain on AL-AST1 -> pIP-e,
+# DC1 -> pIP-e and lvPN -> pC1x_c) swept over cva_fit.g_points in the fitted dopamine state, the modifications of
+# calibration_m2_cva_da (C11, C5, edge_gain:mal->p1 0.138), on calibration seeds. Fit target, declared before this
+# runs: CAL-OR67D-FEMALE-DA (discrimination_da.yaml's rule); the chosen gain is the largest whose item passes
+# (scripts/c2/fa_bypass_fit.py). g = 1.0 is the before model (results/c2/ladder_fb/calibration_m2_cva_da). Post hoc and
+# post-test-set (DEC-032, DEC-039): the item's failure was seen first.
+name: fa_bypass_fit_da
+conditions:
+  - {name: "edge_gain_exc:cva_bypass", value: 1.0}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.75}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.25}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.0}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+background: ambient
+profiles: [virgin_female, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

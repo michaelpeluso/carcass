@@ -1,0 +1,5229 @@
+{
+ "experiment": "antenna_m2_cva_fa",
+ "file": "antenna_m2_cva_fa.yaml",
+ "digest": "31a45d4c5d3f2d0ff462947236f5fb32f7da595ccf28b80f2021f7c1576f537a",
+ "git": {
+  "head": "0a43f159df3bcd7f2137403ef03475594a0e6358",
+  "clean": true
+ },
+ "tables": {
+  "neurons": {
+   "rows": 167111,
+   "columns": [
+    "idx",
+    "bodyId",
+    "type",
+    "instance",
+    "class",
+    "superclass",
+    "subclass",
+    "status",
+    "somaSide",
+    "rootSide",
+    "flywireType",
+    "receptorType",
+    "entryNerve",
+    "nt_acetylcholine",
+    "nt_dopamine",
+    "nt_gaba",
+    "nt_glutamate",
+    "nt_histamine",
+    "nt_octopamine",
+    "nt_serotonin",
+    "n_pre_sites",
+    "frac_inhibitory",
+    "nt_vote",
+    "sign",
+    "sign_vote",
+    "sign_source",
+    "consensus_nt",
+    "fast"
+   ],
+   "sha256": "38cdf0d6f37871fe32ae993b7be8a5679cb42ed30d539e234a5f0fc1b6a06978"
+  },
+  "edges": {
+   "rows": 25578757,
+   "columns": [
+    "pre_idx",
+    "post_idx",
+    "weight"
+   ],
+   "sha256": "3e44e1d2c925e2ba5e18c62e5a09c939b8d9ff5d36d706ba82f2c3e6a7f1eb6b"
+  }
+ },
+ "engine": {
+  "name": "gpu",
+  "target": null,
+  "backend": "TorchBackend",
+  "ran_on": [
+   "batched/torch:cuda:float64+fused"
+  ],
+  "batch": 32
+ },
+ "seeds": {
+  "start": 0,
+  "n": 200
+ },
+ "sweep_points": [
+  0,
+  1
+ ],
+ "test_experiment": false,
+ "retest_of": null,
+ "decision": null,
+ "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain_exc:cva_bypass=0.5",
+ "modifications": [
+  {
+   "label": "gap_junctions:antennal_lobe",
+   "name": "gap_junctions:antennal_lobe",
+   "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010",
+   "value": null
+  },
+  {
+   "label": "sign_excitatory:f_cells_fore+vab3",
+   "name": "sign_excitatory:f_cells_fore+vab3",
+   "citation": "C5; Kallman et al. 2015; Clowney et al. 2015",
+   "value": null
+  },
+  {
+   "label": "edge_gain_exc:cva_bypass=0.5",
+   "name": "edge_gain_exc:cva_bypass",
+   "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)",
+   "value": 0.5
+  }
+ ],
+ "conditions": [
+  {
+   "label": "baseline",
+   "name": "baseline",
+   "citation": "DEC-002",
+   "value": null,
+   "log": {
+    "condition": "baseline",
+    "citation": "DEC-002"
+   },
+   "modification_logs": [
+    {
+     "value": 0,
+     "k": {
+      "eln_pn": 0.001084660083192197,
+      "eln_eln": 0.032441038576223546,
+      "pn_pn": 0.00799463530045162
+     },
+     "pairs": {
+      "eln_pn": 12592,
+      "eln_eln": 1081,
+      "pn_pn": 859
+     },
+     "synapses_removed": 175798,
+     "connections_removed": 12433,
+     "condition": "gap_junctions:antennal_lobe",
+     "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+    },
+    {
+     "made_excitatory": [
+      "f_cells_fore",
+      "vab3"
+     ],
+     "n_neurons": 71,
+     "condition": "sign_excitatory:f_cells_fore+vab3",
+     "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+    },
+    {
+     "gain": 0.5,
+     "edges_changed": {
+      "al_ast1->pip_e_song": 12,
+      "dc1_cva->pip_e_song": 61,
+      "lvpn->pc1x_c": 6
+     },
+     "condition": "edge_gain_exc:cva_bypass",
+     "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)"
+    }
+   ]
+  },
+  {
+   "label": "lesion:antenna",
+   "name": "lesion:antenna",
+   "citation": "C9b; DEC-045; Clowney et al. 2015 Fig. 5D-F (antennaectomy); Shiu et al. 2024 (silencing)",
+   "value": null,
+   "log": {
+    "silenced": "antenna",
+    "n_silenced": 3315,
+    "condition": "lesion:antenna",
+    "citation": "C9b; DEC-045; Clowney et al. 2015 Fig. 5D-F (antennaectomy); Shiu et al. 2024 (silencing)"
+   },
+   "modification_logs": [
+    {
+     "value": 0,
+     "k": {
+      "eln_pn": 0.001084660083192197,
+      "eln_eln": 0.032441038576223546,
+      "pn_pn": 0.00799463530045162
+     },
+     "pairs": {
+      "eln_pn": 12592,
+      "eln_eln": 1081,
+      "pn_pn": 859
+     },
+     "synapses_removed": 175798,
+     "connections_removed": 12433,
+     "condition": "gap_junctions:antennal_lobe",
+     "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+    },
+    {
+     "made_excitatory": [
+      "f_cells_fore",
+      "vab3"
+     ],
+     "n_neurons": 71,
+     "condition": "sign_excitatory:f_cells_fore+vab3",
+     "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+    },
+    {
+     "gain": 0.5,
+     "edges_changed": {
+      "al_ast1->pip_e_song": 12,
+      "dc1_cva->pip_e_song": 61,
+      "lvpn->pc1x_c": 6
+     },
+     "condition": "edge_gain_exc:cva_bypass",
+     "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)"
+    }
+   ]
+  }
+ ],
+ "profiles": {
+  "no_cue": {
+   "populations": [],
+   "citation": "control: no drive (DEC-012; Shiu et al. 2024, zero basal firing)",
+   "rates": {
+    "0": {},
+    "1": {}
+   }
+  },
+  "virgin_female": {
+   "populations": [
+    "f_cells_fore"
+   ],
+   "citation": "C2; kallman2015, toda2012",
+   "rates": {
+    "0": {
+     "f_cells_fore": 38
+    },
+    "1": {
+     "f_cells_fore": 81
+    }
+   }
+  },
+  "mated_female": {
+   "populations": [
+    "f_cells_fore",
+    "m_cells_fore",
+    "gr32a_grn",
+    "or67d_orn"
+   ],
+   "citation": "C2; keleman2012, kurtovic2007, miyamoto2008",
+   "rates": {
+    "0": {
+     "f_cells_fore": 38,
+     "m_cells_fore": 38,
+     "gr32a_grn": 3.75,
+     "or67d_orn": 10
+    },
+    "1": {
+     "f_cells_fore": 81,
+     "m_cells_fore": 81,
+     "gr32a_grn": 14.75,
+     "or67d_orn": 52.5
+    }
+   }
+  }
+ },
+ "background": {
+  "name": "ambient",
+  "drives": [
+   {
+    "key": "ambient:ORN_DA1",
+    "n": 204,
+    "rate_hz": 1.0,
+    "source": "ambient.da1_rate_hz"
+   },
+   {
+    "key": "ambient:ORN_DA2",
+    "n": 48,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DA3",
+    "n": 34,
+    "rate_hz": 9.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DA4l",
+    "n": 33,
+    "rate_hz": 21.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DA4m",
+    "n": 35,
+    "rate_hz": 8.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DC1",
+    "n": 32,
+    "rate_hz": 29.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DC2",
+    "n": 22,
+    "rate_hz": 14.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DC3",
+    "n": 35,
+    "rate_hz": 3.3,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL1",
+    "n": 83,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL2d",
+    "n": 15,
+    "rate_hz": 16.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL2v",
+    "n": 23,
+    "rate_hz": 16.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL3",
+    "n": 103,
+    "rate_hz": 18.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DL4",
+    "n": 62,
+    "rate_hz": 7.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DL5",
+    "n": 43,
+    "rate_hz": 14.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM1",
+    "n": 74,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM2",
+    "n": 54,
+    "rate_hz": 4.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM3",
+    "n": 63,
+    "rate_hz": 2.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM4",
+    "n": 32,
+    "rate_hz": 5.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM5",
+    "n": 35,
+    "rate_hz": 1.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM6",
+    "n": 58,
+    "rate_hz": 11.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DP1l",
+    "n": 33,
+    "rate_hz": 19.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_V",
+    "n": 55,
+    "rate_hz": 15.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA1d",
+    "n": 132,
+    "rate_hz": 26.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA1v",
+    "n": 130,
+    "rate_hz": 47.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA2",
+    "n": 83,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA4",
+    "n": 34,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA5",
+    "n": 16,
+    "rate_hz": 8.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA6",
+    "n": 63,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA7l",
+    "n": 29,
+    "rate_hz": 32.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA7m",
+    "n": 24,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC1",
+    "n": 29,
+    "rate_hz": 7.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC2",
+    "n": 32,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC3",
+    "n": 34,
+    "rate_hz": 26.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC4",
+    "n": 38,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM2",
+    "n": 41,
+    "rate_hz": 2.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VM3",
+    "n": 43,
+    "rate_hz": 3.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VM5d",
+    "n": 84,
+    "rate_hz": 8.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM5v",
+    "n": 34,
+    "rate_hz": 11.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM7d",
+    "n": 36,
+    "rate_hz": 11.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM7v",
+    "n": 25,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   }
+  ],
+  "uncovered": [
+   "D",
+   "DC4",
+   "DP1m",
+   "VA3",
+   "VC5",
+   "VL1",
+   "VL2a",
+   "VL2p",
+   "VM1",
+   "VM4",
+   "VM6l",
+   "VM6m",
+   "VM6v"
+  ]
+ },
+ "pre_tap_ms": 500,
+ "pre_tap_rates_hz": {
+  "or67d_orn": 9
+ },
+ "measured_rates": [
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9994117647058823
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.015625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.989705882352942
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.882121212121213
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.972285714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.9196875
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.011818181818182
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2982857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.629397590361446
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.938
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.694782608695652
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.9726213592233
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.035
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.912558139534884
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.957297297297297
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.9807407407407407
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.0068253968253966
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9715625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0065714285714287
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.05272727272727
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.994
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 26.011060606060607
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.81884615384615
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0406024096385544
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.925
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.035396825396825
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.934827586206897
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9325
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.097931034482759
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0190625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.91941176470588
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.001578947368421
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9646341463414634
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0148837209302326
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.986785714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.052058823529412
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.926111111111112
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0044
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9994117647058823
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.015625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.989705882352942
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.882121212121213
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.972285714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.9196875
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.011818181818182
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2982857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.629397590361446
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.938
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.694782608695652
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.9726213592233
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.035
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.912558139534884
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.957297297297297
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.9807407407407407
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.0068253968253966
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9715625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0065714285714287
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.05272727272727
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.994
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 26.011060606060607
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.81884615384615
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0406024096385544
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.925
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.035396825396825
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.934827586206897
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9325
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.097931034482759
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0190625
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.91941176470588
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.001578947368421
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9646341463414634
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0148837209302326
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.986785714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.052058823529412
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.926111111111112
+  },
+  {
+   "condition": "baseline",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0044
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9924509803921568
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.033333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.998235294117647
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.917878787878788
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.002857142857144
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.918125
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.96409090909091
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3082857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.5850602409638554
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 16.064666666666668
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.924782608695653
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.930679611650486
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.009677419354839
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.99953488372093
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.993108108108109
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.016666666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.98
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.0709375
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0197142857142858
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.005689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.094545454545454
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.895454545454545
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.997651515151514
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.83484615384615
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0033734939759036
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.99705882352941
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.99875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.026349206349206
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.910344827586208
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9504166666666665
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.995172413793103
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9225
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.92058823529412
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.951578947368421
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.986829268292683
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.017906976744186
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.987380952380953
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.966470588235294
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 11.002777777777778
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9688
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 39.920307692307695
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9924509803921568
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.033333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.998235294117647
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.917878787878788
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.002857142857144
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.9171875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.96409090909091
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3082857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.585903614457831
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 16.064666666666668
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.917826086956522
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.930679611650486
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.009677419354839
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.99953488372093
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.993108108108109
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.016666666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.98
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.0709375
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0197142857142858
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.005689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.094848484848484
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.895454545454545
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.997651515151514
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.834923076923076
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0033734939759036
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.99705882352941
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.99875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.026349206349206
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.910344827586208
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9504166666666665
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.995172413793103
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9228125
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.92058823529412
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.951578947368421
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.986829268292683
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.017906976744186
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.987380952380953
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.966470588235294
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 11.002777777777778
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9688
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 86.45061538461539
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 2.988541666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.048823529411765
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.863636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.034857142857144
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 29.068125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.980454545454545
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3102857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.594819277108433
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.954
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.872608695652174
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.93747572815534
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9880645161290325
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.02093023255814
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.974054054054054
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.030185185185185
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9868253968253968
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.069375
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.000857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.006969696969698
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.915636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.931136363636362
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.777307692307694
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.012168674698795
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.070294117647059
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.061875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.944603174603175
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.837241379310345
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9783333333333335
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005172413793104
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9128125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.991764705882353
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0507894736842105
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.99
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9727906976744185
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 8.042857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.000882352941176
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.9575
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9708
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 38.09538461538462
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 38.0,
+   "measured_hz": 37.95267605633803
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 3.75,
+   "measured_hz": 3.737
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.98470588235294
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 2.988541666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.048823529411765
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.863636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.034857142857144
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 29.0428125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.980454545454545
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3102857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.5925301204819275
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.954
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.707391304347826
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.93747572815534
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9880645161290325
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.02093023255814
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.974054054054054
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.030185185185185
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9868253968253968
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.069375
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.000857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.96878787878788
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.915636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.931136363636362
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.777307692307694
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.012168674698795
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.070294117647059
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.061875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.944603174603175
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.837241379310345
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9783333333333335
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005172413793104
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9128125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.991764705882353
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0507894736842105
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.99
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9727906976744185
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 8.042857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.000882352941176
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.9575
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9708
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 82.04630769230769
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 81.0,
+   "measured_hz": 80.44267605633803
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 14.75,
+   "measured_hz": 15.321
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 53.5,
+   "measured_hz": 53.18651960784314
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9994117647058823
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.015625
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.989705882352942
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.882121212121213
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.972285714285714
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.8496875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.011818181818182
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2982857142857145
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.562048192771084
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.938
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.90913043478261
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.9726213592233
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.035
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.912558139534884
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.957297297297297
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.9807407407407407
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.0068253968253966
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9715625
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0065714285714287
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.05818181818182
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.994
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 26.011060606060607
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.81884615384615
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0406024096385544
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.925
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.035396825396825
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.934827586206897
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9325
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.097931034482759
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.02
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.91941176470588
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.001578947368421
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9646341463414634
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0148837209302326
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.986785714285714
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.052058823529412
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.926111111111112
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0044
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9994117647058823
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.015625
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.989705882352942
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.882121212121213
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.972285714285714
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.8496875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.011818181818182
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2982857142857145
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.562048192771084
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.938
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.90913043478261
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.9726213592233
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.035
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.912558139534884
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.957297297297297
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.9807407407407407
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.0068253968253966
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9715625
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0065714285714287
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.05818181818182
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.994
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 26.011060606060607
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.81884615384615
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0406024096385544
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.925
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.035396825396825
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.934827586206897
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9325
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.097931034482759
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.02
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.91941176470588
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.001578947368421
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9646341463414634
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0148837209302326
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.986785714285714
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.052058823529412
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.926111111111112
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "no_cue",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0044
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9924509803921568
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.033333333333333
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.998235294117647
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.917878787878788
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.002857142857144
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.8534375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.96409090909091
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3082857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.516506024096386
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 16.064666666666668
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 16.125217391304346
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.930679611650486
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.009677419354839
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.99953488372093
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.993108108108109
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.016666666666667
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.98
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.0709375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0197142857142858
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.005689655172414
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.099393939393938
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.895454545454545
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.997651515151514
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.83484615384615
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0033734939759036
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.99705882352941
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.99875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.026349206349206
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.910344827586208
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9504166666666665
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.995172413793103
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9225
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.92058823529412
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.951578947368421
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.986829268292683
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.017906976744186
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.987380952380953
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.966470588235294
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 11.002777777777778
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9688
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 39.92230769230769
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9924509803921568
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.033333333333333
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.998235294117647
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.917878787878788
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.002857142857144
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 28.8534375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.96409090909091
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3082857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.518674698795181
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 16.064666666666668
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 16.124782608695654
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.930679611650486
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.009677419354839
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.99953488372093
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.993108108108109
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.016666666666667
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.98
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.0709375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.0197142857142858
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.005689655172414
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.099090909090908
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.895454545454545
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.997651515151514
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.83484615384615
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0033734939759036
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.99705882352941
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.99875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.026349206349206
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.910344827586208
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9504166666666665
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.995172413793103
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.923125
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.92058823529412
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.951578947368421
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.986829268292683
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.017906976744186
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.987380952380953
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.966470588235294
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 11.002777777777778
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9688
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 86.40538461538462
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 2.988541666666667
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.048823529411765
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.863636363636363
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.034857142857144
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 29.005
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.980454545454545
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3102857142857145
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.525783132530121
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.954
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 16.126521739130435
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.93747572815534
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9880645161290325
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.02093023255814
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.974054054054054
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.030185185185185
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9868253968253968
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.069375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.000857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955689655172414
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.016060606060606
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.915636363636363
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.931136363636362
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.777307692307694
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.012168674698795
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.070294117647059
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.061875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.944603174603175
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.837241379310345
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9783333333333335
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005172413793104
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9134375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.991764705882353
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0507894736842105
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.99
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9727906976744185
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 8.042857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.000882352941176
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.9575
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9708
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 38.093538461538465
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 38.0,
+   "measured_hz": 37.9530985915493
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 3.75,
+   "measured_hz": 3.738
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.98470588235294
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 2.988541666666667
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.048823529411765
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.863636363636363
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 8.034857142857144
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 29.005
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.980454545454545
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3102857142857145
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 6.524939759036145
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.954
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 16.127391304347825
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.93747572815534
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9880645161290325
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.02093023255814
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.974054054054054
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.030185185185185
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9868253968253968
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.069375
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.000857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955689655172414
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 19.016666666666666
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.915636363636363
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.931136363636362
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.777307692307694
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 3.012168674698795
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.070294117647059
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.061875
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.944603174603175
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.837241379310345
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9783333333333335
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005172413793104
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9140625
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.991764705882353
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0507894736842105
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.99
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9727906976744185
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 8.042857142857143
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 11.000882352941176
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.9575
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9708
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 82.03415384615384
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 81.0,
+   "measured_hz": 80.43788732394366
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 14.75,
+   "measured_hz": 15.307
+  },
+  {
+   "condition": "lesion:antenna",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 53.5,
+   "measured_hz": 53.17730392156863
+  }
+ ],
+ "declared_drives": [],
+ "readout": {
+  "name": "song_initiation",
+  "citation": "C3b; Zhang et al. 2018 (initiation by a male not yet courting); Shiu et al. 2024"
+ },
+ "ledger": {
+  "lif.v_rest": -52.0,
+  "lif.v_reset": -52.0,
+  "lif.v_threshold": -45.0,
+  "lif.r_membrane": 10.0,
+  "lif.c_membrane": 2.0,
+  "lif.tau_membrane": 20.0,
+  "lif.t_refractory": 2.2,
+  "lif.tau_syn": 5.0,
+  "lif.t_delay": 1.8,
+  "lif.dt": 0.1,
+  "lif.w_syn": 0.275,
+  "stimulation.f_poi": 250,
+  "stimulation.t_refractory_stimulated": 0.0,
+  "signs.inhibitory_nts": [
+   "gaba",
+   "glutamate",
+   "histamine"
+  ],
+  "signs.inhibitory_fraction_threshold": 0.5,
+  "signs.no_fast_transmission_nts": [
+   "dopamine"
+  ],
+  "signs.min_synapse_confidence": 0.5,
+  "signs.rule": "consensus_first",
+  "signs.consensus_excitatory_nts": [
+   "acetylcholine"
+  ],
+  "inclusion.neuron_rule": "status == Traced OR type annotated",
+  "characterisation.trial_ms": 1000,
+  "characterisation.n_trials": 30,
+  "characterisation.taste_rates_hz": [
+   10,
+   50,
+   100,
+   200
+  ],
+  "characterisation.mn9_calibration_fraction": 0.8,
+  "characterisation.mn9_reference_rate_hz": 100,
+  "characterisation.mn9_rates_hz": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200
+  ],
+  "characterisation.ignition_mean_rate_hz": 1.0,
+  "courtship.tap_window_ms": 500,
+  "courtship.pre_tap_ms": 500,
+  "courtship.cva_rate_sweep_hz": [
+   10,
+   52.5
+  ],
+  "courtship.cva_dc1_grid_hz": [
+   40,
+   42.5,
+   45,
+   47.5,
+   50,
+   52.5,
+   55,
+   57.5,
+   60
+  ],
+  "courtship.cva_dc1_ceiling_hz": 36,
+  "courtship.cva_dc1_floor_hz": 4,
+  "courtship.pre_tap_rate_hz": {
+   "or67d_orn": 9
+  },
+  "courtship.f_cell_rate_hz": 60,
+  "courtship.m_cell_rate_hz": 60,
+  "courtship.gr32a_rate_sweep_hz": [
+   3.75,
+   14.75
+  ],
+  "courtship.p1_activation_sweep_hz": [
+   10,
+   50
+  ],
+  "courtship.p1_titration_hz": [
+   10,
+   20,
+   30,
+   40,
+   50
+  ],
+  "ambient.wildtype_rest_hz": {
+   "DM1": 9,
+   "VA2": 3,
+   "V": 15,
+   "DL1": 6,
+   "DM4": 5,
+   "DM5": 1,
+   "DM2": 4,
+   "VM5d": 8,
+   "DL5": 14,
+   "DA2": 3,
+   "VA6": 9,
+   "DM3": 2,
+   "DC2": 14,
+   "VA7m": 6,
+   "VM5v": 11,
+   "VC4": 3,
+   "VM7d": 11,
+   "VC2": 6,
+   "VC1": 7,
+   "VA7l": 32,
+   "VM7v": 6,
+   "VA4": 9,
+   "DL2d": 16,
+   "DL2v": 16,
+   "DP1l": 19,
+   "VC3": 26,
+   "DC3": 3.3
+  },
+  "ambient.da1_rate_hz": 1,
+  "ambient.rest_priority": [
+   "da1_rate_hz",
+   "wildtype_rest_hz",
+   "hallem2006"
+  ],
+  "ambient.cue_combination": "add",
+  "gap_junctions.eln_set": "alln_ground_truth_acetylcholine",
+  "gap_junctions.pair_rule": "glomerulus_overlap",
+  "gap_junctions.cc_eln_pn": 0.0022,
+  "gap_junctions.cc_eln_eln": 0.025,
+  "gap_junctions.cc_pn_pn": 0.0076,
+  "gap_junctions.chemical_removed": [
+   "cholinergic_alln_to_uniglomerular_pn"
+  ],
+  "dopamine.inhibition_gain": null,
+  "dopamine.gain_points": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1.0
+  ],
+  "dopamine.fit_target_yes": 0.442,
+  "dopamine.knockdown_yes": 0.412,
+  "dopamine.fitted_gain": 0.138,
+  "ethanol.gaba_gain_points": [
+   0.625,
+   0.8,
+   1.0,
+   1.25,
+   1.6
+  ],
+  "cva_fit.activation_hz": 150,
+  "cva_fit.activation_sensitivity_hz": 50,
+  "cva_fit.alpha": 0.05,
+  "cva_fit.equivalence_margin": 0.1,
+  "cva_fit.p1_alone_max_fraction": 0.25,
+  "cva_fit.saturation_band": [
+   0.1,
+   0.9
+  ],
+  "cva_fit.seeds": 200,
+  "cva_fit.g_points": [
+   1.0,
+   0.75,
+   0.5,
+   0.25,
+   0.0
+  ],
+  "cva_fit.lc1_gain_points": [
+   1.0,
+   1.5,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "cva_fit.bypass_gain": 0.5,
+  "cva_fit.lc1_gain": null,
+  "analysis.decision_scale": "probit",
+  "analysis.rate_correction": "log_linear",
+  "analysis.smallest_change_z": 0.5,
+  "lesions.phenotype_fraction": 0.8,
+  "malecns_calibration.w_syn_malecns": 0.159,
+  "readout.yes_min_spikes": 1,
+  "readout.fallback_target_yes": 0.044,
+  "profiles.virgin_female": [
+   "f_cells_fore"
+  ],
+  "profiles.mated_female": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "profiles.male": [
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "profiles.or67d_female": [
+   "f_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.cue_groups": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "vision.gain_hz": null,
+  "vision.frame_ms": 5,
+  "vision.normalisation": "sintel_rms",
+  "vision.baseline": "empty_scene_relu",
+  "vision.models_best_n": 10,
+  "vision.model_rule": "dsi_pass_then_average",
+  "vision.dot_diameter_deg": 28,
+  "vision.dot_intensity": 0.0,
+  "vision.background_intensity": 0.5,
+  "vision.dot_speed_deg_s": 75,
+  "vision.dot_path": {
+   "side": "right",
+   "start_azimuth_deg": 0,
+   "direction": "progressive"
+  },
+  "vision.dot_elevation_deg": 0,
+  "vision.patch_centre_hex": {
+   "left": [
+    19,
+    19
+   ],
+   "right": [
+    19,
+    20
+   ]
+  },
+  "vision.scene_timing": {
+   "pre_tap": "empty",
+   "window": "dot"
+  }
+ }
+}

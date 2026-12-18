@@ -1,0 +1,7392 @@
+{
+ "experiment": "h0_test_m0a",
+ "file": "h0_test_m0a.yaml",
+ "digest": "909040dc6abf709ffd65f1cfbfc866cf996f3467a239bd0145b602a005363097",
+ "git": {
+  "head": "26240c1568ba79a6a52e33e5f80c057a75759404",
+  "clean": false
+ },
+ "tables": {
+  "neurons": {
+   "rows": 167111,
+   "columns": [
+    "idx",
+    "bodyId",
+    "type",
+    "instance",
+    "class",
+    "superclass",
+    "subclass",
+    "status",
+    "somaSide",
+    "rootSide",
+    "flywireType",
+    "receptorType",
+    "entryNerve",
+    "nt_acetylcholine",
+    "nt_dopamine",
+    "nt_gaba",
+    "nt_glutamate",
+    "nt_histamine",
+    "nt_octopamine",
+    "nt_serotonin",
+    "n_pre_sites",
+    "frac_inhibitory",
+    "nt_vote",
+    "sign",
+    "sign_vote",
+    "sign_source",
+    "consensus_nt",
+    "fast"
+   ],
+   "sha256": "38cdf0d6f37871fe32ae993b7be8a5679cb42ed30d539e234a5f0fc1b6a06978"
+  },
+  "edges": {
+   "rows": 25578757,
+   "columns": [
+    "pre_idx",
+    "post_idx",
+    "weight"
+   ],
+   "sha256": "3e44e1d2c925e2ba5e18c62e5a09c939b8d9ff5d36d706ba82f2c3e6a7f1eb6b"
+  }
+ },
+ "engine": {
+  "name": "gpu",
+  "target": null,
+  "backend": "TorchBackend",
+  "ran_on": [
+   "batched/torch:cuda:float64+fused"
+  ],
+  "batch": 40
+ },
+ "seeds": {
+  "start": 2000,
+  "n": 200
+ },
+ "sweep_points": [
+  0,
+  1
+ ],
+ "test_experiment": true,
+ "model": "ambient",
+ "modifications": [],
+ "conditions": [
+  {
+   "label": "baseline",
+   "name": "baseline",
+   "citation": "DEC-002",
+   "value": null,
+   "log": {
+    "condition": "baseline",
+    "citation": "DEC-002"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "lesion:or67d_orn",
+   "name": "lesion:or67d_orn",
+   "citation": "C9; Shiu et al. 2024 (silencing)",
+   "value": null,
+   "log": {
+    "silenced": "or67d_orn",
+    "n_silenced": 204,
+    "condition": "lesion:or67d_orn",
+    "citation": "C9; Shiu et al. 2024 (silencing)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "lesion:gr32a_grn",
+   "name": "lesion:gr32a_grn",
+   "citation": "C9; Shiu et al. 2024 (silencing)",
+   "value": null,
+   "log": {
+    "silenced": "gr32a_grn",
+    "n_silenced": 10,
+    "condition": "lesion:gr32a_grn",
+    "citation": "C9; Shiu et al. 2024 (silencing)"
+   },
+   "modification_logs": []
+  }
+ ],
+ "profiles": {
+  "male": {
+   "populations": [
+    "m_cells_fore",
+    "gr32a_grn",
+    "or67d_orn"
+   ],
+   "citation": "C2; kallman2015, miyamoto2008, kurtovic2007",
+   "rates": {
+    "0": {
+     "m_cells_fore": 10,
+     "gr32a_grn": 10,
+     "or67d_orn": 10
+    },
+    "1": {
+     "m_cells_fore": 200,
+     "gr32a_grn": 200,
+     "or67d_orn": 200
+    }
+   }
+  },
+  "mated_female": {
+   "populations": [
+    "f_cells_fore",
+    "m_cells_fore",
+    "or67d_orn"
+   ],
+   "citation": "C2; keleman2012, kurtovic2007",
+   "rates": {
+    "0": {
+     "f_cells_fore": 38,
+     "m_cells_fore": 10,
+     "or67d_orn": 10
+    },
+    "1": {
+     "f_cells_fore": 81,
+     "m_cells_fore": 200,
+     "or67d_orn": 200
+    }
+   }
+  },
+  "virgin_female": {
+   "populations": [
+    "f_cells_fore"
+   ],
+   "citation": "C2; kallman2015, toda2012",
+   "rates": {
+    "0": {
+     "f_cells_fore": 38
+    },
+    "1": {
+     "f_cells_fore": 81
+    }
+   }
+  }
+ },
+ "background": {
+  "name": "ambient",
+  "drives": [
+   {
+    "key": "ambient:ORN_DA1",
+    "n": 204,
+    "rate_hz": 1.0,
+    "source": "ambient.da1_rate_hz"
+   },
+   {
+    "key": "ambient:ORN_DA2",
+    "n": 48,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DA3",
+    "n": 34,
+    "rate_hz": 9.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DA4l",
+    "n": 33,
+    "rate_hz": 21.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DA4m",
+    "n": 35,
+    "rate_hz": 8.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DC1",
+    "n": 32,
+    "rate_hz": 29.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DC2",
+    "n": 22,
+    "rate_hz": 14.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DC3",
+    "n": 35,
+    "rate_hz": 3.3,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL1",
+    "n": 83,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL2d",
+    "n": 15,
+    "rate_hz": 16.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL2v",
+    "n": 23,
+    "rate_hz": 16.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DL3",
+    "n": 103,
+    "rate_hz": 18.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DL4",
+    "n": 62,
+    "rate_hz": 7.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DL5",
+    "n": 43,
+    "rate_hz": 14.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM1",
+    "n": 74,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM2",
+    "n": 54,
+    "rate_hz": 4.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM3",
+    "n": 63,
+    "rate_hz": 2.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM4",
+    "n": 32,
+    "rate_hz": 5.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM5",
+    "n": 35,
+    "rate_hz": 1.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_DM6",
+    "n": 58,
+    "rate_hz": 11.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_DP1l",
+    "n": 33,
+    "rate_hz": 19.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_V",
+    "n": 55,
+    "rate_hz": 15.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA1d",
+    "n": 132,
+    "rate_hz": 26.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA1v",
+    "n": 130,
+    "rate_hz": 47.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA2",
+    "n": 83,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA4",
+    "n": 34,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA5",
+    "n": 16,
+    "rate_hz": 8.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VA6",
+    "n": 63,
+    "rate_hz": 9.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA7l",
+    "n": 29,
+    "rate_hz": 32.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VA7m",
+    "n": 24,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC1",
+    "n": 29,
+    "rate_hz": 7.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC2",
+    "n": 32,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC3",
+    "n": 34,
+    "rate_hz": 26.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VC4",
+    "n": 38,
+    "rate_hz": 3.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM2",
+    "n": 41,
+    "rate_hz": 2.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VM3",
+    "n": 43,
+    "rate_hz": 3.0,
+    "source": "hallem2006"
+   },
+   {
+    "key": "ambient:ORN_VM5d",
+    "n": 84,
+    "rate_hz": 8.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM5v",
+    "n": 34,
+    "rate_hz": 11.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM7d",
+    "n": 36,
+    "rate_hz": 11.0,
+    "source": "ambient.wildtype_rest_hz"
+   },
+   {
+    "key": "ambient:ORN_VM7v",
+    "n": 25,
+    "rate_hz": 6.0,
+    "source": "ambient.wildtype_rest_hz"
+   }
+  ],
+  "uncovered": [
+   "D",
+   "DC4",
+   "DP1m",
+   "VA3",
+   "VC5",
+   "VL1",
+   "VL2a",
+   "VL2p",
+   "VM1",
+   "VM4",
+   "VM6l",
+   "VM6m",
+   "VM6v"
+  ]
+ },
+ "pre_tap_ms": 500,
+ "measured_rates": [
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.2453125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.587710843373494
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.155217391304348
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.64060606060606
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.87053846153846
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.313529411764707
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.924444444444445
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.5975
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.003125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 9.954507042253521
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 10.0,
+   "measured_hz": 10.217
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.963970588235295
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.6753125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.664698795180723
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 14.57
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.421515151515152
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.876384615384616
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.518235294117646
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.135555555555555
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.8879166666666665
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0184375
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.40267605633804
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 200.0,
+   "measured_hz": 241.088
+  },
+  {
+   "condition": "baseline",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 199.2753431372549
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.3871875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.618433734939759
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.327391304347826
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.427272727272726
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.80292307692308
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.2
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.969047619047618
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.588333333333333
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9765625
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.89646153846154
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 10.052535211267605
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.994754901960784
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.845625
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.693132530120482
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 14.713478260869564
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.208484848484847
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.809384615384616
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.406176470588235
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.182380952380953
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.89125
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9896875
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.25923076923077
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.60422535211268
+  },
+  {
+   "condition": "baseline",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 199.27132352941177
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4009375
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.611566265060241
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.399565217391304
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.637575757575757
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85376923076923
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.224705882352941
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871904761904762
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.59875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.956875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.778461538461535
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4109375
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.613493975903615
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.397826086956522
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.638181818181817
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85338461538461
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.229705882352942
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871746031746031
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.602083333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9575
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "baseline",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.1376923076923
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.2221875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.5843373493975905
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.181304347826087
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.662121212121214
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.870615384615384
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.273529411764706
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.923174603174603
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.557916666666666
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.00375
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 9.954647887323944
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 10.0,
+   "measured_hz": 10.202
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.963970588235295
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.228125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.586024096385542
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.175652173913043
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.65909090909091
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.87069230769231
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.27970588235294
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.923333333333334
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.556666666666667
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0021875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.3912676056338
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 200.0,
+   "measured_hz": 240.915
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 196.94598039215686
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.3703125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.611566265060241
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.353478260869565
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.44969696969697
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.802846153846154
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.162058823529412
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.968571428571428
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.543333333333333
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.971875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.89646153846154
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 10.053098591549295
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.994754901960784
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.3525
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.612771084337349
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.355217391304349
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.44848484848485
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.80292307692308
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.16235294117647
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.96888888888889
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.54625
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9725
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.26076923076923
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.61845070422535
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 196.97151960784313
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4159375
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.607951807228916
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.407391304347826
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.64212121212121
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85361538461539
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.220882352941176
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871428571428572
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.6025
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.96125
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.778461538461535
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4221875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.608192771084338
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.4
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.64787878787879
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85353846153846
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.224411764705883
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871904761904762
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.59625
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.961875
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "lesion:or67d_orn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.1376923076923
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.251875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.589397590361446
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.143478260869566
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.635454545454547
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.87069230769231
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.31235294117647
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.924603174603174
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.595
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0053125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 9.954507042253521
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 10.0,
+   "measured_hz": 9.969
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.963970588235295
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.006875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 8.91
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.862727272727273
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.97
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.6821875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 13.89
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.338857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.6653012048192775
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.805333333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 14.567391304347826
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 18.053398058252426
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.005483870967742
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.013720930232559
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.994864864864866
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 4.023333333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.000952380952381
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 4.9903125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9951428571428571
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 10.973103448275863
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.418484848484848
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.011454545454546
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.951060606060604
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.87653846153846
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.989277108433735
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.52
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.918125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.133015873015873
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.81896551724138
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.890833333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.9558620689655175
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 6.0178125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.924117647058825
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0292105263157896
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9958536585365854
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0251162790697674
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.9871428571428575
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.980882352941176
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.958333333333334
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9824
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.22760563380282
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "gr32a_grn",
+   "n": 10,
+   "requested_hz": 200.0,
+   "measured_hz": 195.332
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "male",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 199.27563725490197
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.3871875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.618433734939759
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.327391304347826
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.427272727272726
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.80292307692308
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.2
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.969047619047618
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.588333333333333
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9765625
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.89646153846154
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 10.0,
+   "measured_hz": 10.052535211267605
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 0,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 11.0,
+   "measured_hz": 10.994754901960784
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.02125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.0
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 20.987575757575758
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.952857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.845625
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.06090909090909
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.2742857142857145
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.693132530120482
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.94
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 14.713478260869564
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.925631067961167
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.001774193548387
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 13.995581395348838
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.959324324324324
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.994074074074074
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 2.034126984126984
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.00875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9982857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.050689655172414
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.208484848484847
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 15.001636363636363
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.96992424242424
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.809384615384616
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.996987951807229
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.406176470588235
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 7.953125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 9.182380952380953
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.826551724137932
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.89125
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 7.059655172413793
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9896875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.825882352941175
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9905263157894737
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 2.006341463414634
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.972558139534884
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.977738095238095
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.96
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.955555555555556
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9932
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.25923076923077
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "m_cells_fore",
+   "n": 71,
+   "requested_hz": 200.0,
+   "measured_hz": 199.60422535211268
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "mated_female",
+   "sweep_point": 1,
+   "key": "or67d_orn",
+   "n": 204,
+   "requested_hz": 201.0,
+   "measured_hz": 199.27132352941177
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4009375
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.611566265060241
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.399565217391304
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.637575757575757
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85376923076923
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.224705882352941
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871904761904762
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.59875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.956875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 0,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 38.0,
+   "measured_hz": 37.778461538461535
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA1",
+   "n": 204,
+   "requested_hz": 1.0,
+   "measured_hz": 0.9950980392156863
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA2",
+   "n": 48,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0160416666666667
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA3",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 9.011176470588236
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4l",
+   "n": 33,
+   "requested_hz": 21.0,
+   "measured_hz": 21.14090909090909
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DA4m",
+   "n": 35,
+   "requested_hz": 8.0,
+   "measured_hz": 7.988285714285714
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC1",
+   "n": 32,
+   "requested_hz": 29.0,
+   "measured_hz": 31.4109375
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC2",
+   "n": 22,
+   "requested_hz": 14.0,
+   "measured_hz": 14.043636363636363
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DC3",
+   "n": 35,
+   "requested_hz": 3.3,
+   "measured_hz": 3.3097142857142856
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL1",
+   "n": 83,
+   "requested_hz": 6.0,
+   "measured_hz": 7.613493975903615
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2d",
+   "n": 15,
+   "requested_hz": 16.0,
+   "measured_hz": 15.807333333333334
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL2v",
+   "n": 23,
+   "requested_hz": 16.0,
+   "measured_hz": 15.397826086956522
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL3",
+   "n": 103,
+   "requested_hz": 18.0,
+   "measured_hz": 17.975922330097088
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL4",
+   "n": 62,
+   "requested_hz": 7.0,
+   "measured_hz": 7.013387096774194
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DL5",
+   "n": 43,
+   "requested_hz": 14.0,
+   "measured_hz": 14.034651162790698
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM1",
+   "n": 74,
+   "requested_hz": 9.0,
+   "measured_hz": 8.972702702702703
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM2",
+   "n": 54,
+   "requested_hz": 4.0,
+   "measured_hz": 3.977037037037037
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM3",
+   "n": 63,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9804761904761905
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM4",
+   "n": 32,
+   "requested_hz": 5.0,
+   "measured_hz": 5.05875
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM5",
+   "n": 35,
+   "requested_hz": 1.0,
+   "measured_hz": 1.036857142857143
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DM6",
+   "n": 58,
+   "requested_hz": 11.0,
+   "measured_hz": 11.009310344827586
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_DP1l",
+   "n": 33,
+   "requested_hz": 19.0,
+   "measured_hz": 18.638181818181817
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_V",
+   "n": 55,
+   "requested_hz": 15.0,
+   "measured_hz": 14.965818181818182
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1d",
+   "n": 132,
+   "requested_hz": 26.0,
+   "measured_hz": 25.93227272727273
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA1v",
+   "n": 130,
+   "requested_hz": 47.0,
+   "measured_hz": 46.85338461538461
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA2",
+   "n": 83,
+   "requested_hz": 3.0,
+   "measured_hz": 2.9965060240963854
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA4",
+   "n": 34,
+   "requested_hz": 9.0,
+   "measured_hz": 10.229705882352942
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA5",
+   "n": 16,
+   "requested_hz": 8.0,
+   "measured_hz": 8.02
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA6",
+   "n": 63,
+   "requested_hz": 9.0,
+   "measured_hz": 8.871746031746031
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7l",
+   "n": 29,
+   "requested_hz": 32.0,
+   "measured_hz": 31.900344827586206
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VA7m",
+   "n": 24,
+   "requested_hz": 6.0,
+   "measured_hz": 6.602083333333334
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC1",
+   "n": 29,
+   "requested_hz": 7.0,
+   "measured_hz": 6.951034482758621
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC2",
+   "n": 32,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9575
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC3",
+   "n": 34,
+   "requested_hz": 26.0,
+   "measured_hz": 25.729117647058825
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VC4",
+   "n": 38,
+   "requested_hz": 3.0,
+   "measured_hz": 3.0831578947368423
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM2",
+   "n": 41,
+   "requested_hz": 2.0,
+   "measured_hz": 1.9873170731707317
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM3",
+   "n": 43,
+   "requested_hz": 3.0,
+   "measured_hz": 2.969767441860465
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5d",
+   "n": 84,
+   "requested_hz": 8.0,
+   "measured_hz": 7.989166666666667
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM5v",
+   "n": 34,
+   "requested_hz": 11.0,
+   "measured_hz": 10.930588235294117
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7d",
+   "n": 36,
+   "requested_hz": 11.0,
+   "measured_hz": 10.964722222222223
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "ambient:ORN_VM7v",
+   "n": 25,
+   "requested_hz": 6.0,
+   "measured_hz": 5.9492
+  },
+  {
+   "condition": "lesion:gr32a_grn",
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "key": "f_cells_fore",
+   "n": 65,
+   "requested_hz": 81.0,
+   "measured_hz": 80.1376923076923
+  }
+ ],
+ "declared_drives": [],
+ "readout": {
+  "name": "song_initiation",
+  "citation": "C3b; Zhang et al. 2018 (initiation by a male not yet courting); Shiu et al. 2024"
+ },
+ "ledger": {
+  "lif.v_rest": -52.0,
+  "lif.v_reset": -52.0,
+  "lif.v_threshold": -45.0,
+  "lif.r_membrane": 10.0,
+  "lif.c_membrane": 2.0,
+  "lif.tau_membrane": 20.0,
+  "lif.t_refractory": 2.2,
+  "lif.tau_syn": 5.0,
+  "lif.t_delay": 1.8,
+  "lif.dt": 0.1,
+  "lif.w_syn": 0.275,
+  "stimulation.f_poi": 250,
+  "stimulation.t_refractory_stimulated": 0.0,
+  "signs.inhibitory_nts": [
+   "gaba",
+   "glutamate",
+   "histamine"
+  ],
+  "signs.inhibitory_fraction_threshold": 0.5,
+  "signs.no_fast_transmission_nts": [
+   "dopamine"
+  ],
+  "signs.min_synapse_confidence": 0.5,
+  "signs.rule": "consensus_first",
+  "signs.consensus_excitatory_nts": [
+   "acetylcholine"
+  ],
+  "inclusion.neuron_rule": "status == Traced OR type annotated",
+  "characterisation.trial_ms": 1000,
+  "characterisation.n_trials": 30,
+  "characterisation.taste_rates_hz": [
+   10,
+   50,
+   100,
+   200
+  ],
+  "characterisation.mn9_calibration_fraction": 0.8,
+  "characterisation.mn9_reference_rate_hz": 100,
+  "characterisation.mn9_rates_hz": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200
+  ],
+  "characterisation.ignition_mean_rate_hz": 1.0,
+  "courtship.tap_window_ms": 500,
+  "courtship.pre_tap_ms": 500,
+  "courtship.contact_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.cva_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.f_cell_rate_hz": 60,
+  "courtship.p1_activation_sweep_hz": [
+   10,
+   50
+  ],
+  "courtship.p1_titration_hz": [
+   10,
+   20,
+   30,
+   40,
+   50
+  ],
+  "ambient.wildtype_rest_hz": {
+   "DM1": 9,
+   "VA2": 3,
+   "V": 15,
+   "DL1": 6,
+   "DM4": 5,
+   "DM5": 1,
+   "DM2": 4,
+   "VM5d": 8,
+   "DL5": 14,
+   "DA2": 3,
+   "VA6": 9,
+   "DM3": 2,
+   "DC2": 14,
+   "VA7m": 6,
+   "VM5v": 11,
+   "VC4": 3,
+   "VM7d": 11,
+   "VC2": 6,
+   "VC1": 7,
+   "VA7l": 32,
+   "VM7v": 6,
+   "VA4": 9,
+   "DL2d": 16,
+   "DL2v": 16,
+   "DP1l": 19,
+   "VC3": 26,
+   "DC3": 3.3
+  },
+  "ambient.da1_rate_hz": 1,
+  "ambient.rest_priority": [
+   "da1_rate_hz",
+   "wildtype_rest_hz",
+   "hallem2006"
+  ],
+  "ambient.cue_combination": "add",
+  "gap_junctions.eln_set": "alln_ground_truth_acetylcholine",
+  "gap_junctions.pair_rule": "glomerulus_overlap",
+  "gap_junctions.cc_eln_pn": 0.0022,
+  "gap_junctions.cc_eln_eln": 0.025,
+  "gap_junctions.cc_pn_pn": 0.0076,
+  "gap_junctions.chemical_removed": [
+   "eln_to_uniglomerular_pn"
+  ],
+  "dopamine.inhibition_gain": null,
+  "dopamine.gain_points": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1.0
+  ],
+  "ethanol.gaba_gain_points": [
+   0.625,
+   0.8,
+   1.0,
+   1.25,
+   1.6
+  ],
+  "analysis.decision_scale": "probit",
+  "analysis.rate_correction": "log_linear",
+  "analysis.smallest_change_z": 0.5,
+  "lesions.phenotype_fraction": 0.8,
+  "malecns_calibration.w_syn_malecns": 0.159,
+  "readout.yes_min_spikes": 1,
+  "readout.fallback_target_yes": 0.044,
+  "profiles.virgin_female": [
+   "f_cells_fore"
+  ],
+  "profiles.mated_female": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.male": [
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "profiles.or67d_female": [
+   "f_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.cue_groups": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "vision.gain_hz": null,
+  "vision.frame_ms": 5,
+  "vision.normalisation": "sintel_rms",
+  "vision.baseline": "empty_scene_relu",
+  "vision.models_best_n": 10,
+  "vision.model_rule": "dsi_pass_then_average",
+  "vision.dot_diameter_deg": 28,
+  "vision.dot_intensity": 0.0,
+  "vision.background_intensity": 0.5,
+  "vision.dot_speed_deg_s": 75,
+  "vision.dot_path": {
+   "side": "right",
+   "start_azimuth_deg": 0,
+   "direction": "progressive"
+  },
+  "vision.dot_elevation_deg": 0,
+  "vision.patch_centre_hex": {
+   "left": [
+    19,
+    19
+   ],
+   "right": [
+    19,
+    20
+   ]
+  },
+  "vision.scene_timing": {
+   "pre_tap": "empty",
+   "window": "dot"
+  }
+ }
+}

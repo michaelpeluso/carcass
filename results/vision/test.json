@@ -1,0 +1,98 @@
+{
+ "dopamine state (scored)": {
+  "gain": 200,
+  "TEST-VIS-GAIN": false,
+  "lc10a_interaction": {
+   "interaction": 0.1599999999999966,
+   "ci": [
+    -0.2749999999999986,
+    0.5852499999999969
+   ],
+   "greater": false,
+   "dot_effect_state": 47.04,
+   "dot_effect_rest": 46.88,
+   "scale": "mean"
+  },
+  "song_interaction_z": {
+   "interaction": -0.02897562065825543,
+   "ci": [
+    -0.7387623218222008,
+    0.40461812218085136
+   ],
+   "greater": false,
+   "dot_effect_state": -0.5946066613971146,
+   "dot_effect_rest": -0.5656310407388592,
+   "scale": "probit"
+  },
+  "TEST-VIS-INIT": {
+   "0": {
+    "change_z": -1.0839154045954287,
+    "ci": [
+     -1.311390543570435,
+     -0.8018884171017318
+    ],
+    "reading": "changed",
+    "yes_dot": 0.0,
+    "yes_empty": 0.04
+   },
+   "1": {
+    "change_z": -0.9168563386025137,
+    "ci": [
+     -1.1654612252861867,
+     -0.6895286049498359
+    ],
+    "reading": "changed",
+    "yes_dot": 0.13,
+    "yes_empty": 0.42
+   }
+  }
+ },
+ "wiring alone": {
+  "gain": 200,
+  "TEST-VIS-GAIN": false,
+  "lc10a_interaction": {
+   "interaction": 0.1599999999999966,
+   "ci": [
+    -0.2749999999999986,
+    0.5852499999999969
+   ],
+   "greater": false,
+   "dot_effect_state": 47.04,
+   "dot_effect_rest": 46.88,
+   "scale": "mean"
+  },
+  "song_interaction_z": {
+   "interaction": -0.02897562065825543,
+   "ci": [
+    -0.7387623218222008,
+    0.40461812218085136
+   ],
+   "greater": false,
+   "dot_effect_state": -0.5946066613971146,
+   "dot_effect_rest": -0.5656310407388592,
+   "scale": "probit"
+  },
+  "TEST-VIS-INIT": {
+   "0": {
+    "change_z": -1.1366554328430012,
+    "ci": [
+     -1.3485982862125296,
+     -0.8875976573023603
+    ],
+    "reading": "changed",
+    "yes_dot": 0.0,
+    "yes_empty": 0.045
+   },
+   "1": {
+    "change_z": -0.29751917191648647,
+    "ci": [
+     -0.7192245198521605,
+     0.06473594245325232
+    ],
+    "reading": "can't tell",
+    "yes_dot": 0.025,
+    "yes_empty": 0.05
+   }
+  }
+ }
+}

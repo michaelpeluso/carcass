@@ -1,0 +1,21 @@
+# cVA-corrected twin of h2_lesions_m2_da (plan 2026-11-18 Task 10; DEC-035): same tables, seeds and profiles; the
+# correction is stimulus-side (Or67d 52.5 Hz on DC1, pre-tap cVA 9 Hz; ledger courtship.*), no bypass or LC1 gain
+# (user 2026-11-19: keep g = 1, report). Post-test-set (DEC-032).
+# Dopamine state: edge_gain:mal->p1 at dopamine.fitted_gain (0.138), fitted on the corrected model.
+# Lesions p1 and mal only: the Or67d and Gr32a losses stay held out (split.yaml); Zhang 6I and RES-P1-LESION need
+# lesion:p1 (DEC-035).
+name: h2_lesions_m2_da_cva
+conditions:
+  - {name: baseline}
+  - {name: "lesion:p1"}
+  - {name: "lesion:mal"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+background: ambient
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_initiation

@@ -1,0 +1,183 @@
+# Named populations, resolved against neurons.parquet by flytrap.connectome.populations.
+#
+# role: sensory | interneuron | dan | motor | descending
+# Only role: sensory may be driven by stimulate(); other neurons need a declared characterise(). A sensory selector must
+# resolve only to neurons whose MaleCNS superclass is a sensory class; resolve() enforces this.
+#
+# Selector keys (all given keys must match): type, type_regex, class, superclass,
+# flywireType, flywireType_regex. entry_nerve_prefix (e.g. ProLN, the foreleg nerve) narrows a
+# selection but never makes one on its own.
+
+populations:
+  # --- mushroom body (courtship learning: Keleman et al. 2012, MB γ → M6 MBON → aSP13/PAM-γ5) -------------
+  kc:                {role: interneuron, type_regex: "^KC"}
+  kc_gamma:          {role: interneuron, type_regex: "^KCg"}
+  mbon:              {role: interneuron, class: MBON}
+  pam:               {role: dan, type_regex: "^PAM"}
+  ppl1:              {role: dan, type_regex: "^PPL1"}
+  m4_m6:             {role: interneuron, type: [MBON01, MBON03, MBON04],
+                      note: "M4/6 = MBON-β'2mp, -β'2mp_bilateral, -γ5β'2a [13]; M6 is in the courtship-learning loop"}
+
+  # --- motor and descending --------------------------------------------------------------------
+  mn9:               {role: motor, type: [MN9], source: "[1]",
+                      note: "proboscis motor neuron; Shiu's W_syn calibration target (scaffold C6)"}
+  steer_dn:          {role: descending, type: [DNa01, DNa02, DNg13],
+                      source: "[37] Yang et al. 2024 (DNa02, DNg13 causal; DNa01 correlational, also Rayshubskiy et al. 2020)",
+                      note: "steering; candidate pursuit readout (DNa02)"}
+  descending:        {role: descending, superclass: descending_neuron}
+
+  # --- sensory -----------------------------------------------------------------------------------
+  photoreceptor_r1_r6: {role: sensory, type: [R1-R6]}
+  photoreceptor_r7_r8: {role: sensory, type_regex: "^R[78]"}
+  orn:               {role: sensory, class: olfactory, type_regex: "^ORN"}
+  gustatory:         {role: sensory, class: gustatory}
+
+  # Taste populations by molecular identity, from the gustatory connectome (Tastekin et al. 2026,
+  # Cell; Fig. 2 and the GRN table, mmc2 "GRNs"). Its per-body typing agrees with MaleCNS type
+  # annotations for 1,388 of 1,441 maleCNS GRNs, so types are selected by MaleCNS name
+  # (ledger/literature.yaml; tests/connectome/test_populations.py checks the agreement).
+  sugar_grn:
+    role: sensory
+    type: [LB3b, LB3c]
+    note: >
+      Labellar sweet GRNs: LB3b and LB3c match Gr64f-GAL4 (LB3b also Ir56b, low salt). The
+      [1]-comparable set: [1]'s 21 sugar GRNs are FlyWire LB3 "sugar/water", which MaleCNS splits
+      into LB3a (water), LB3b-c (sweet) and LB3d (high salt).
+  sugar_grn_all:
+    role: sensory
+    type: [LB3b, LB3c, PhG1a, PhG1b, PhG1c, LgLG3, LgLG4, WG2]
+    note: >
+      Every sugar/appetitive GRN class Tastekin et al. identify: labellar LB3b-c, pharyngeal PhG1
+      (Gr64e: glycerol, fatty acids), leg LgLG3-4 and wing WG2 (sugar GRs, shared partner Dandelion).
+  shiu_sugar:
+    role: sensory
+    type: [LB3b, LB3c, LB3d, LB4b]
+    note: >
+      The MaleCNS types of Shiu et al. [1]'s 21 sugar GRNs (FlyWire v783 annotations of their IDs: LB3b 2, LB3c 9,
+      LB3d 5, LB4b 4; one ID retired after v630), for the MN9 check of scaffold C6. Shiu's set is a hand-built
+      connectivity cluster, a subset of these types, so this population is larger (32 on root side L). Use side L:
+      Shiu drove the biological left (Methods; his FAFB note on the left-right inversion).
+  water_grn:         {role: sensory, type: [LB3a], note: "ppk28-GAL4 match (Tastekin et al. 2026)"}
+  salt_high_grn:     {role: sensory, type: [LB3d],
+                      note: "Ir7c/ppk23-GAL4 match, high-salt avoidance (Tastekin et al. 2026)"}
+  bitter_grn:        {role: sensory, type: [LB1a, LB1b, LB1c, LB1d],
+                      note: "Gr33a-GAL4 match, bitter (Tastekin et al. 2026)"}
+  lb1e:              {role: sensory, type: [LB1e],
+                      note: "Ir94e amino-acid (glutamate) mild aversion; clusters with bitter (Tastekin et al. 2026)"}
+
+  # Broad FlyWire families (LB3 = sugar/water, LB1 = bitter), as used in Shiu et al. [1]'s taste protocols and the
+  # engine benchmark (scripts/engine/gpu_bench.py).
+  lb3_family:        {role: sensory, class: gustatory, flywireType: [LB3]}
+  lb3a:              {role: sensory, class: gustatory, type: [LB3a]}
+  lb1_family:        {role: sensory, class: gustatory, flywireType_regex: "^LB1",
+                      note: "FlyWire cell_sub_class 'bitter' = LB1a,LB1d / LB1b / LB1c / LB1e"}
+
+  # --- courtship (scaffold C1) ---------------------------------------------------------------------
+  # Inputs: foreleg pheromone neurons (taps use the foreleg, Zhang et al. 2018) and the cVA receptor neurons.
+  f_cells_fore:      {role: sensory, type: [LgLG1b, LgLG5, LgLG8], entry_nerve_prefix: ProLN,
+                      source: "Tastekin et al. 2026 (VGlut+ ppk23+ ppk25+); Kallman et al. 2015: female pheromones"}
+  m_cells_fore:      {role: sensory, type: [LgLG1a, LgLG6, LgLG7], entry_nerve_prefix: ProLN,
+                      source: "Tastekin et al. 2026 (VGlut- ppk23+ ppk25-); Kallman et al. 2015: male pheromones"}
+  gr32a_grn:         {role: sensory, type: [LgAG1], entry_nerve_prefix: ProLN,
+                      source: "Tastekin et al. 2026: LgAG1 express Gr32a; Miyamoto & Amrein 2008: fore tarsi"}
+  or67d_orn:         {role: sensory, type: [ORN_DA1], source: "Kurtovic et al. 2007; Clowney et al. 2015 (cVA)"}
+  # Antennaectomy (DEC-045): every sensory neuron entering through the antennal nerve (olfactory, Johnston's organ,
+  # hygro- and thermosensory); the maxillary palp ORNs enter by MxLbN and are kept, as in the surgery.
+  antenna:           {role: sensory, superclass: cb_sensory, entry_nerve_prefix: AN,
+                      source: "Clowney et al. 2015 Fig. 5D-F (antennaectomy or antennal-nerve severing)"}
+  # Relays and the integrator.
+  vab3:              {role: interneuron, type: [AN09B017e, AN09B017f, AN09B017g],
+                      source: "MaleCNS synonym vAB3 (Yu 2010; von Philipsborn 2011); Clowney et al. 2015"}
+  an09b017:          {role: interneuron, type_regex: "^AN09B017[a-g]$",
+                      source: "Stürner et al. 2025; Rubin et al. 2026: the whole AN09B017 type matches vAB3; DEC-044"}
+  ppn1:              {role: interneuron, type: [AN05B102a], source: "MaleCNS synonym PPN1 (Kallman et al. 2015)"}
+  mal:               {role: interneuron, type_regex: "^mAL_m",
+                      source: "MaleCNS male-specific mAL (aDT-b, Cachero 2010); Kallman et al. 2015"}
+  p1:                {role: interneuron, type_regex: "^pC1_",
+                      source: "Rubin et al. 2025: the 44 male-specific pC1 types are P1"}
+  p1a:               {role: interneuron, type: [pC1_4a, pC1_4b, pC1_12b],
+                      source: "Rubin et al. 2026: the P1a group (Hoopfer et al. 2015's R15A01-AD x R71G01-DBD split); DEC-043"}
+  pc1x:              {role: interneuron, type_regex: "^pC1x_", source: "Rubin et al. 2025: 4 dimorphic pC1x types"}
+  # The cVA routes (ISS-011; DEC-034). MaleCNS synonyms name each type.
+  al_ast1:           {role: interneuron, type: [AL-AST1],
+                      source: "Taisz et al. 2023: AL-AST1, DA1 + VA1v input, behavioral role unexplored"}
+  dc1_cva:           {role: interneuron, type: [LH008m, LH002m],
+                      source: "MaleCNS synonym Ruta 2010: DC1 (aSP-f); the DC1 types with DA1-PN input; Kohl et al. 2013"}
+  lc1:               {role: interneuron, type: [LH004m, LH007m, AVLP743m],
+                      source: "MaleCNS synonym Ruta 2010: LC1 (GABAergic, Ruta et al. 2010)"}
+  da1_lpn:           {role: interneuron, type: [DA1_lPN], source: "Taisz et al. 2023: DA1 lPNs"}
+  lvpn:              {role: interneuron, type: [M_lvPNm45], source: "Taisz et al. 2023: DA1 lvPNs (ChAT+)"}
+  pip_e_song:        {role: interneuron, type: [SIP110m_a, SIP110m_b, SIP111m, VES205m, AVLP718m],
+                      source: "MaleCNS synonym Cachero 2010: pIP-e; the ISS-011 route to the song neurons"}
+  pc1x_c:            {role: interneuron, type: [pC1x_c], source: "Rubin et al. 2026: pC1x_c, M_lvPNm45 input"}
+  # Rubin et al. 2026 Fig. S5D downstream test (DEC-028): one population per pC1 type set of the split lines, driven
+  # as a declared condition (C10). Type letters expand to MaleCNS types; pC1_2a/2b is the one neuron typed between them.
+  rubin_pc1_1a:              {role: interneuron, type: [pC1_1a],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100769 (pC1_1a)"}
+  rubin_pc1_2abc:            {role: interneuron, type: [pC1_2a, pC1_2b, pC1_2c, 'pC1_2a/2b'],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS45469 (pC1_2abc)"}
+  rubin_pc1_2ab:             {role: interneuron, type: [pC1_2a, pC1_2b, 'pC1_2a/2b'],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100593 (pC1_2ab)"}
+  rubin_pc1_1a_2abc_3c:      {role: interneuron, type: [pC1_1a, pC1_2a, pC1_2b, pC1_2c, 'pC1_2a/2b', pC1_3c],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS59821 (pC1_1a,2abc,3c)"}
+  rubin_pc1_3bc:             {role: interneuron, type: [pC1_3b, pC1_3c],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS101336 (pC1_3bc)"}
+  rubin_pc1_4a_4b:           {role: interneuron, type: [pC1_4a, pC1_4b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS99841 (pC1_4a,4b)"}
+  rubin_pc1_4a_6b:           {role: interneuron, type: [pC1_4a, pC1_6b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS102677 (pC1_4a,6b)"}
+  rubin_pc1_4a_5b_6b:        {role: interneuron, type: [pC1_4a, pC1_5b, pC1_6b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100234 (pC1_4a,5b,6b)"}
+  rubin_pc1_4a_6b_19:        {role: interneuron, type: [pC1_4a, pC1_6b, pC1_19],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100232 (pC1_4a,6b,19)"}
+  rubin_pc1_4b_8c_19:        {role: interneuron, type: [pC1_4b, pC1_8c, pC1_19],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS106227 (pC1_4b,8c,19)"}
+  rubin_pc1_8a_19:           {role: interneuron, type: [pC1_8a, pC1_19],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS99807 (pC1_8a,19)"}
+  rubin_pc1_10bd:            {role: interneuron, type: [pC1_10b, pC1_10d],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS108113, SS100498 (pC1_10bd)"}
+  rubin_pc1_10cd:            {role: interneuron, type: [pC1_10c, pC1_10d],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100944 (pC1_10cd)"}
+  rubin_pc1_12b:             {role: interneuron, type: [pC1_12b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS01539 (pC1_12b)"}
+  rubin_pc1_12b_4ab:         {role: interneuron, type: [pC1_12b, pC1_4a, pC1_4b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS99350, SS03661 (pC1_12b,4ab)"}
+  rubin_pc1_13a_14ab:        {role: interneuron, type: [pC1_13a, pC1_14a, pC1_14b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS106638 (pC1_13a,14ab)"}
+  rubin_pc1_13bc:            {role: interneuron, type: [pC1_13b, pC1_13c],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS101146 (pC1_13bc)"}
+  rubin_pc1_13abc_14ab:      {role: interneuron, type: [pC1_13a, pC1_13b, pC1_13c, pC1_14a, pC1_14b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS101156 (pC1_13abc,14ab)"}
+  rubin_pc1_14a:             {role: interneuron, type: [pC1_14a],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS59900 (pC1_14a)"}
+  rubin_pc1_15abc:           {role: interneuron, type: [pC1_15a, pC1_15b, pC1_15c],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS102671 (pC1_15abc)"}
+  rubin_pc1_15abc_16b:       {role: interneuron, type: [pC1_15a, pC1_15b, pC1_15c, pC1_16b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100896 (pC1_15abc,16b)"}
+  rubin_pc1_16a:             {role: interneuron, type: [pC1_16a],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100595 (pC1_16a)"}
+  rubin_pc1_17ab:            {role: interneuron, type: [pC1_17a, pC1_17b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100424, SS102696, SS108064 (pC1_17ab)"}
+  rubin_pc1_19:              {role: interneuron, type: [pC1_19],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS100895 (pC1_19)"}
+  rubin_pc1x_a:              {role: interneuron, type: [pC1x_a],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS108135, SS101570 (pC1x_a)"}
+  rubin_pc1x_b:              {role: interneuron, type: [pC1x_b],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS108033 (pC1x_b)"}
+  rubin_pc1x_ac:             {role: interneuron, type: [pC1x_a, pC1x_c],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS39313 (pC1x_ac)"}
+  rubin_pc1x_abd:            {role: interneuron, type: [pC1x_a, pC1x_b, pC1x_d],
+                              source: "Rubin et al. 2026 Fig. S5D, line SS59911 (pC1x_abd)"}
+  # Outputs: the yes/no readout (scaffold C3).
+  song_dn:           {role: descending, type: [pIP10, pMP2],
+                      source: "Berg et al. 2026 Fig. 5D; Steinfath et al. 2025: song descending neurons"}
+  wing_premotor:     {role: interneuron, type_regex: "^(?:TN1a_|dPR1$|vPR9_)", source: "Berg et al. 2026 Fig. 5F"}
+  # Vision readouts (DEC-027, DEC-046; OUT-LC10A-01): read per side with populations.side.
+  lc10a:             {role: interneuron, type: [LC10a],
+                      source: "Ribeiro et al. 2018; Hindmarsh Sten et al. 2021: the visual input of courtship pursuit"}
+  lc4:               {role: interneuron, type: [LC4], source: "Ache et al. 2019; von Reyn et al. 2017: looming size and speed"}
+  lplc2:             {role: interneuron, type: [LPLC2], source: "Ache et al. 2019: looming, onto the giant fibre"}
+  giant_fibre:       {role: descending, type: [DNp01], source: "Ache et al. 2019; von Reyn et al. 2017: escape takeoff"}
+  # The TuTuA switch on LC10 axons (C17, DEC-048): read in vision runs, driven at rest by background ambient_tutua.
+  tutua_1:           {role: interneuron, type: [TuTuA_1], source: "Schretter et al. 2025: glutamatergic, inhibits LC10c; rises in courtship"}
+  tutua_2:           {role: interneuron, type: [TuTuA_2], source: "Schretter et al. 2025: glutamatergic, inhibits LC10a; falls in courtship"}

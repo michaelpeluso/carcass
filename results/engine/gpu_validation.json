@@ -1,0 +1,734 @@
+{
+  "gate_r_min": 0.98,
+  "all_pass": false,
+  "rows": [
+    {
+      "protocol": "lb3_family",
+      "stim_hz": 10.0,
+      "r_per_neuron": 0.9933138385183266,
+      "n_active": 17175,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 7.533333333333333,
+          "ci": [
+            4.8,
+            10.5
+          ],
+          "gpu": 9.266666666666667,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 4.885864978902954,
+          "ci": [
+            1.9538818565400844,
+            8.202729430379744
+          ],
+          "gpu": 5.466877637130802,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 16.308333333333334,
+          "ci": [
+            8.136458333333334,
+            25.73651041666666
+          ],
+          "gpu": 17.504166666666666,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 30.633333333333333,
+          "ci": [
+            15.332500000000001,
+            48.33416666666666
+          ],
+          "gpu": 33.53333333333333,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.4666666666666667,
+      "pam_ignition_gpu": 0.26666666666666666,
+      "pass": true
+    },
+    {
+      "protocol": "lb3_family",
+      "stim_hz": 50.0,
+      "r_per_neuron": 0.9600188370974907,
+      "n_active": 17615,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 28.633333333333333,
+          "ci": [
+            25.533333333333335,
+            32.0
+          ],
+          "gpu": 25.666666666666668,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.06666666666666667,
+          "ci": [
+            0.0,
+            0.16666666666666666
+          ],
+          "gpu": 0.23333333333333334,
+          "inside": false
+        },
+        "PAM (all)": {
+          "brian2": 4.563291139240506,
+          "ci": [
+            1.1557489451476792,
+            8.607091244725734
+          ],
+          "gpu": 2.541561181434599,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 15.591666666666667,
+          "ci": [
+            5.811822916666666,
+            27.25739583333333
+          ],
+          "gpu": 11.110416666666667,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 30.466666666666665,
+          "ci": [
+            12.22625,
+            52.40166666666666
+          ],
+          "gpu": 21.383333333333333,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.26666666666666666,
+      "pam_ignition_gpu": 0.36666666666666664,
+      "pass": false
+    },
+    {
+      "protocol": "lb3_family",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9481636132963394,
+      "n_active": 16715,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 64.73333333333333,
+          "ci": [
+            60.8325,
+            68.70249999999999
+          ],
+          "gpu": 64.8,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 1.2,
+          "ci": [
+            0.7333333333333333,
+            1.6666666666666667
+          ],
+          "gpu": 0.8666666666666667,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 3.264662447257384,
+          "ci": [
+            0.5757463080168777,
+            6.571104957805907
+          ],
+          "gpu": 1.1856540084388185,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 11.4,
+          "ci": [
+            3.747291666666667,
+            20.6771875
+          ],
+          "gpu": 4.610416666666667,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 21.95,
+          "ci": [
+            7.1658333333333335,
+            39.88333333333333
+          ],
+          "gpu": 9.05,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.26666666666666666,
+      "pam_ignition_gpu": 0.1,
+      "pass": false
+    },
+    {
+      "protocol": "lb3_family",
+      "stim_hz": 200.0,
+      "r_per_neuron": 0.9962217204855168,
+      "n_active": 15759,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 101.0,
+          "ci": [
+            95.69916666666667,
+            105.7
+          ],
+          "gpu": 103.46666666666667,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 4.733333333333333,
+          "ci": [
+            3.6991666666666667,
+            5.733333333333333
+          ],
+          "gpu": 5.433333333333334,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 2.720675105485232,
+          "ci": [
+            0.0006329113924050633,
+            6.8479957805907175
+          ],
+          "gpu": 1.574789029535865,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 15.4375,
+          "ci": [
+            8.12484375,
+            26.23359375
+          ],
+          "gpu": 12.275,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 31.066666666666666,
+          "ci": [
+            17.216666666666665,
+            51.583333333333336
+          ],
+          "gpu": 24.566666666666666,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.23333333333333334,
+      "pam_ignition_gpu": 0.13333333333333333,
+      "pass": true
+    },
+    {
+      "protocol": "bitter_grn",
+      "stim_hz": 10.0,
+      "r_per_neuron": 0.9983861349251513,
+      "n_active": 63,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.0,
+      "pam_ignition_gpu": 0.0,
+      "pass": true
+    },
+    {
+      "protocol": "bitter_grn",
+      "stim_hz": 50.0,
+      "r_per_neuron": 0.9978704830487004,
+      "n_active": 16959,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 6.466666666666667,
+          "ci": [
+            3.6333333333333333,
+            9.634166666666662
+          ],
+          "gpu": 5.833333333333333,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 10.324578059071731,
+          "ci": [
+            5.859480485232068,
+            15.25761603375527
+          ],
+          "gpu": 9.579746835443038,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 43.06041666666667,
+          "ci": [
+            32.095,
+            54.96406249999998
+          ],
+          "gpu": 41.829166666666666,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 86.03333333333333,
+          "ci": [
+            65.36625,
+            108.46041666666662
+          ],
+          "gpu": 84.08333333333333,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.8,
+      "pam_ignition_gpu": 0.8,
+      "pass": true
+    },
+    {
+      "protocol": "bitter_grn",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9272095582179233,
+      "n_active": 16357,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 3.6333333333333333,
+          "ci": [
+            2.933333333333333,
+            4.5
+          ],
+          "gpu": 3.4,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 9.740928270042193,
+          "ci": [
+            5.733446729957806,
+            13.973570675105481
+          ],
+          "gpu": 4.083649789029536,
+          "inside": false
+        },
+        "PPL1 (all)": {
+          "brian2": 54.025,
+          "ci": [
+            45.606145833333336,
+            62.84411458333333
+          ],
+          "gpu": 42.71041666666667,
+          "inside": false
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 110.05,
+          "ci": [
+            94.9825,
+            125.65041666666667
+          ],
+          "gpu": 90.13333333333334,
+          "inside": false
+        }
+      },
+      "pam_ignition_brian2": 0.6333333333333333,
+      "pam_ignition_gpu": 0.4,
+      "pass": false
+    },
+    {
+      "protocol": "bitter_grn",
+      "stim_hz": 200.0,
+      "r_per_neuron": 0.9955726798108222,
+      "n_active": 15981,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 8.3,
+          "ci": [
+            7.4,
+            9.233333333333333
+          ],
+          "gpu": 8.766666666666667,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 9.435021097046414,
+          "ci": [
+            4.8180221518987345,
+            14.680268987341769
+          ],
+          "gpu": 11.317721518987343,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 63.04375,
+          "ci": [
+            53.953593749999996,
+            73.18583333333332
+          ],
+          "gpu": 66.94375,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 125.48333333333333,
+          "ci": [
+            109.63208333333334,
+            143.12374999999997
+          ],
+          "gpu": 132.11666666666667,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.9666666666666667,
+      "pam_ignition_gpu": 0.9666666666666667,
+      "pass": true
+    },
+    {
+      "protocol": "lb3a",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.8153662421937392,
+      "n_active": 16140,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 3.9,
+          "ci": [
+            1.2,
+            7.3
+          ],
+          "gpu": 0.6666666666666666,
+          "inside": false
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 3.2023206751054856,
+          "ci": [
+            0.47995780590717296,
+            6.403586497890294
+          ],
+          "gpu": 0.17120253164556962,
+          "inside": false
+        },
+        "PPL1 (all)": {
+          "brian2": 11.65,
+          "ci": [
+            3.88078125,
+            20.96520833333333
+          ],
+          "gpu": 1.8395833333333333,
+          "inside": false
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 22.5,
+          "ci": [
+            7.932916666666667,
+            40.000416666666666
+          ],
+          "gpu": 4.2,
+          "inside": false
+        }
+      },
+      "pam_ignition_brian2": 0.2,
+      "pam_ignition_gpu": 0.06666666666666667,
+      "pass": false
+    },
+    {
+      "protocol": "lb3b",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9566881344404163,
+      "n_active": 16538,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 27.5,
+          "ci": [
+            22.833333333333332,
+            32.4
+          ],
+          "gpu": 22.4,
+          "inside": false
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.36666666666666664,
+          "ci": [
+            0.2,
+            0.5333333333333333
+          ],
+          "gpu": 0.5666666666666667,
+          "inside": false
+        },
+        "PAM (all)": {
+          "brian2": 2.357278481012658,
+          "ci": [
+            0.3512631856540084,
+            4.827655590717296
+          ],
+          "gpu": 1.1819620253164558,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 8.675,
+          "ci": [
+            2.9019270833333333,
+            15.692552083333329
+          ],
+          "gpu": 5.25625,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 17.283333333333335,
+          "ci": [
+            6.5808333333333335,
+            30.217916666666657
+          ],
+          "gpu": 11.116666666666667,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.26666666666666666,
+      "pam_ignition_gpu": 0.16666666666666666,
+      "pass": false
+    },
+    {
+      "protocol": "lb3c",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9969643938616786,
+      "n_active": 18111,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 30.333333333333332,
+          "ci": [
+            25.233333333333334,
+            35.9
+          ],
+          "gpu": 33.766666666666666,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 9.328691983122361,
+          "ci": [
+            4.276940928270043,
+            14.71307753164556
+          ],
+          "gpu": 10.742616033755274,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 30.466666666666665,
+          "ci": [
+            16.67776041666667,
+            45.327552083333295
+          ],
+          "gpu": 35.68958333333333,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 59.7,
+          "ci": [
+            33.95,
+            87.9175
+          ],
+          "gpu": 68.71666666666667,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.5333333333333333,
+      "pam_ignition_gpu": 0.5666666666666667,
+      "pass": true
+    },
+    {
+      "protocol": "lb3d",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9696301109799214,
+      "n_active": 17231,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 12.733333333333333,
+          "ci": [
+            8.898333333333333,
+            17.166666666666668
+          ],
+          "gpu": 14.733333333333333,
+          "inside": true
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.13333333333333333,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "gpu": 0.2,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 4.542088607594937,
+          "ci": [
+            1.0813212025316454,
+            8.656853902953578
+          ],
+          "gpu": 6.746835443037975,
+          "inside": true
+        },
+        "PPL1 (all)": {
+          "brian2": 14.785416666666666,
+          "ci": [
+            5.097395833333334,
+            26.621718749999996
+          ],
+          "gpu": 21.59375,
+          "inside": true
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 27.983333333333334,
+          "ci": [
+            9.765,
+            50.12374999999996
+          ],
+          "gpu": 41.95,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.3,
+      "pam_ignition_gpu": 0.3333333333333333,
+      "pass": false
+    },
+    {
+      "protocol": "lb4b",
+      "stim_hz": 100.0,
+      "r_per_neuron": 0.9235838245329739,
+      "n_active": 17808,
+      "populations": {
+        "MN9 contralateral": {
+          "brian2": 8.766666666666667,
+          "ci": [
+            6.333333333333333,
+            11.80083333333333
+          ],
+          "gpu": 13.733333333333333,
+          "inside": false
+        },
+        "MN9 ipsilateral": {
+          "brian2": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gpu": 0.0,
+          "inside": true
+        },
+        "PAM (all)": {
+          "brian2": 1.8914556962025315,
+          "ci": [
+            0.18574103375527423,
+            4.555930907172996
+          ],
+          "gpu": 4.970569620253165,
+          "inside": false
+        },
+        "PPL1 (all)": {
+          "brian2": 15.035416666666666,
+          "ci": [
+            9.565729166666667,
+            22.292447916666664
+          ],
+          "gpu": 22.310416666666665,
+          "inside": false
+        },
+        "PPL1-γ1pedc": {
+          "brian2": 32.0,
+          "ci": [
+            21.06625,
+            46.18624999999998
+          ],
+          "gpu": 44.916666666666664,
+          "inside": true
+        }
+      },
+      "pam_ignition_brian2": 0.3333333333333333,
+      "pam_ignition_gpu": 0.3333333333333333,
+      "pass": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flytrap"
+version = "0.0.1"
+description = "What lies behind a fly's courtship decision: a MaleCNS connectome simulation (CS 6795, Fall 2026)"
+requires-python = ">=3.12"
+dependencies = [
+    "brian2>=2.7",
+    "neuprint-python>=0.5",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pyyaml",
+    "python-dotenv",
+    "matplotlib",
+    "psutil",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# The GPU engine. Install torch's CUDA build first from PyTorch's own index (see README); pip would
+# otherwise pull the CPU-only wheel from PyPI.
+gpu = ["torch", "cupy-cuda12x"]
+# The localhost app's server (DEC-047); its front end lives in app/ (npm).
+app = ["fastapi", "uvicorn", "httpx", "onnxruntime", "opencv-python"]
+# The final report's figures and slide deck (scripts/report/).
+report = ["python-pptx", "pillow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# importlib: test files in different folders may share a name (tests/connectome/ vs tests/integration/connectome/).
+# Slow tests are left out by default; run them with `pytest -m slow`.
+addopts = "--import-mode=importlib -m 'not slow'"
+markers = ["slow: takes more than a few seconds (full rebuilds, CPU runs of the whole network)"]
+
+[tool.setuptools.package-data]
+flytrap = ["engine/backends/*.cu"]

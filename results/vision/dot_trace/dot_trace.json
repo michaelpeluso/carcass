@@ -1,0 +1,1014 @@
+{
+ "git": {
+  "head": "5070cfe4615b13de43066911b0a61db1754c9728",
+  "clean": true
+ },
+ "results": {
+  "dopamine state (scored)": {
+   "file": "test_vision_da",
+   "modifications": [
+    {
+     "value": 0,
+     "k": {
+      "eln_pn": 0.001084660083192197,
+      "eln_eln": 0.032441038576223546,
+      "pn_pn": 0.00799463530045162
+     },
+     "pairs": {
+      "eln_pn": 12592,
+      "eln_eln": 1081,
+      "pn_pn": 859
+     },
+     "synapses_removed": 175798,
+     "connections_removed": 12433,
+     "condition": "gap_junctions:antennal_lobe",
+     "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+    },
+    {
+     "made_excitatory": [
+      "f_cells_fore",
+      "vab3"
+     ],
+     "n_neurons": 71,
+     "condition": "sign_excitatory:f_cells_fore+vab3",
+     "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+    },
+    {
+     "gain": 0.138,
+     "edges_changed": 2713,
+     "condition": "edge_gain:mal->p1",
+     "citation": "C4; Zhang et al. 2018"
+    },
+    {
+     "gain": 0.5,
+     "edges_changed": {
+      "al_ast1->pip_e_song": 12,
+      "dc1_cva->pip_e_song": 61,
+      "lvpn->pc1x_c": 6
+     },
+     "condition": "edge_gain_exc:cva_bypass",
+     "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)"
+    }
+   ],
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "scenes": {
+    "empty": "empty",
+    "dot_right": "dot_right@200"
+   },
+   "yes_rate": {
+    "empty": 0.42,
+    "dot_right": 0.13
+   },
+   "song_spikes": {
+    "empty": 0.7,
+    "dot_right": 0.145
+   },
+   "p1_spikes": {
+    "empty": 60.15,
+    "dot_right": 56.39
+   },
+   "into_song": [
+    {
+     "type": "AVLP710m",
+     "sign": -1,
+     "drive": -5771.33
+    },
+    {
+     "type": "aSP22",
+     "sign": 1,
+     "drive": -931.995
+    },
+    {
+     "type": "AVLP712m",
+     "sign": -1,
+     "drive": 612.4299999999998
+    },
+    {
+     "type": "IN05B008",
+     "sign": -1,
+     "drive": -437.79999999999995
+    },
+    {
+     "type": "AVLP717m",
+     "sign": 1,
+     "drive": -348.35
+    },
+    {
+     "type": "IN03B024",
+     "sign": -1,
+     "drive": 316.34000000000003
+    },
+    {
+     "type": "PVLP076",
+     "sign": 1,
+     "drive": -301.52
+    },
+    {
+     "type": "AOTU100m",
+     "sign": 1,
+     "drive": 270.105
+    },
+    {
+     "type": "mAL_m2b",
+     "sign": -1,
+     "drive": 251.63
+    },
+    {
+     "type": "vPR9_a",
+     "sign": -1,
+     "drive": 242.42
+    },
+    {
+     "type": "DNp02",
+     "sign": 1,
+     "drive": 212.21999999999997
+    },
+    {
+     "type": "OA-VUMa8",
+     "sign": 1,
+     "drive": 205.10500000000002
+    }
+   ],
+   "hops": {
+    "AVLP710m": {
+     "extra_spikes": 14.35,
+     "top": [
+      {
+       "type": "PVLP069",
+       "sign": 1,
+       "drive": 5673.119999999999
+      },
+      {
+       "type": "OA-VUMa8",
+       "sign": 1,
+       "drive": 1315.085
+      },
+      {
+       "type": "PLP019",
+       "sign": -1,
+       "drive": -794.52
+      },
+      {
+       "type": "CL366",
+       "sign": -1,
+       "drive": -401.05000000000007
+      },
+      {
+       "type": "AVLP316",
+       "sign": 1,
+       "drive": -399.08999999999986
+      },
+      {
+       "type": "PVLP151",
+       "sign": 1,
+       "drive": 351.905
+      },
+      {
+       "type": "AVLP076",
+       "sign": -1,
+       "drive": -308.245
+      },
+      {
+       "type": "AVLP080",
+       "sign": -1,
+       "drive": -202.27499999999998
+      },
+      {
+       "type": "WED195",
+       "sign": -1,
+       "drive": -198.66499999999996
+      },
+      {
+       "type": "AVLP449",
+       "sign": -1,
+       "drive": -190.065
+      },
+      {
+       "type": "AOTU100m",
+       "sign": 1,
+       "drive": 161.89
+      },
+      {
+       "type": "CB1852",
+       "sign": 1,
+       "drive": 152.715
+      }
+     ]
+    },
+    "aSP22": {
+     "extra_spikes": -6.705,
+     "top": [
+      {
+       "type": "PS100",
+       "sign": -1,
+       "drive": -2659.7150000000006
+      },
+      {
+       "type": "PVLP149",
+       "sign": 1,
+       "drive": -972.1450000000002
+      },
+      {
+       "type": "AOTU041",
+       "sign": -1,
+       "drive": -892.7250000000001
+      },
+      {
+       "type": "AVLP316",
+       "sign": 1,
+       "drive": -888.4149999999996
+      },
+      {
+       "type": "PLP092",
+       "sign": 1,
+       "drive": 716.5699999999999
+      },
+      {
+       "type": "PLP019",
+       "sign": -1,
+       "drive": -515.6600000000001
+      },
+      {
+       "type": "DNbe001",
+       "sign": 1,
+       "drive": 323.05
+      },
+      {
+       "type": "GNG638",
+       "sign": -1,
+       "drive": -296.78999999999996
+      },
+      {
+       "type": "AVLP712m",
+       "sign": -1,
+       "drive": 295.1649999999999
+      },
+      {
+       "type": "aSP22",
+       "sign": 1,
+       "drive": -274.90500000000003
+      },
+      {
+       "type": "GNG282",
+       "sign": 1,
+       "drive": 233.84
+      },
+      {
+       "type": "GNG091",
+       "sign": -1,
+       "drive": -231.66000000000003
+      }
+     ]
+    },
+    "IN05B008": {
+     "extra_spikes": 8.94,
+     "top": [
+      {
+       "type": "INXXX023",
+       "sign": 1,
+       "drive": 2788.27
+      },
+      {
+       "type": "IN05B008",
+       "sign": -1,
+       "drive": -2012.64
+      },
+      {
+       "type": "IN07B006",
+       "sign": 1,
+       "drive": 520.6949999999999
+      },
+      {
+       "type": "DNg90",
+       "sign": -1,
+       "drive": -430.58000000000004
+      },
+      {
+       "type": "DNa11",
+       "sign": 1,
+       "drive": 360.29999999999995
+      },
+      {
+       "type": "AN06B088",
+       "sign": -1,
+       "drive": -209.61
+      },
+      {
+       "type": "DNge043",
+       "sign": 1,
+       "drive": 123.37
+      },
+      {
+       "type": "IN12A002",
+       "sign": 1,
+       "drive": -117.58500000000001
+      },
+      {
+       "type": "DNpe002",
+       "sign": 1,
+       "drive": -79.91999999999999
+      },
+      {
+       "type": "DNb05",
+       "sign": 1,
+       "drive": 64.01000000000013
+      },
+      {
+       "type": "aSP22",
+       "sign": 1,
+       "drive": -46.935
+      },
+      {
+       "type": "DNge103",
+       "sign": -1,
+       "drive": -37.47
+      }
+     ]
+    },
+    "AVLP717m": {
+     "extra_spikes": -1.06,
+     "top": [
+      {
+       "type": "WED195",
+       "sign": -1,
+       "drive": -1352.2599999999998
+      },
+      {
+       "type": "OA-VUMa8",
+       "sign": 1,
+       "drive": 820.4200000000001
+      },
+      {
+       "type": "LT84",
+       "sign": 1,
+       "drive": 750.76
+      },
+      {
+       "type": "SMP163",
+       "sign": -1,
+       "drive": -707.2
+      },
+      {
+       "type": "AVLP316",
+       "sign": 1,
+       "drive": -384.7599999999999
+      },
+      {
+       "type": "CB1852",
+       "sign": 1,
+       "drive": 289.7049999999999
+      },
+      {
+       "type": "CRE100",
+       "sign": -1,
+       "drive": -275.15999999999997
+      },
+      {
+       "type": "OA-VUMa1",
+       "sign": 1,
+       "drive": 242.52
+      },
+      {
+       "type": "pC1_3b",
+       "sign": 1,
+       "drive": -226.67499999999998
+      },
+      {
+       "type": "AVLP710m",
+       "sign": -1,
+       "drive": -212.32
+      },
+      {
+       "type": "WED104",
+       "sign": -1,
+       "drive": -200.54500000000002
+      },
+      {
+       "type": "AVLP538",
+       "sign": 1,
+       "drive": 179.50000000000003
+      }
+     ]
+    }
+   },
+   "second_hop": {
+    "via": "AVLP710m",
+    "type": "PVLP069",
+    "extra_spikes": 47.03999999999999,
+    "top": [
+     {
+      "type": "LPLC2",
+      "sign": 1,
+      "drive": 24112.59
+     },
+     {
+      "type": "PVLP151",
+      "sign": 1,
+      "drive": 3124.1
+     },
+     {
+      "type": "PVLP011",
+      "sign": -1,
+      "drive": -2373.21
+     },
+     {
+      "type": "AVLP535",
+      "sign": -1,
+      "drive": -1489.51
+     },
+     {
+      "type": "DNp04",
+      "sign": 1,
+      "drive": 402.5
+     },
+     {
+      "type": "AVLP537",
+      "sign": -1,
+      "drive": -312.92999999999995
+     },
+     {
+      "type": "PVLP093",
+      "sign": -1,
+      "drive": -288.1
+     },
+     {
+      "type": "PVLP017",
+      "sign": -1,
+      "drive": -225.27500000000003
+     },
+     {
+      "type": "WED195",
+      "sign": -1,
+      "drive": -221.1099999999999
+     },
+     {
+      "type": "OA-VUMa8",
+      "sign": 1,
+      "drive": 193.04000000000002
+     },
+     {
+      "type": "AVLP016",
+      "sign": -1,
+      "drive": -156.94
+     },
+     {
+      "type": "PVLP010",
+      "sign": -1,
+      "drive": -107.60999999999999
+     }
+    ]
+   },
+   "most_changed": [
+    {
+     "type": "T5d",
+     "extra_spikes": 6305.03
+    },
+    {
+     "type": "T5a",
+     "extra_spikes": 5740.985
+    },
+    {
+     "type": "T5c",
+     "extra_spikes": 5323.205
+    },
+    {
+     "type": "T4c",
+     "extra_spikes": 5045.485
+    },
+    {
+     "type": "T4d",
+     "extra_spikes": 4746.25
+    },
+    {
+     "type": "Tm2",
+     "extra_spikes": 4675.86
+    },
+    {
+     "type": "T1",
+     "extra_spikes": 4277.11
+    },
+    {
+     "type": "T4b",
+     "extra_spikes": 3308.15
+    },
+    {
+     "type": "T4a",
+     "extra_spikes": 3098.265
+    },
+    {
+     "type": "Tm4",
+     "extra_spikes": 2812.21
+    },
+    {
+     "type": "T5b",
+     "extra_spikes": 2772.98
+    },
+    {
+     "type": "Tm9",
+     "extra_spikes": 2382.425
+    }
+   ]
+  },
+  "wiring alone": {
+   "file": "test_vision",
+   "modifications": [
+    {
+     "value": 0,
+     "k": {
+      "eln_pn": 0.001084660083192197,
+      "eln_eln": 0.032441038576223546,
+      "pn_pn": 0.00799463530045162
+     },
+     "pairs": {
+      "eln_pn": 12592,
+      "eln_eln": 1081,
+      "pn_pn": 859
+     },
+     "synapses_removed": 175798,
+     "connections_removed": 12433,
+     "condition": "gap_junctions:antennal_lobe",
+     "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+    },
+    {
+     "made_excitatory": [
+      "f_cells_fore",
+      "vab3"
+     ],
+     "n_neurons": 71,
+     "condition": "sign_excitatory:f_cells_fore+vab3",
+     "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+    },
+    {
+     "gain": 0.5,
+     "edges_changed": {
+      "al_ast1->pip_e_song": 12,
+      "dc1_cva->pip_e_song": 61,
+      "lvpn->pc1x_c": 6
+     },
+     "condition": "edge_gain_exc:cva_bypass",
+     "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)"
+    }
+   ],
+   "profile": "virgin_female",
+   "sweep_point": 1,
+   "scenes": {
+    "empty": "empty",
+    "dot_right": "dot_right@200"
+   },
+   "yes_rate": {
+    "empty": 0.05,
+    "dot_right": 0.025
+   },
+   "song_spikes": {
+    "empty": 0.065,
+    "dot_right": 0.03
+   },
+   "p1_spikes": {
+    "empty": 47.885,
+    "dot_right": 44.56
+   },
+   "into_song": [
+    {
+     "type": "AVLP710m",
+     "sign": -1,
+     "drive": -5726.02
+    },
+    {
+     "type": "aSP22",
+     "sign": 1,
+     "drive": -932.6899999999999
+    },
+    {
+     "type": "AVLP712m",
+     "sign": -1,
+     "drive": 521.95
+    },
+    {
+     "type": "IN05B008",
+     "sign": -1,
+     "drive": -457.71000000000004
+    },
+    {
+     "type": "PVLP076",
+     "sign": 1,
+     "drive": -303.32
+    },
+    {
+     "type": "AOTU100m",
+     "sign": 1,
+     "drive": 270.96
+    },
+    {
+     "type": "mAL_m2b",
+     "sign": -1,
+     "drive": 252.58499999999995
+    },
+    {
+     "type": "DNp02",
+     "sign": 1,
+     "drive": 212.64
+    },
+    {
+     "type": "OA-VUMa8",
+     "sign": 1,
+     "drive": 204.425
+    },
+    {
+     "type": "AVLP316",
+     "sign": 1,
+     "drive": -202.30500000000006
+    },
+    {
+     "type": "IN12B009",
+     "sign": -1,
+     "drive": -191.1449999999999
+    },
+    {
+     "type": "AVLP717m",
+     "sign": 1,
+     "drive": -183.49999999999997
+    }
+   ],
+   "hops": {
+    "AVLP710m": {
+     "extra_spikes": 14.24,
+     "top": [
+      {
+       "type": "PVLP069",
+       "sign": 1,
+       "drive": 5664.67
+      },
+      {
+       "type": "OA-VUMa8",
+       "sign": 1,
+       "drive": 1310.725
+      },
+      {
+       "type": "PLP019",
+       "sign": -1,
+       "drive": -789.5600000000001
+      },
+      {
+       "type": "CL366",
+       "sign": -1,
+       "drive": -423.19
+      },
+      {
+       "type": "AVLP316",
+       "sign": 1,
+       "drive": -408.9100000000001
+      },
+      {
+       "type": "PVLP151",
+       "sign": 1,
+       "drive": 357.19
+      },
+      {
+       "type": "AVLP076",
+       "sign": -1,
+       "drive": -305.59
+      },
+      {
+       "type": "AVLP080",
+       "sign": -1,
+       "drive": -201.04999999999998
+      },
+      {
+       "type": "WED195",
+       "sign": -1,
+       "drive": -200.415
+      },
+      {
+       "type": "AVLP449",
+       "sign": -1,
+       "drive": -188.10500000000002
+      },
+      {
+       "type": "AOTU100m",
+       "sign": 1,
+       "drive": 163.48000000000002
+      },
+      {
+       "type": "CB1852",
+       "sign": 1,
+       "drive": 148.49999999999997
+      }
+     ]
+    },
+    "aSP22": {
+     "extra_spikes": -6.71,
+     "top": [
+      {
+       "type": "PS100",
+       "sign": -1,
+       "drive": -2760.885
+      },
+      {
+       "type": "PVLP149",
+       "sign": 1,
+       "drive": -964.9549999999999
+      },
+      {
+       "type": "AVLP316",
+       "sign": 1,
+       "drive": -906.7350000000002
+      },
+      {
+       "type": "AOTU041",
+       "sign": -1,
+       "drive": -893.49
+      },
+      {
+       "type": "PLP092",
+       "sign": 1,
+       "drive": 679.9399999999999
+      },
+      {
+       "type": "PLP019",
+       "sign": -1,
+       "drive": -512.07
+      },
+      {
+       "type": "DNbe001",
+       "sign": 1,
+       "drive": 320.32000000000005
+      },
+      {
+       "type": "GNG638",
+       "sign": -1,
+       "drive": -318.5049999999999
+      },
+      {
+       "type": "aSP22",
+       "sign": 1,
+       "drive": -275.11
+      },
+      {
+       "type": "AVLP712m",
+       "sign": -1,
+       "drive": 251.03000000000003
+      },
+      {
+       "type": "GNG091",
+       "sign": -1,
+       "drive": -237.51
+      },
+      {
+       "type": "GNG282",
+       "sign": 1,
+       "drive": 235.19
+      }
+     ]
+    },
+    "IN05B008": {
+     "extra_spikes": 9.345,
+     "top": [
+      {
+       "type": "INXXX023",
+       "sign": 1,
+       "drive": 2832.1800000000003
+      },
+      {
+       "type": "IN05B008",
+       "sign": -1,
+       "drive": -2103.48
+      },
+      {
+       "type": "IN07B006",
+       "sign": 1,
+       "drive": 534.645
+      },
+      {
+       "type": "DNg90",
+       "sign": -1,
+       "drive": -426.50000000000006
+      },
+      {
+       "type": "DNa11",
+       "sign": 1,
+       "drive": 368.985
+      },
+      {
+       "type": "AN06B088",
+       "sign": -1,
+       "drive": -218.79
+      },
+      {
+       "type": "DNge043",
+       "sign": 1,
+       "drive": 123.49
+      },
+      {
+       "type": "DNpe002",
+       "sign": 1,
+       "drive": -80.46000000000001
+      },
+      {
+       "type": "DNb05",
+       "sign": 1,
+       "drive": 72.36499999999992
+      },
+      {
+       "type": "aSP22",
+       "sign": 1,
+       "drive": -46.97
+      },
+      {
+       "type": "DNge103",
+       "sign": -1,
+       "drive": -35.0
+      },
+      {
+       "type": "DNge037",
+       "sign": 1,
+       "drive": -34.6
+      }
+     ]
+    },
+    "PVLP076": {
+     "extra_spikes": -11.54,
+     "top": [
+      {
+       "type": "PVLP010",
+       "sign": -1,
+       "drive": -8416.210000000001
+      },
+      {
+       "type": "LPLC2",
+       "sign": 1,
+       "drive": 3729.82
+      },
+      {
+       "type": "PVLP011",
+       "sign": -1,
+       "drive": -1682.1799999999998
+      },
+      {
+       "type": "PVLP018",
+       "sign": -1,
+       "drive": -1233.4099999999999
+      },
+      {
+       "type": "AVLP080",
+       "sign": -1,
+       "drive": -989.8249999999999
+      },
+      {
+       "type": "PLP148",
+       "sign": 1,
+       "drive": 795.7900000000001
+      },
+      {
+       "type": "PLP256",
+       "sign": -1,
+       "drive": -636.6850000000001
+      },
+      {
+       "type": "WED104",
+       "sign": -1,
+       "drive": -603.93
+      },
+      {
+       "type": "PVLP069",
+       "sign": 1,
+       "drive": 559.9549999999999
+      },
+      {
+       "type": "PVLP030",
+       "sign": -1,
+       "drive": -504.56
+      },
+      {
+       "type": "OA-VUMa8",
+       "sign": 1,
+       "drive": 481.0
+      },
+      {
+       "type": "LPLC1",
+       "sign": 1,
+       "drive": 447.58
+      }
+     ]
+    }
+   },
+   "second_hop": {
+    "via": "AVLP710m",
+    "type": "PVLP069",
+    "extra_spikes": 46.97,
+    "top": [
+     {
+      "type": "LPLC2",
+      "sign": 1,
+      "drive": 24105.175
+     },
+     {
+      "type": "PVLP151",
+      "sign": 1,
+      "drive": 3175.19
+     },
+     {
+      "type": "PVLP011",
+      "sign": -1,
+      "drive": -2377.55
+     },
+     {
+      "type": "AVLP535",
+      "sign": -1,
+      "drive": -1486.29
+     },
+     {
+      "type": "DNp04",
+      "sign": 1,
+      "drive": 401.55
+     },
+     {
+      "type": "AVLP537",
+      "sign": -1,
+      "drive": -309.6
+     },
+     {
+      "type": "PVLP093",
+      "sign": -1,
+      "drive": -286.55500000000006
+     },
+     {
+      "type": "PVLP017",
+      "sign": -1,
+      "drive": -258.47499999999997
+     },
+     {
+      "type": "WED195",
+      "sign": -1,
+      "drive": -230.38499999999993
+     },
+     {
+      "type": "OA-VUMa8",
+      "sign": 1,
+      "drive": 192.40000000000003
+     },
+     {
+      "type": "AVLP016",
+      "sign": -1,
+      "drive": -150.76999999999998
+     },
+     {
+      "type": "PVLP010",
+      "sign": -1,
+      "drive": -106.92999999999999
+     }
+    ]
+   },
+   "most_changed": [
+    {
+     "type": "T5d",
+     "extra_spikes": 6305.115
+    },
+    {
+     "type": "T5a",
+     "extra_spikes": 5741.215
+    },
+    {
+     "type": "T5c",
+     "extra_spikes": 5323.205
+    },
+    {
+     "type": "T4c",
+     "extra_spikes": 5045.485
+    },
+    {
+     "type": "T4d",
+     "extra_spikes": 4746.255
+    },
+    {
+     "type": "Tm2",
+     "extra_spikes": 4675.86
+    },
+    {
+     "type": "T1",
+     "extra_spikes": 4277.11
+    },
+    {
+     "type": "T4b",
+     "extra_spikes": 3308.145
+    },
+    {
+     "type": "T4a",
+     "extra_spikes": 3098.2799999999997
+    },
+    {
+     "type": "Tm4",
+     "extra_spikes": 2812.27
+    },
+    {
+     "type": "T5b",
+     "extra_spikes": 2773.285
+    },
+    {
+     "type": "Tm9",
+     "extra_spikes": 2382.425
+    }
+   ]
+  }
+ }
+}

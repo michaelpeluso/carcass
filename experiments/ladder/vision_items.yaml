@@ -1,0 +1,30 @@
+# The vision extension's split items (DEC-027), pre-registered with the ladder freeze (DEC-028) before any vision code
+# runs. Their experiment files need the runner's `scene` key (vision plan Task V5), so they are written and frozen
+# before V7, against these items; this file is pinned in PREREGISTERED.yaml. The hand-off gain (vision.gain_hz) is
+# fitted on the calibration items only. Scene: empty grey in the pre-tap period, then a dark 28-degree dot sweeping
+# progressively at 75 deg/s in the window (vision.*). LC10a is read ipsilateral to the dot.
+name: vision_items
+calibration:
+  - id: CAL-VIS-INDIFFERENT
+    phenotype: "At rest, the moving dot doesn't raise song initiation above the empty scene"
+    source: "hindmarshsten2021 (unaroused males are initially indifferent to the visual target)"
+    compare: "yes rate, profile no_cue, model M2: scene dot against scene empty, both sweep points"
+    pass_if: "not greater at alpha (one-sided Fisher); reported with its interval"
+  - id: CAL-VIS-LC10A
+    phenotype: "The dot raises ipsilateral LC10a activity above the empty scene"
+    source: "ribeiro2018; hindmarshsten2021 (LC10a calcium responses to a moving target)"
+    compare: "LC10a spikes per tap (ipsilateral), profile no_cue, model M2: scene dot against scene empty"
+    pass_if: "greater at alpha (one-sided Mann-Whitney)"
+test:
+  - id: TEST-VIS-GAIN
+    phenotype: "LC10a's response to the dot is larger under P1 activation (arousal gates vision as a gain)"
+    source: "hindmarshsten2021 Extended Data Fig. 10"
+    compare: "LC10a dot-minus-empty difference, profile p1_activation (sweep point 0) against no_cue, model M2"
+    pass_if: "the difference is greater under P1 activation at alpha (bootstrap interval of the difference of
+      differences excludes 0)"
+  - id: TEST-VIS-INIT
+    phenotype: "With female pheromones present, the dot adds little to courtship initiation"
+    source: "ribeiro2018 (blind males extend wings at similar frequencies)"
+    compare: "yes rate, profile virgin_female, model M2: scene dot against scene empty"
+    pass_if: "reported with the decision rule of analysis.decision (change in z under analysis.smallest_change_z
+      counts as little); no equivalence claim beyond that margin"

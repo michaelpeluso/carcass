@@ -1,0 +1,113 @@
+# CAL-FEMALE-SHUFFLED on M2, the final model: M1 plus the female-pheromone sign correction (C5, DEC-016): the virgin-female profile on 100 shuffled-weight networks,
+# 2 taps each (as experiments/calibration_shuffled.yaml); the rung's modifications are applied first.
+name: calibration_shuffled_m2
+conditions:
+  - {name: shuffled_wiring, value: 0}
+  - {name: shuffled_wiring, value: 1}
+  - {name: shuffled_wiring, value: 2}
+  - {name: shuffled_wiring, value: 3}
+  - {name: shuffled_wiring, value: 4}
+  - {name: shuffled_wiring, value: 5}
+  - {name: shuffled_wiring, value: 6}
+  - {name: shuffled_wiring, value: 7}
+  - {name: shuffled_wiring, value: 8}
+  - {name: shuffled_wiring, value: 9}
+  - {name: shuffled_wiring, value: 10}
+  - {name: shuffled_wiring, value: 11}
+  - {name: shuffled_wiring, value: 12}
+  - {name: shuffled_wiring, value: 13}
+  - {name: shuffled_wiring, value: 14}
+  - {name: shuffled_wiring, value: 15}
+  - {name: shuffled_wiring, value: 16}
+  - {name: shuffled_wiring, value: 17}
+  - {name: shuffled_wiring, value: 18}
+  - {name: shuffled_wiring, value: 19}
+  - {name: shuffled_wiring, value: 20}
+  - {name: shuffled_wiring, value: 21}
+  - {name: shuffled_wiring, value: 22}
+  - {name: shuffled_wiring, value: 23}
+  - {name: shuffled_wiring, value: 24}
+  - {name: shuffled_wiring, value: 25}
+  - {name: shuffled_wiring, value: 26}
+  - {name: shuffled_wiring, value: 27}
+  - {name: shuffled_wiring, value: 28}
+  - {name: shuffled_wiring, value: 29}
+  - {name: shuffled_wiring, value: 30}
+  - {name: shuffled_wiring, value: 31}
+  - {name: shuffled_wiring, value: 32}
+  - {name: shuffled_wiring, value: 33}
+  - {name: shuffled_wiring, value: 34}
+  - {name: shuffled_wiring, value: 35}
+  - {name: shuffled_wiring, value: 36}
+  - {name: shuffled_wiring, value: 37}
+  - {name: shuffled_wiring, value: 38}
+  - {name: shuffled_wiring, value: 39}
+  - {name: shuffled_wiring, value: 40}
+  - {name: shuffled_wiring, value: 41}
+  - {name: shuffled_wiring, value: 42}
+  - {name: shuffled_wiring, value: 43}
+  - {name: shuffled_wiring, value: 44}
+  - {name: shuffled_wiring, value: 45}
+  - {name: shuffled_wiring, value: 46}
+  - {name: shuffled_wiring, value: 47}
+  - {name: shuffled_wiring, value: 48}
+  - {name: shuffled_wiring, value: 49}
+  - {name: shuffled_wiring, value: 50}
+  - {name: shuffled_wiring, value: 51}
+  - {name: shuffled_wiring, value: 52}
+  - {name: shuffled_wiring, value: 53}
+  - {name: shuffled_wiring, value: 54}
+  - {name: shuffled_wiring, value: 55}
+  - {name: shuffled_wiring, value: 56}
+  - {name: shuffled_wiring, value: 57}
+  - {name: shuffled_wiring, value: 58}
+  - {name: shuffled_wiring, value: 59}
+  - {name: shuffled_wiring, value: 60}
+  - {name: shuffled_wiring, value: 61}
+  - {name: shuffled_wiring, value: 62}
+  - {name: shuffled_wiring, value: 63}
+  - {name: shuffled_wiring, value: 64}
+  - {name: shuffled_wiring, value: 65}
+  - {name: shuffled_wiring, value: 66}
+  - {name: shuffled_wiring, value: 67}
+  - {name: shuffled_wiring, value: 68}
+  - {name: shuffled_wiring, value: 69}
+  - {name: shuffled_wiring, value: 70}
+  - {name: shuffled_wiring, value: 71}
+  - {name: shuffled_wiring, value: 72}
+  - {name: shuffled_wiring, value: 73}
+  - {name: shuffled_wiring, value: 74}
+  - {name: shuffled_wiring, value: 75}
+  - {name: shuffled_wiring, value: 76}
+  - {name: shuffled_wiring, value: 77}
+  - {name: shuffled_wiring, value: 78}
+  - {name: shuffled_wiring, value: 79}
+  - {name: shuffled_wiring, value: 80}
+  - {name: shuffled_wiring, value: 81}
+  - {name: shuffled_wiring, value: 82}
+  - {name: shuffled_wiring, value: 83}
+  - {name: shuffled_wiring, value: 84}
+  - {name: shuffled_wiring, value: 85}
+  - {name: shuffled_wiring, value: 86}
+  - {name: shuffled_wiring, value: 87}
+  - {name: shuffled_wiring, value: 88}
+  - {name: shuffled_wiring, value: 89}
+  - {name: shuffled_wiring, value: 90}
+  - {name: shuffled_wiring, value: 91}
+  - {name: shuffled_wiring, value: 92}
+  - {name: shuffled_wiring, value: 93}
+  - {name: shuffled_wiring, value: 94}
+  - {name: shuffled_wiring, value: 95}
+  - {name: shuffled_wiring, value: 96}
+  - {name: shuffled_wiring, value: 97}
+  - {name: shuffled_wiring, value: 98}
+  - {name: shuffled_wiring, value: 99}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 1000, n: 2}
+engine: gpu
+readout: song_initiation

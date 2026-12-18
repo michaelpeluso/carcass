@@ -1,0 +1,41 @@
+# The sex-discrimination items in the fitted dopamine state (DEC-037). Post hoc (DEC-032, DEC-037): the male item's
+# pass in this state was seen first (h2_lesions_m2_da_cva cells); the rule follows the source flies' genotype (wild
+# type), so the mated and Or67d-female items move with it. Pre-registered (PREREGISTERED.yaml) and frozen before
+# calibration_m2_cva_da runs. Each copies its split.yaml item (CAL-MALE, CAL-MATED, CAL-OR67D-FEMALE), which stays
+# frozen and is reported descriptively for the wiring alone. Scored by scripts/c2/cva_checks.py.
+name: discrimination_da
+experiment: calibration_m2_cva_da
+rules:
+  band: cva_fit.saturation_band
+  alpha: cva_fit.alpha
+  combine: "a point scores only where the b cell's yes rate is in the band (analysis.cva_items.score_falls, one-sided
+    Fisher); taps already singing carry no yes/no and are dropped; pass if every scored point passes, fail if any
+    fails, cant_tell if none scores"
+  ceiling: "the held-out Or67d and Gr32a items are scored at the sweep points where CAL-MALE-DA passes (DEC-012 as
+    amended by DEC-037)"
+items:
+  - id: CAL-MALE-DA
+    phenotype: "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine)"
+    source: "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)"
+    a: {condition: baseline, profile: male}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-MATED-DA
+    phenotype: "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with
+      dopamine)"
+    source: "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3"
+    a: {condition: baseline, profile: mated_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-OR67D-FEMALE-DA
+    phenotype: "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female"
+    source: "kurtovic2007 Fig. 4c (DEC-022)"
+    a: {condition: baseline, profile: or67d_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]

@@ -1,0 +1,20 @@
+# Held-out vision items, fitted dopamine state (scored; DEC-046): TEST-VIS-GAIN (right LC10a's dot response under
+# p1a_activation at point 0 against no cue) and TEST-VIS-INIT (virgin female, dot against empty, both points), at the
+# fitted gain (vision.gain_hz = 200, results/vision/calibration.json). Runs once (scripts/vision/run_vision.py).
+name: test_vision_da
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, p1a_activation, virgin_female]
+sweep_points: [0, 1]
+scenes:
+  - {name: empty}
+  - {name: dot_right, gain_hz: 200}
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation_vision

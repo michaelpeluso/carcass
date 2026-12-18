@@ -1,0 +1,19 @@
+# DEC-042: h2_lesions_m2_da_cva_fa on the F1 model (DEC-041), plus a no_cue cell so ANA-H2-01's gate (the intact
+# cue drives yes above no cue) runs on this file's own cells (ISS-021). Fitted dopamine state (0.138) and bypass gain
+# (0.5). Lesions p1 and mal only: Or67d and Gr32a stay held out. Post-test-set (DEC-032).
+name: h2_lesions_m2_da_cva_f1
+conditions:
+  - {name: baseline}
+  - {name: "lesion:p1"}
+  - {name: "lesion:mal"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_initiation

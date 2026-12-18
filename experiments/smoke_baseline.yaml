@@ -1,0 +1,11 @@
+# Plumbing check of the experiment runner on the real MaleCNS model (Phase 1, Task 7). No scientific claim:
+# the synaptic weight is not yet recalibrated on MaleCNS (scaffold C6, Phase 2).
+# Sweep point 1 = the high end of each cue's sweep (F cells 81 Hz; M cells, Gr32a, Or67d 200 Hz).
+name: smoke_baseline
+conditions:
+  - {name: baseline}
+profiles: [virgin_female, male]
+sweep_points: [1]
+seeds: {start: 0, n: 2}
+engine: gpu
+readout: song_onset

@@ -1,0 +1,2428 @@
+{
+ "status": "post-test-set (DEC-032)",
+ "settings": {
+  "alpha": 0.05,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 0,
+  "taps_per_cell": 200,
+  "saturation_yes_rate": 0.9,
+  "ceiling_item": "CAL-MALE"
+ },
+ "checks": [
+  "CAL-OR67D-FEMALE",
+  "CAL-MATED",
+  "CAL-MALE",
+  "CAL-FEMALE-NOCUE",
+  "CAL-FEMALE-SHUFFLED"
+ ],
+ "models": [
+  {
+   "label": "frozen M2 (before C11b)",
+   "root": "results/c2/ladder",
+   "runs": {
+    "calibration_m2": {
+     "ran": true,
+     "head": "61a9c07761094cd979cd03d7abb71c86fc0e0956",
+     "clean": true,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": null
+    },
+    "calibration_shuffled_m2": {
+     "ran": true,
+     "head": "61a9c07761094cd979cd03d7abb71c86fc0e0956",
+     "clean": true,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": null
+    },
+    "h2_lesions_m2_da": {
+     "ran": true,
+     "head": "26240c1568ba79a6a52e33e5f80c057a75759404",
+     "clean": false,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.0",
+     "pre_tap_rates_hz": null
+    }
+   },
+   "calibration": {
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+    "c3a": {
+     "virgin_female": {
+      "0": 0.3897058823529412,
+      "1": 0.6691176470588235
+     },
+     "male": {
+      "0": 0.5159235668789809,
+      "1": 0.9490445859872612
+     },
+     "triggered": false,
+     "k": null
+    },
+    "items": [
+     {
+      "id": "CAL-FEMALE-NOCUE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+      "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing, which holds for M0 only: from M0a on the no-cue profile carries the resting receptor background, DEC-022)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 136,
+        "n_b": 145,
+        "a": 0.3897058823529412,
+        "b": 0.33793103448275863,
+        "difference": 0.05177484787018255,
+        "ratio": 1.1532112845138054,
+        "p": 0.21832035685496182,
+        "passes": false,
+        "ci": [
+         -0.061776115618661157,
+         0.16713995943204868
+        ]
+       },
+       "1": {
+        "n_a": 136,
+        "n_b": 145,
+        "a": 0.6691176470588235,
+        "b": 0.33793103448275863,
+        "difference": 0.33118661257606485,
+        "ratio": 1.9800420168067225,
+        "p": 2.1600600978743054e-08,
+        "passes": true,
+        "ci": [
+         0.22038539553752534,
+         0.4442697768762678
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-FEMALE-SHUFFLED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "The real wiring, not its weight distribution, carries the female response",
+      "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 136,
+        "n_b": 198,
+        "a": 0.3897058823529412,
+        "b": 0.0,
+        "difference": 0.3897058823529412,
+        "ratio": null,
+        "p": 1.26627110301526e-24,
+        "passes": true,
+        "ci": [
+         0.3088235294117647,
+         0.47058823529411764
+        ]
+       },
+       "1": {
+        "n_a": 136,
+        "n_b": 198,
+        "a": 0.6691176470588235,
+        "b": 0.0,
+        "difference": 0.6691176470588235,
+        "ratio": null,
+        "p": 5.108913411032234e-48,
+        "passes": true,
+        "ci": [
+         0.5882352941176471,
+         0.7428308823529385
+        ]
+       }
+      },
+      "scored": true,
+      "passes": true
+     },
+     {
+      "id": "CAL-MALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 157,
+        "n_b": 136,
+        "a": 0.5159235668789809,
+        "b": 0.3897058823529412,
+        "difference": 0.1262176845260397,
+        "ratio": 1.3238793414253094,
+        "p": 0.9888228822630017,
+        "passes": false,
+        "ci": [
+         0.013019857624578524,
+         0.23651180217309853
+        ]
+       },
+       "1": {
+        "n_a": 157,
+        "n_b": 136,
+        "a": 0.9490445859872612,
+        "b": 0.6691176470588235,
+        "difference": 0.2799269389284377,
+        "ratio": 1.4183523482886542,
+        "p": 0.999999999976868,
+        "passes": false,
+        "ci": [
+         0.19464218808542522,
+         0.36521168977145
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-MATED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 148,
+        "n_b": 136,
+        "a": 0.6081081081081081,
+        "b": 0.3897058823529412,
+        "difference": 0.21840222575516693,
+        "ratio": 1.560428352881183,
+        "p": 0.999930884955772,
+        "passes": false,
+        "ci": [
+         0.10552464228934816,
+         0.3318759936406995
+        ]
+       },
+       "1": {
+        "n_a": 148,
+        "n_b": 136,
+        "a": 1.0,
+        "b": 0.6691176470588235,
+        "difference": 0.3308823529411765,
+        "ratio": 1.4945054945054945,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.25,
+         0.4117647058823529
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-OR67D-FEMALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+      "source": "kurtovic2007 Fig. 4c (DEC-022)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 148,
+        "n_b": 136,
+        "a": 0.5945945945945946,
+        "b": 0.3897058823529412,
+        "difference": 0.20488871224165345,
+        "ratio": 1.5257521672616012,
+        "p": 0.9998290840880097,
+        "passes": false,
+        "ci": [
+         0.08903020667726552,
+         0.31538155802861684
+        ]
+       },
+       "1": {
+        "n_a": 148,
+        "n_b": 136,
+        "a": 1.0,
+        "b": 0.6691176470588235,
+        "difference": 0.3308823529411765,
+        "ratio": 1.4945054945054945,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.25,
+         0.4117647058823529
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-P1-GRADED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Stronger P1 activation gives more song",
+      "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+      "direction": "greater",
+      "measure": "song_dn_spikes",
+      "points": {
+       "1": {
+        "n_a": 200,
+        "n_b": 200,
+        "a": 74.16,
+        "b": 23.215,
+        "difference": 50.94499999999999,
+        "ratio": 3.1944863234977383,
+        "p": 1.562121600831681e-67,
+        "passes": true,
+        "ci": [
+         50.36,
+         51.53
+        ]
+       }
+      },
+      "scored": true,
+      "passes": true
+     },
+     {
+      "id": "CAL-P1-THRESHOLD",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+      "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "1": {
+        "n_a": 146,
+        "n_b": 146,
+        "a": 1.0,
+        "b": 1.0,
+        "difference": 0.0,
+        "ratio": 1.0,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     }
+    ],
+    "cells": [
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 157,
+      "yes_rate": 0.5159235668789809,
+      "song_dn_spikes": 0.755,
+      "p1_spikes": 0.0,
+      "already_singing": 0.215
+     },
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 157,
+      "yes_rate": 0.9490445859872612,
+      "song_dn_spikes": 2.985,
+      "p1_spikes": 44.0,
+      "already_singing": 0.215
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 148,
+      "yes_rate": 0.6081081081081081,
+      "song_dn_spikes": 0.975,
+      "p1_spikes": 2.265,
+      "already_singing": 0.26
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 148,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 10.125,
+      "p1_spikes": 64.315,
+      "already_singing": 0.26
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 145,
+      "yes_rate": 0.33793103448275863,
+      "song_dn_spikes": 0.39,
+      "p1_spikes": 0.0,
+      "already_singing": 0.275
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 145,
+      "yes_rate": 0.33793103448275863,
+      "song_dn_spikes": 0.39,
+      "p1_spikes": 0.0,
+      "already_singing": 0.275
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 148,
+      "yes_rate": 0.5945945945945946,
+      "song_dn_spikes": 0.9,
+      "p1_spikes": 3.945,
+      "already_singing": 0.26
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 148,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 12.195,
+      "p1_spikes": 66.335,
+      "already_singing": 0.26
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 23.215,
+      "p1_spikes": 769.585,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 74.16,
+      "p1_spikes": 3964.16,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 136,
+      "yes_rate": 0.3897058823529412,
+      "song_dn_spikes": 0.38,
+      "p1_spikes": 4.33,
+      "already_singing": 0.32
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 136,
+      "yes_rate": 0.6691176470588235,
+      "song_dn_spikes": 1.52,
+      "p1_spikes": 52.05,
+      "already_singing": 0.32
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.095,
+      "p1_spikes": 4.09,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.105,
+      "p1_spikes": 4.475,
+      "already_singing": 0.01
+     }
+    ]
+   },
+   "h2": {
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.0",
+    "k_from_calibration": null,
+    "zhang_6i": {
+     "id": "CHK-ZHANG-6I",
+     "phenotype": "Silencing P1 makes males sing less often to virgin females",
+     "source": "vonphilipsborn2011 Fig. 2C (DEC-035, held out; re-cited by DEC-036)",
+     "a": {
+      "condition": "lesion:p1",
+      "profile": "virgin_female"
+     },
+     "b": {
+      "condition": "baseline",
+      "profile": "virgin_female"
+     },
+     "direction": "less",
+     "measure": "yes_rate",
+     "sweep_points": [
+      0,
+      1
+     ],
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.0",
+     "alpha": 0.05,
+     "band": [
+      0.1,
+      0.9
+     ],
+     "points": {
+      "0": {
+       "n_a": 146,
+       "n_b": 146,
+       "a": 0.363013698630137,
+       "b": 0.4246575342465753,
+       "difference": -0.061643835616438325,
+       "ratio": 0.8548387096774194,
+       "p": 0.16899548293521596,
+       "passes": false,
+       "ci": [
+        -0.17123287671232879,
+        0.0547945205479452
+       ],
+       "outcome": "fail"
+      },
+      "1": {
+       "n_a": 146,
+       "n_b": 146,
+       "a": 0.04794520547945205,
+       "b": 1.0,
+       "difference": -0.952054794520548,
+       "ratio": 0.04794520547945205,
+       "p": 9.126462303840108e-76,
+       "passes": true,
+       "ci": [
+        -0.9863013698630136,
+        -0.9178082191780822
+       ],
+       "outcome": "cant_tell"
+      }
+     },
+     "outcome": "fail"
+    },
+    "res_p1_lesion": {
+     "id": "RES-P1-LESION",
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.0",
+     "phenotype": "Silencing P1 reduces song to virgin females (H2)",
+     "source": "vonphilipsborn2011 Fig. 2C",
+     "direction": "less",
+     "measure": "song_dn_spikes",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.355,
+       "b": 0.57,
+       "difference": -0.21499999999999997,
+       "ratio": 0.6228070175438597,
+       "p": 0.00747003696754154,
+       "passes": true,
+       "ci": [
+        -0.355,
+        -0.08499999999999996
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.035,
+       "b": 5.595,
+       "difference": -5.56,
+       "ratio": 0.006255585344057195,
+       "p": 3.0397164046423038e-75,
+       "passes": true,
+       "ci": [
+        -5.8100000000000005,
+        -5.32
+       ]
+      }
+     },
+     "scored": true,
+     "descriptive": "ungated (ISS-021): no no_cue cell in this file, so ANA-H2-01's gate can't be applied",
+     "shiu_ratio_at_or_below_cutoff": {
+      "0": true,
+      "1": true
+     },
+     "phenotype_fraction": 0.8
+    },
+    "cells": [
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.5074626865671642,
+      "song_dn_spikes": 0.7,
+      "p1_spikes": 0.0,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.9850746268656716,
+      "song_dn_spikes": 3.33,
+      "p1_spikes": 45.405,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 0.6666666666666666,
+      "song_dn_spikes": 1.075,
+      "p1_spikes": 2.7,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 10.34,
+      "p1_spikes": 67.215,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 0.4246575342465753,
+      "song_dn_spikes": 0.57,
+      "p1_spikes": 4.7,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 5.595,
+      "p1_spikes": 66.0,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.5447761194029851,
+      "song_dn_spikes": 0.77,
+      "p1_spikes": 0.0,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 10.84,
+      "p1_spikes": 52.835,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 0.6666666666666666,
+      "song_dn_spikes": 1.075,
+      "p1_spikes": 2.7,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 10.34,
+      "p1_spikes": 67.215,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 0.4246575342465753,
+      "song_dn_spikes": 0.57,
+      "p1_spikes": 4.7,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:gr32a_grn",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 5.595,
+      "p1_spikes": 66.0,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.5074626865671642,
+      "song_dn_spikes": 0.7,
+      "p1_spikes": 0.0,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 4.18,
+      "p1_spikes": 45.435,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 0.7608695652173914,
+      "song_dn_spikes": 1.345,
+      "p1_spikes": 2.87,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 11.62,
+      "p1_spikes": 66.905,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 0.5342465753424658,
+      "song_dn_spikes": 0.68,
+      "p1_spikes": 4.84,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 7.155,
+      "p1_spikes": 67.86,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 153,
+      "yes_rate": 0.30718954248366015,
+      "song_dn_spikes": 0.325,
+      "p1_spikes": 0.0,
+      "already_singing": 0.235
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 153,
+      "yes_rate": 0.0457516339869281,
+      "song_dn_spikes": 0.06,
+      "p1_spikes": 16.73,
+      "already_singing": 0.235
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 167,
+      "yes_rate": 0.3772455089820359,
+      "song_dn_spikes": 0.46,
+      "p1_spikes": 2.585,
+      "already_singing": 0.165
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 167,
+      "yes_rate": 0.9401197604790419,
+      "song_dn_spikes": 3.2,
+      "p1_spikes": 54.96,
+      "already_singing": 0.165
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 147,
+      "yes_rate": 0.4421768707482993,
+      "song_dn_spikes": 0.555,
+      "p1_spikes": 4.485,
+      "already_singing": 0.265
+     },
+     {
+      "condition": "lesion:or67d_orn",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 147,
+      "yes_rate": 0.9931972789115646,
+      "song_dn_spikes": 5.135,
+      "p1_spikes": 65.96,
+      "already_singing": 0.265
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.5074626865671642,
+      "song_dn_spikes": 0.7,
+      "p1_spikes": 0.0,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 134,
+      "yes_rate": 0.9552238805970149,
+      "song_dn_spikes": 3.165,
+      "p1_spikes": 44.575,
+      "already_singing": 0.33
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 0.5942028985507246,
+      "song_dn_spikes": 0.945,
+      "p1_spikes": 2.26,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 138,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 9.56,
+      "p1_spikes": 65.705,
+      "already_singing": 0.31
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 0.363013698630137,
+      "song_dn_spikes": 0.355,
+      "p1_spikes": 3.905,
+      "already_singing": 0.27
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 146,
+      "yes_rate": 0.04794520547945205,
+      "song_dn_spikes": 0.035,
+      "p1_spikes": 55.465,
+      "already_singing": 0.27
+     }
+    ]
+   }
+  },
+  {
+   "label": "C11b (before the cVA correction)",
+   "root": "results/c2/ladder_c11b",
+   "runs": {
+    "calibration_m2": {
+     "ran": true,
+     "head": "3e6b2c26ee43e175a1c1fd67a14e2ea6f0b272e6",
+     "clean": true,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": null
+    },
+    "calibration_shuffled_m2": {
+     "ran": true,
+     "head": "3e6b2c26ee43e175a1c1fd67a14e2ea6f0b272e6",
+     "clean": true,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": null
+    }
+   },
+   "calibration": {
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+    "c3a": {
+     "virgin_female": {
+      "0": 0.020512820512820513,
+      "1": 0.05128205128205128
+     },
+     "male": {
+      "0": 0.020100502512562814,
+      "1": 0.9949748743718593
+     },
+     "triggered": false,
+     "k": null
+    },
+    "items": [
+     {
+      "id": "CAL-FEMALE-NOCUE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+      "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing, which holds for M0 only: from M0a on the no-cue profile carries the resting receptor background, DEC-022)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 195,
+        "n_b": 198,
+        "a": 0.020512820512820513,
+        "b": 0.005050505050505051,
+        "difference": 0.015462315462315461,
+        "ratio": 4.061538461538461,
+        "p": 0.18116537340557923,
+        "passes": false,
+        "ci": [
+         -0.004972804972804974,
+         0.041025641025641026
+        ]
+       },
+       "1": {
+        "n_a": 195,
+        "n_b": 198,
+        "a": 0.05128205128205128,
+        "b": 0.005050505050505051,
+        "difference": 0.04623154623154623,
+        "ratio": 10.153846153846153,
+        "p": 0.004953697318682078,
+        "passes": true,
+        "ci": [
+         0.015540015540015538,
+         0.07715617715617716
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-FEMALE-SHUFFLED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "The real wiring, not its weight distribution, carries the female response",
+      "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 195,
+        "n_b": 200,
+        "a": 0.020512820512820513,
+        "b": 0.0,
+        "difference": 0.020512820512820513,
+        "ratio": null,
+        "p": 0.058468633542570536,
+        "passes": false,
+        "ci": [
+         0.005128205128205128,
+         0.041025641025641026
+        ]
+       },
+       "1": {
+        "n_a": 195,
+        "n_b": 200,
+        "a": 0.05128205128205128,
+        "b": 0.0,
+        "difference": 0.05128205128205128,
+        "ratio": null,
+        "p": 0.000762716524314103,
+        "passes": true,
+        "ci": [
+         0.020512820512820513,
+         0.08205128205128205
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-MALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 199,
+        "n_b": 195,
+        "a": 0.020100502512562814,
+        "b": 0.020512820512820513,
+        "difference": -0.00041231800025769844,
+        "ratio": 0.9798994974874372,
+        "p": 0.6268800229127489,
+        "passes": false,
+        "ci": [
+         -0.02625950264141219,
+         0.02512562814070352
+        ]
+       },
+       "1": {
+        "n_a": 199,
+        "n_b": 195,
+        "a": 0.9949748743718593,
+        "b": 0.05128205128205128,
+        "difference": 0.943692823089808,
+        "ratio": 19.402010050251256,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.9078984666924365,
+         0.9743589743589743
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-MATED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 198,
+        "n_b": 195,
+        "a": 0.025252525252525252,
+        "b": 0.020512820512820513,
+        "difference": 0.004739704739704739,
+        "ratio": 1.231060606060606,
+        "p": 0.7410228027001209,
+        "passes": false,
+        "ci": [
+         -0.02579642579642579,
+         0.03512043512043512
+        ]
+       },
+       "1": {
+        "n_a": 198,
+        "n_b": 195,
+        "a": 1.0,
+        "b": 0.05128205128205128,
+        "difference": 0.9487179487179487,
+        "ratio": 19.5,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.9179487179487179,
+         0.9743589743589743
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-OR67D-FEMALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+      "source": "kurtovic2007 Fig. 4c (DEC-022)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 196,
+        "n_b": 195,
+        "a": 0.01020408163265306,
+        "b": 0.020512820512820513,
+        "difference": -0.010308738880167452,
+        "ratio": 0.4974489795918367,
+        "p": 0.34013179196678867,
+        "passes": false,
+        "ci": [
+         -0.035923600209314496,
+         0.015149790685504962
+        ]
+       },
+       "1": {
+        "n_a": 196,
+        "n_b": 195,
+        "a": 1.0,
+        "b": 0.05128205128205128,
+        "difference": 0.9487179487179487,
+        "ratio": 19.5,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.9179487179487179,
+         0.9794871794871794
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-P1-GRADED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Stronger P1 activation gives more song",
+      "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+      "direction": "greater",
+      "measure": "song_dn_spikes",
+      "points": {
+       "1": {
+        "n_a": 200,
+        "n_b": 200,
+        "a": 72.91,
+        "b": 22.45,
+        "difference": 50.459999999999994,
+        "ratio": 3.2476614699331847,
+        "p": 1.4715482634505831e-67,
+        "passes": true,
+        "ci": [
+         49.900000000000006,
+         51.004999999999995
+        ]
+       }
+      },
+      "scored": true,
+      "passes": true
+     },
+     {
+      "id": "CAL-P1-THRESHOLD",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+      "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "1": {
+        "n_a": 199,
+        "n_b": 199,
+        "a": 1.0,
+        "b": 1.0,
+        "difference": 0.0,
+        "ratio": 1.0,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     }
+    ],
+    "cells": [
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 0.020100502512562814,
+      "song_dn_spikes": 0.02,
+      "p1_spikes": 0.0,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 0.9949748743718593,
+      "song_dn_spikes": 4.21,
+      "p1_spikes": 41.325,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.025252525252525252,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 1.79,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 11.495,
+      "p1_spikes": 61.26,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.005050505050505051,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 0.0,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.005050505050505051,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 0.0,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 196,
+      "yes_rate": 0.01020408163265306,
+      "song_dn_spikes": 0.01,
+      "p1_spikes": 3.275,
+      "already_singing": 0.02
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 196,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 13.235,
+      "p1_spikes": 65.985,
+      "already_singing": 0.02
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 22.45,
+      "p1_spikes": 774.775,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 72.91,
+      "p1_spikes": 3964.955,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 195,
+      "yes_rate": 0.020512820512820513,
+      "song_dn_spikes": 0.02,
+      "p1_spikes": 3.4,
+      "already_singing": 0.025
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 195,
+      "yes_rate": 0.05128205128205128,
+      "song_dn_spikes": 0.055,
+      "p1_spikes": 48.655,
+      "already_singing": 0.025
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 200,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 2.615,
+      "already_singing": 0.0
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 200,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 3.11,
+      "already_singing": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "label": "cVA-corrected (DEC-035)",
+   "root": "results/c2/ladder_cva",
+   "runs": {
+    "calibration_m2_cva": {
+     "ran": true,
+     "head": "b9df7715d54c4cbcdc2aa1d83b615bb16e7e4126",
+     "clean": false,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": {
+      "or67d_orn": 9
+     }
+    },
+    "calibration_shuffled_m2_cva": {
+     "ran": true,
+     "head": "b9df7715d54c4cbcdc2aa1d83b615bb16e7e4126",
+     "clean": false,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+     "pre_tap_rates_hz": {}
+    },
+    "h2_lesions_m2_da_cva": {
+     "ran": true,
+     "head": "b9df7715d54c4cbcdc2aa1d83b615bb16e7e4126",
+     "clean": false,
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+     "pre_tap_rates_hz": {
+      "or67d_orn": 9
+     }
+    }
+   },
+   "calibration": {
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+    "c3a": {
+     "virgin_female": {
+      "0": 0.020512820512820513,
+      "1": 0.05128205128205128
+     },
+     "male": {
+      "0": 0.02040816326530612,
+      "1": 0.02040816326530612
+     },
+     "triggered": false,
+     "k": null
+    },
+    "items": [
+     {
+      "id": "CAL-FEMALE-NOCUE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)",
+      "source": "zhang2018 Table S1 row 36; shiu2024 (zero basal firing, which holds for M0 only: from M0a on the no-cue profile carries the resting receptor background, DEC-022)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 195,
+        "n_b": 198,
+        "a": 0.020512820512820513,
+        "b": 0.005050505050505051,
+        "difference": 0.015462315462315461,
+        "ratio": 4.061538461538461,
+        "p": 0.18116537340557923,
+        "passes": false,
+        "ci": [
+         -0.004972804972804974,
+         0.041025641025641026
+        ]
+       },
+       "1": {
+        "n_a": 195,
+        "n_b": 198,
+        "a": 0.05128205128205128,
+        "b": 0.005050505050505051,
+        "difference": 0.04623154623154623,
+        "ratio": 10.153846153846153,
+        "p": 0.004953697318682078,
+        "passes": true,
+        "ci": [
+         0.015540015540015538,
+         0.07715617715617716
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-FEMALE-SHUFFLED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "The real wiring, not its weight distribution, carries the female response",
+      "source": "shiu2024 (shuffled weights: MN9 active in 1 of 100)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 195,
+        "n_b": 200,
+        "a": 0.020512820512820513,
+        "b": 0.0,
+        "difference": 0.020512820512820513,
+        "ratio": null,
+        "p": 0.058468633542570536,
+        "passes": false,
+        "ci": [
+         0.005128205128205128,
+         0.041025641025641026
+        ]
+       },
+       "1": {
+        "n_a": 195,
+        "n_b": 200,
+        "a": 0.05128205128205128,
+        "b": 0.0,
+        "difference": 0.05128205128205128,
+        "ratio": null,
+        "p": 0.000762716524314103,
+        "passes": true,
+        "ci": [
+         0.020512820512820513,
+         0.08205128205128205
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-MALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 196,
+        "n_b": 195,
+        "a": 0.02040816326530612,
+        "b": 0.020512820512820513,
+        "difference": -0.00010465724751439198,
+        "ratio": 0.9948979591836734,
+        "p": 0.6353146714682202,
+        "passes": false,
+        "ci": [
+         -0.030795395081109365,
+         0.030507587650444794
+        ]
+       },
+       "1": {
+        "n_a": 196,
+        "n_b": 195,
+        "a": 0.02040816326530612,
+        "b": 0.05128205128205128,
+        "difference": -0.03087388801674516,
+        "ratio": 0.3979591836734694,
+        "p": 0.08430888511012881,
+        "passes": false,
+        "ci": [
+         -0.06677132391418106,
+         0.004971219256933543
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-MATED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine; assumed to hold without it)",
+      "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 191,
+        "n_b": 195,
+        "a": 0.005235602094240838,
+        "b": 0.020512820512820513,
+        "difference": -0.015277218418579675,
+        "ratio": 0.25523560209424084,
+        "p": 0.19241463497338174,
+        "passes": false,
+        "ci": [
+         -0.04091824405960532,
+         0.005450396026312256
+        ]
+       },
+       "1": {
+        "n_a": 191,
+        "n_b": 195,
+        "a": 0.2879581151832461,
+        "b": 0.05128205128205128,
+        "difference": 0.23667606390119483,
+        "ratio": 5.6151832460732996,
+        "p": 0.9999999999810815,
+        "passes": false,
+        "ci": [
+         0.16412941334407302,
+         0.3093301114243523
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-OR67D-FEMALE",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+      "source": "kurtovic2007 Fig. 4c (DEC-022)",
+      "direction": "less",
+      "measure": "yes_rate",
+      "points": {
+       "0": {
+        "n_a": 193,
+        "n_b": 195,
+        "a": 0.0051813471502590676,
+        "b": 0.020512820512820513,
+        "difference": -0.015331473362561444,
+        "ratio": 0.25259067357512954,
+        "p": 0.18911708446592165,
+        "passes": false,
+        "ci": [
+         -0.04097249900358709,
+         0.005287631194366945
+        ]
+       },
+       "1": {
+        "n_a": 193,
+        "n_b": 195,
+        "a": 0.7046632124352331,
+        "b": 0.05128205128205128,
+        "difference": 0.6533811611531818,
+        "ratio": 13.740932642487046,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.5810017271157167,
+         0.7256543111465391
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     },
+     {
+      "id": "CAL-P1-GRADED",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Stronger P1 activation gives more song",
+      "source": "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B",
+      "direction": "greater",
+      "measure": "song_dn_spikes",
+      "points": {
+       "1": {
+        "n_a": 200,
+        "n_b": 200,
+        "a": 72.91,
+        "b": 22.45,
+        "difference": 50.459999999999994,
+        "ratio": 3.2476614699331847,
+        "p": 1.4715482634505831e-67,
+        "passes": true,
+        "ci": [
+         49.900000000000006,
+         51.004999999999995
+        ]
+       }
+      },
+      "scored": true,
+      "passes": true
+     },
+     {
+      "id": "CAL-P1-THRESHOLD",
+      "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3",
+      "phenotype": "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)",
+      "source": "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)",
+      "direction": "greater",
+      "measure": "yes_rate",
+      "points": {
+       "1": {
+        "n_a": 199,
+        "n_b": 199,
+        "a": 1.0,
+        "b": 1.0,
+        "difference": 0.0,
+        "ratio": 1.0,
+        "p": 1.0,
+        "passes": false,
+        "ci": [
+         0.0,
+         0.0
+        ]
+       }
+      },
+      "scored": true,
+      "passes": false
+     }
+    ],
+    "cells": [
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 196,
+      "yes_rate": 0.02040816326530612,
+      "song_dn_spikes": 0.02,
+      "p1_spikes": 0.0,
+      "already_singing": 0.02
+     },
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 196,
+      "yes_rate": 0.02040816326530612,
+      "song_dn_spikes": 0.03,
+      "p1_spikes": 14.75,
+      "already_singing": 0.02
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.005235602094240838,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 1.84,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.2879581151832461,
+      "song_dn_spikes": 0.34,
+      "p1_spikes": 32.365,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.005050505050505051,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 0.0,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "no_cue",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 198,
+      "yes_rate": 0.005050505050505051,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 0.0,
+      "already_singing": 0.01
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 193,
+      "yes_rate": 0.0051813471502590676,
+      "song_dn_spikes": 0.005,
+      "p1_spikes": 3.135,
+      "already_singing": 0.035
+     },
+     {
+      "condition": "baseline",
+      "profile": "or67d_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 193,
+      "yes_rate": 0.7046632124352331,
+      "song_dn_spikes": 1.095,
+      "p1_spikes": 40.48,
+      "already_singing": 0.035
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 22.45,
+      "p1_spikes": 774.775,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "p1_activation",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 199,
+      "yes_rate": 1.0,
+      "song_dn_spikes": 72.91,
+      "p1_spikes": 3964.955,
+      "already_singing": 0.005
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 195,
+      "yes_rate": 0.020512820512820513,
+      "song_dn_spikes": 0.02,
+      "p1_spikes": 3.4,
+      "already_singing": 0.025
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 195,
+      "yes_rate": 0.05128205128205128,
+      "song_dn_spikes": 0.055,
+      "p1_spikes": 48.655,
+      "already_singing": 0.025
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 200,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 2.615,
+      "already_singing": 0.0
+     },
+     {
+      "condition": "shuffled_wiring",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 200,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 3.11,
+      "already_singing": 0.0
+     }
+    ]
+   },
+   "h2": {
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+    "k_from_calibration": null,
+    "zhang_6i": {
+     "id": "CHK-ZHANG-6I",
+     "phenotype": "Silencing P1 makes males sing less often to virgin females",
+     "source": "vonphilipsborn2011 Fig. 2C (DEC-035, held out; re-cited by DEC-036)",
+     "a": {
+      "condition": "lesion:p1",
+      "profile": "virgin_female"
+     },
+     "b": {
+      "condition": "baseline",
+      "profile": "virgin_female"
+     },
+     "direction": "less",
+     "measure": "yes_rate",
+     "sweep_points": [
+      0,
+      1
+     ],
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+     "alpha": 0.05,
+     "band": [
+      0.1,
+      0.9
+     ],
+     "points": {
+      "0": {
+       "n_a": 197,
+       "n_b": 197,
+       "a": 0.0,
+       "b": 0.025380710659898477,
+       "difference": -0.025380710659898477,
+       "ratio": 0.0,
+       "p": 0.030457885112226104,
+       "passes": true,
+       "ci": [
+        -0.050761421319796954,
+        -0.005076142131979695
+       ],
+       "outcome": "cant_tell"
+      },
+      "1": {
+       "n_a": 197,
+       "n_b": 197,
+       "a": 0.0,
+       "b": 0.4517766497461929,
+       "difference": -0.4517766497461929,
+       "ratio": 0.0,
+       "p": 3.637634158664618e-33,
+       "passes": true,
+       "ci": [
+        -0.5228426395939086,
+        -0.38578680203045684
+       ],
+       "outcome": "pass"
+      }
+     },
+     "outcome": "pass"
+    },
+    "res_p1_lesion": {
+     "id": "RES-P1-LESION",
+     "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+     "phenotype": "Silencing P1 reduces song to virgin females (H2)",
+     "source": "vonphilipsborn2011 Fig. 2C",
+     "direction": "less",
+     "measure": "song_dn_spikes",
+     "points": {
+      "0": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.025,
+       "difference": -0.025,
+       "ratio": 0.0,
+       "p": 0.01238040880326005,
+       "passes": true,
+       "ci": [
+        -0.05,
+        -0.005
+       ]
+      },
+      "1": {
+       "n_a": 200,
+       "n_b": 200,
+       "a": 0.0,
+       "b": 0.71,
+       "difference": -0.71,
+       "ratio": 0.0,
+       "p": 3.0957379025471316e-27,
+       "passes": true,
+       "ci": [
+        -0.84,
+        -0.585
+       ]
+      }
+     },
+     "scored": true,
+     "descriptive": "ungated (ISS-021): no no_cue cell in this file, so ANA-H2-01's gate can't be applied",
+     "shiu_ratio_at_or_below_cutoff": {
+      "0": true,
+      "1": true
+     },
+     "phenotype_fraction": 0.8
+    },
+    "cells": [
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.02617801047120419,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 0.0,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "baseline",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.07853403141361257,
+      "song_dn_spikes": 0.105,
+      "p1_spikes": 16.015,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.04060913705583756,
+      "song_dn_spikes": 0.04,
+      "p1_spikes": 1.975,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "baseline",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.4619289340101523,
+      "song_dn_spikes": 0.575,
+      "p1_spikes": 36.97,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.025380710659898477,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 3.495,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "baseline",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.4517766497461929,
+      "song_dn_spikes": 0.71,
+      "p1_spikes": 61.015,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.02617801047120419,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 0.0,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.08376963350785341,
+      "song_dn_spikes": 0.13,
+      "p1_spikes": 16.755,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.025380710659898477,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 2.13,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.7918781725888325,
+      "song_dn_spikes": 1.55,
+      "p1_spikes": 40.99,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.01015228426395939,
+      "song_dn_spikes": 0.01,
+      "p1_spikes": 4.075,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:mal",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.8730964467005076,
+      "song_dn_spikes": 2.54,
+      "p1_spikes": 65.115,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "male",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.02617801047120419,
+      "song_dn_spikes": 0.025,
+      "p1_spikes": 0.0,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "male",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 191,
+      "yes_rate": 0.04712041884816754,
+      "song_dn_spikes": 0.055,
+      "p1_spikes": 15.62,
+      "already_singing": 0.045
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "mated_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.015228426395939087,
+      "song_dn_spikes": 0.015,
+      "p1_spikes": 1.765,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "mated_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.1319796954314721,
+      "song_dn_spikes": 0.15,
+      "p1_spikes": 33.75,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "virgin_female",
+      "sweep_point": 0,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 3.025,
+      "already_singing": 0.015
+     },
+     {
+      "condition": "lesion:p1",
+      "profile": "virgin_female",
+      "sweep_point": 1,
+      "n": 200,
+      "decided_n": 197,
+      "yes_rate": 0.0,
+      "song_dn_spikes": 0.0,
+      "p1_spikes": 51.73,
+      "already_singing": 0.015
+     }
+    ]
+   }
+  }
+ ],
+ "discrimination_da": {
+  "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+  "k_from_calibration": null,
+  "experiment": "calibration_m2_cva_da",
+  "items": [
+   {
+    "id": "CAL-MALE-DA",
+    "phenotype": "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine)",
+    "source": "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)",
+    "a": {
+     "condition": "baseline",
+     "profile": "male"
+    },
+    "b": {
+     "condition": "baseline",
+     "profile": "virgin_female"
+    },
+    "direction": "less",
+    "measure": "yes_rate",
+    "sweep_points": [
+     0,
+     1
+    ],
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+    "alpha": 0.05,
+    "band": [
+     0.1,
+     0.9
+    ],
+    "points": {
+     "0": {
+      "n_a": 196,
+      "n_b": 195,
+      "a": 0.02040816326530612,
+      "b": 0.020512820512820513,
+      "difference": -0.00010465724751439198,
+      "ratio": 0.9948979591836734,
+      "p": 0.6353146714682202,
+      "passes": false,
+      "ci": [
+       -0.03076923076923077,
+       0.030481423338566196
+      ],
+      "outcome": "cant_tell"
+     },
+     "1": {
+      "n_a": 196,
+      "n_b": 195,
+      "a": 0.02040816326530612,
+      "b": 0.46153846153846156,
+      "difference": -0.4411302982731554,
+      "ratio": 0.044217687074829926,
+      "p": 4.58678101972728e-28,
+      "passes": true,
+      "ci": [
+       -0.5128990057561487,
+       -0.3693354264782836
+      ],
+      "outcome": "pass"
+     }
+    },
+    "outcome": "pass"
+   },
+   {
+    "id": "CAL-MATED-DA",
+    "phenotype": "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine)",
+    "source": "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3",
+    "a": {
+     "condition": "baseline",
+     "profile": "mated_female"
+    },
+    "b": {
+     "condition": "baseline",
+     "profile": "virgin_female"
+    },
+    "direction": "less",
+    "measure": "yes_rate",
+    "sweep_points": [
+     0,
+     1
+    ],
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+    "alpha": 0.05,
+    "band": [
+     0.1,
+     0.9
+    ],
+    "points": {
+     "0": {
+      "n_a": 191,
+      "n_b": 195,
+      "a": 0.005235602094240838,
+      "b": 0.020512820512820513,
+      "difference": -0.015277218418579675,
+      "ratio": 0.25523560209424084,
+      "p": 0.19241463497338174,
+      "passes": false,
+      "ci": [
+       -0.04091824405960532,
+       0.005450396026312256
+      ],
+      "outcome": "cant_tell"
+     },
+     "1": {
+      "n_a": 191,
+      "n_b": 195,
+      "a": 0.46596858638743455,
+      "b": 0.46153846153846156,
+      "difference": 0.004430124848972983,
+      "ratio": 1.0095986038394416,
+      "p": 0.5750784989775826,
+      "passes": false,
+      "ci": [
+       -0.09835145657135189,
+       0.10326486776748552
+      ],
+      "outcome": "fail"
+     }
+    },
+    "outcome": "fail"
+   },
+   {
+    "id": "CAL-OR67D-FEMALE-DA",
+    "phenotype": "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female",
+    "source": "kurtovic2007 Fig. 4c (DEC-022)",
+    "a": {
+     "condition": "baseline",
+     "profile": "or67d_female"
+    },
+    "b": {
+     "condition": "baseline",
+     "profile": "virgin_female"
+    },
+    "direction": "less",
+    "measure": "yes_rate",
+    "sweep_points": [
+     0,
+     1
+    ],
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+    "alpha": 0.05,
+    "band": [
+     0.1,
+     0.9
+    ],
+    "points": {
+     "0": {
+      "n_a": 193,
+      "n_b": 195,
+      "a": 0.015544041450777202,
+      "b": 0.020512820512820513,
+      "difference": -0.004968779062043311,
+      "ratio": 0.7577720207253886,
+      "p": 0.505681933182085,
+      "passes": false,
+      "ci": [
+       -0.030716088747176826,
+       0.02083167264514415
+      ],
+      "outcome": "cant_tell"
+     },
+     "1": {
+      "n_a": 193,
+      "n_b": 195,
+      "a": 0.9326424870466321,
+      "b": 0.46153846153846156,
+      "difference": 0.47110402550817054,
+      "ratio": 2.020725388601036,
+      "p": 1.0,
+      "passes": false,
+      "ci": [
+       0.39386209645277004,
+       0.5530490235153447
+      ],
+      "outcome": "fail"
+     }
+    },
+    "outcome": "fail"
+   }
+  ],
+  "cells": [
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 196,
+    "yes_rate": 0.02040816326530612,
+    "song_dn_spikes": 0.02,
+    "p1_spikes": 0.0,
+    "already_singing": 0.02
+   },
+   {
+    "condition": "baseline",
+    "profile": "male",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 196,
+    "yes_rate": 0.02040816326530612,
+    "song_dn_spikes": 0.03,
+    "p1_spikes": 16.075,
+    "already_singing": 0.02
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 191,
+    "yes_rate": 0.005235602094240838,
+    "song_dn_spikes": 0.01,
+    "p1_spikes": 2.04,
+    "already_singing": 0.045
+   },
+   {
+    "condition": "baseline",
+    "profile": "mated_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 191,
+    "yes_rate": 0.46596858638743455,
+    "song_dn_spikes": 0.635,
+    "p1_spikes": 36.995,
+    "already_singing": 0.045
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 198,
+    "yes_rate": 0.005050505050505051,
+    "song_dn_spikes": 0.005,
+    "p1_spikes": 0.0,
+    "already_singing": 0.01
+   },
+   {
+    "condition": "baseline",
+    "profile": "no_cue",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 198,
+    "yes_rate": 0.005050505050505051,
+    "song_dn_spikes": 0.005,
+    "p1_spikes": 0.0,
+    "already_singing": 0.01
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 193,
+    "yes_rate": 0.015544041450777202,
+    "song_dn_spikes": 0.015,
+    "p1_spikes": 3.555,
+    "already_singing": 0.035
+   },
+   {
+    "condition": "baseline",
+    "profile": "or67d_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 193,
+    "yes_rate": 0.9326424870466321,
+    "song_dn_spikes": 2.3,
+    "p1_spikes": 51.425,
+    "already_singing": 0.035
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 0,
+    "n": 200,
+    "decided_n": 195,
+    "yes_rate": 0.020512820512820513,
+    "song_dn_spikes": 0.02,
+    "p1_spikes": 3.84,
+    "already_singing": 0.025
+   },
+   {
+    "condition": "baseline",
+    "profile": "virgin_female",
+    "sweep_point": 1,
+    "n": 200,
+    "decided_n": 195,
+    "yes_rate": 0.46153846153846156,
+    "song_dn_spikes": 0.865,
+    "p1_spikes": 61.295,
+    "already_singing": 0.025
+   }
+  ],
+  "runs": {
+   "calibration_m2_cva_da": {
+    "ran": true,
+    "head": "44e5d542a73baf6cd211fcba2f2eae31b7f50ca4",
+    "clean": true,
+    "model": "ambient+gap_junctions:antennal_lobe+sign_excitatory:f_cells_fore+vab3+edge_gain:mal->p1=0.138",
+    "pre_tap_rates_hz": {
+     "or67d_orn": 9
+    }
+   }
+  },
+  "ledger_digest": "705bee92da1d560c7a04a36d7a030e6e6d43ffcaa5f34df56ae0280c0799f093"
+ },
+ "git": {
+  "head": "e1e193d28b8dc66ab237eadbdcf805dd84222330",
+  "clean": false
+ }
+}

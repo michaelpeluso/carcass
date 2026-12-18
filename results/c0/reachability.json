@@ -1,0 +1,1163 @@
+{
+ "hops": 3,
+ "noise_threshold": 11,
+ "n_null": 100,
+ "results": {
+  "all edges": {
+   "F cells, foreleg (female cue)": {
+    "n_source": 65,
+    "null_pool": "vnc_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0022740393320443133,
+       "signed": 0.0022171336376016764,
+       "null_mean": 0.00010149229233680037,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.005847983431094697,
+       "signed": -0.0038924542137042436,
+       "null_mean": 0.00028836977323236894,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0008041651662865139,
+       "signed": 0.0007368533783121415,
+       "null_mean": 8.08167063662792e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.002233676349911288,
+       "signed": -0.000653283855036377,
+       "null_mean": 0.00021615395975646732,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 8.494007839090197e-05,
+       "signed": 8.31725125395433e-05,
+       "null_mean": 3.908945341588373e-05,
+       "percentile_vs_null": 90.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0018891387456905027,
+       "signed": -0.0013971589731389053,
+       "null_mean": 0.00017152895384946784,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.03104811375458354,
+       "signed": 0.030640250721685486,
+       "null_mean": 0.0009038102001455575,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.04034651523880656,
+       "signed": -0.031235868764326182,
+       "null_mean": 0.0012547554424494189,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.022619129857824494,
+       "signed": -0.022619129857824497,
+       "null_mean": 0.008479006720731826,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.023186487557141165,
+       "signed": 0.008301261718964122,
+       "null_mean": 0.007472301284663065,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.022979713373437627,
+       "signed": -0.0033532512726162454,
+       "null_mean": 0.007303722623658658,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.23560594188056197,
+       "signed": -0.23560594188056197,
+       "null_mean": 0.0032182772354788823,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.2081997656595456,
+       "signed": 0.1938208624545046,
+       "null_mean": 0.0034190376756424645,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.17361013462731392,
+       "signed": -0.14279588239148447,
+       "null_mean": 0.0036865853285495335,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "M cells, foreleg (male cue)": {
+    "n_source": 71,
+    "null_pool": "vnc_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0021907592801961983,
+       "signed": -0.002019660284408725,
+       "null_mean": 0.00011812399305478347,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.006503548709380111,
+       "signed": 0.0021214283058258523,
+       "null_mean": 0.0003243526149370633,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0015945256238321004,
+       "signed": 0.0006869332870813377,
+       "null_mean": 8.803869568544344e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.003106029701910421,
+       "signed": 0.0008031197028938243,
+       "null_mean": 0.0002337179727583753,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.00017567194342051092,
+       "signed": -0.00015650384019059253,
+       "null_mean": 4.180719367712546e-05,
+       "percentile_vs_null": 97.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.002077781353551473,
+       "signed": 0.001063041682955876,
+       "null_mean": 0.0001854312062537698,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.04054283903700505,
+       "signed": -0.03970551716126513,
+       "null_mean": 0.0010396099800816206,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.044299026991274665,
+       "signed": -0.004428077634220202,
+       "null_mean": 0.0014671392042399606,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.025449829445725825,
+       "signed": 0.02544982944572582,
+       "null_mean": 0.009274109638256277,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.017456945571238038,
+       "signed": 0.0023027718857664154,
+       "null_mean": 0.008084961542098047,
+       "percentile_vs_null": 99.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.025560868061851955,
+       "signed": -0.007221575737079208,
+       "null_mean": 0.007893380485794332,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.1331817465574797,
+       "signed": 0.13318174655747966,
+       "null_mean": 0.004730770744780089,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.12010564166357962,
+       "signed": 0.017434165879476278,
+       "null_mean": 0.004780902878283268,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.10666214249113648,
+       "signed": 0.03273160586049922,
+       "null_mean": 0.0048031202750269805,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "Gr32a neurons, LgAG1 (male cue)": {
+    "n_source": 25,
+    "null_pool": "sensory_ascending",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 8.640019605684724e-05,
+       "signed": -7.625329038471309e-05,
+       "null_mean": 3.667338866738192e-05,
+       "percentile_vs_null": 99.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.00035069772875536646,
+       "signed": -9.101188794095563e-05,
+       "null_mean": 9.887442736998208e-05,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 9.325391649892228e-06,
+       "signed": -5.796989523964919e-06,
+       "null_mean": 4.041350391316145e-05,
+       "percentile_vs_null": 21.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.00010467495941506632,
+       "signed": -1.8751189130489845e-05,
+       "null_mean": 7.534135334495407e-05,
+       "percentile_vs_null": 85.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 1.5199416342412452e-06,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 1.1832056399690114e-05,
+       "signed": -9.262978103220613e-06,
+       "null_mean": 2.9718498312323953e-05,
+       "percentile_vs_null": 20.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.00013750616531559153,
+       "signed": -3.737990305441944e-05,
+       "null_mean": 7.402394289761649e-05,
+       "percentile_vs_null": 96.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0005906387273046003,
+       "signed": 0.0005906387273046003,
+       "null_mean": 7.61100352877914e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.001471217087922265,
+       "signed": 0.00032427816632290093,
+       "null_mean": 0.00017522877604679885,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0024255574354288376,
+       "signed": 0.0004129016099796529,
+       "null_mean": 0.0002766946039974178,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.005379470364343506,
+       "signed": -0.005312713846736344,
+       "null_mean": 0.00031290861568343526,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.005445815736842808,
+       "signed": -0.0049373297586837415,
+       "null_mean": 0.0003042418070924415,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.000850725650524401,
+       "signed": 0.000850725650524401,
+       "null_mean": 0.00010894225057153236,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0018672563052946178,
+       "signed": 0.00019135633679786518,
+       "null_mean": 0.00023186638790314283,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0037321875947902267,
+       "signed": 0.0008411375106211158,
+       "null_mean": 0.0003923871166152833,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "Or67d ORNs, ORN_DA1 (cVA)": {
+    "n_source": 204,
+    "null_pool": "cb_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 3.1156504844919614e-06,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0003898201679639307,
+       "signed": 0.0003735814546323149,
+       "null_mean": 0.00016482758956423875,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.003059985726182643,
+       "signed": 0.00047180812093111695,
+       "null_mean": 0.0006417048410942914,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.00020743558881678782,
+       "signed": 6.165270709846478e-05,
+       "null_mean": 7.308423489637767e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0012664279795571907,
+       "signed": 0.0005587081997156355,
+       "null_mean": 0.0003791775646889332,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 6.971849954264833e-06,
+       "signed": -6.831089623040465e-06,
+       "null_mean": 2.388729181197646e-05,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0012379971071413138,
+       "signed": -0.0002570976799013561,
+       "null_mean": 0.00020353656630970774,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.00015134052016247437,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.003133185495148354,
+       "signed": 0.0029806685656160146,
+       "null_mean": 0.0004992299742212908,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0059970260143274,
+       "signed": 0.0007711780293875439,
+       "null_mean": 0.0009566283700330518,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 2.2243694735849467e-05,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 1.6471016000354496e-05,
+       "signed": -8.102580952762874e-06,
+       "null_mean": 5.0137927032312166e-05,
+       "percentile_vs_null": 0.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.00018148515941115935,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0003081056781017627,
+       "signed": 0.00010096413587969698,
+       "null_mean": 0.0006744441264676798,
+       "percentile_vs_null": 38.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.003253475035480025,
+       "signed": -0.0024615998875298834,
+       "null_mean": 0.0008607664017483984,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   }
+  },
+  "edges >= 11 synapses": {
+   "F cells, foreleg (female cue)": {
+    "n_source": 65,
+    "null_pool": "vnc_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.003428723185131981,
+       "signed": 0.0034062260454220295,
+       "null_mean": 0.00015178703328271,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.010292598230457702,
+       "signed": -0.007383190655459393,
+       "null_mean": 0.0003510658424144781,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0009532998689143857,
+       "signed": 0.0009532998689143853,
+       "null_mean": 2.8605883806600917e-05,
+       "percentile_vs_null": 99.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0033759550665713356,
+       "signed": 0.0006655850420324872,
+       "null_mean": 0.00030211659767249554,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 7.520051063312291e-05,
+       "signed": 7.520051063312291e-05,
+       "null_mean": 1.8751517526796395e-05,
+       "percentile_vs_null": 92.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0027627534409295634,
+       "signed": -0.002598857254944401,
+       "null_mean": 0.00014530301536683424,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.058947768804818446,
+       "signed": 0.058681554691909305,
+       "null_mean": 0.0013424613625072602,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.07782290453962658,
+       "signed": -0.06330292244326705,
+       "null_mean": 0.0019027500589227282,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.014330084767090925,
+       "signed": -0.014330084767090925,
+       "null_mean": 0.008385681946164746,
+       "percentile_vs_null": 93.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.01531166706837362,
+       "signed": 0.006901689718316726,
+       "null_mean": 0.006313972029348405,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.01758768776103376,
+       "signed": -0.00492153061364109,
+       "null_mean": 0.00662609001610346,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.2953478387848461,
+       "signed": -0.2953478387848461,
+       "null_mean": 0.004189786149389997,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.27889866005125113,
+       "signed": 0.27020055742301746,
+       "null_mean": 0.004581528122133503,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.24267620203913198,
+       "signed": -0.2123005028629281,
+       "null_mean": 0.004700873031047216,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "M cells, foreleg (male cue)": {
+    "n_source": 71,
+    "null_pool": "vnc_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0037630305051156343,
+       "signed": -0.003624065832973458,
+       "null_mean": 0.00020778924029213206,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.011802138879117609,
+       "signed": 0.004432637713452703,
+       "null_mean": 0.0005060197870008601,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.002793203992904522,
+       "signed": 0.0027641325864827364,
+       "null_mean": 8.515756115088697e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.00412688210811841,
+       "signed": 0.002716656726064865,
+       "null_mean": 0.0003738126996998899,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.00015880853177181232,
+       "signed": -0.00015880853177181243,
+       "null_mean": 2.6648453478244982e-05,
+       "percentile_vs_null": 97.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0027221886189880396,
+       "signed": 0.0015912068875715928,
+       "null_mean": 0.0001916100553412003,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.07607207726299274,
+       "signed": -0.0750328367958062,
+       "null_mean": 0.0021315047691612982,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.08075945741533459,
+       "signed": -0.0111788474043031,
+       "null_mean": 0.0028627237475461888,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.021301789754046327,
+       "signed": 0.021301789754046327,
+       "null_mean": 0.00973182462657694,
+       "percentile_vs_null": 98.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.011722718119186199,
+       "signed": 0.0012035057164333997,
+       "null_mean": 0.007039073607191713,
+       "percentile_vs_null": 90.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.030724494485915306,
+       "signed": -0.01931284591617235,
+       "null_mean": 0.007744272506185161,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.16432024305385803,
+       "signed": 0.16432024305385803,
+       "null_mean": 0.006133314770465715,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.13922546401397587,
+       "signed": 0.013829139428424023,
+       "null_mean": 0.006512614012861077,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.14124735940766475,
+       "signed": 0.04252056126925544,
+       "null_mean": 0.006633881666669574,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "Gr32a neurons, LgAG1 (male cue)": {
+    "n_source": 25,
+    "null_pool": "sensory_ascending",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 7.055364806610478e-05,
+       "signed": -7.055364806610478e-05,
+       "null_mean": 1.638311743890318e-05,
+       "percentile_vs_null": 98.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.00022841095641687022,
+       "signed": -0.000174815989120563,
+       "null_mean": 7.887071169231476e-05,
+       "percentile_vs_null": 99.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 2.9357307771943104e-05,
+       "signed": -1.3921934610970178e-05,
+       "null_mean": 1.7627902089833638e-05,
+       "percentile_vs_null": 81.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 1.6106169705909415e-05,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 8.678597906308222e-05,
+       "signed": -6.87782605429762e-05,
+       "null_mean": 3.054013337982894e-05,
+       "percentile_vs_null": 98.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0002605990520709481,
+       "signed": 0.0002605990520709481,
+       "null_mean": 3.25786749191304e-05,
+       "percentile_vs_null": 98.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0005794900876103673,
+       "signed": 0.00042063890287073356,
+       "null_mean": 6.535928602247329e-05,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0013340539715496857,
+       "signed": 0.0006493097029635364,
+       "null_mean": 0.00012547394221986682,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.007993257020489681,
+       "signed": -0.00799325702048968,
+       "null_mean": 0.00041413583480094814,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.007040392510272532,
+       "signed": -0.006613289074786397,
+       "null_mean": 0.0003470355196736384,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 2.931552278655764e-05,
+       "signed": 2.931552278655764e-05,
+       "null_mean": 3.748192276172964e-05,
+       "percentile_vs_null": 74.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0014433738096704108,
+       "signed": 0.0013969388726066984,
+       "null_mean": 0.00015026442992366784,
+       "percentile_vs_null": 100.0
+      }
+     ]
+    }
+   },
+   "Or67d ORNs, ORN_DA1 (cVA)": {
+    "n_source": 204,
+    "null_pool": "cb_sensory",
+    "targets": {
+     "P1 (pC1 fru+dsx+)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.00010156768963198708,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0028747268770169475,
+       "signed": 0.0010489204657896923,
+       "null_mean": 0.0006476407886390894,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "pC1_13/14 (song pC1)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 2.8546246531252255e-06,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0011570256005823062,
+       "signed": 0.0006504259810188279,
+       "null_mean": 0.00031829659155247565,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "song DNs (pIP10, pMP2)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 2.305029486110389e-06,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0014807396743966713,
+       "signed": -1.690300907202183e-05,
+       "null_mean": 0.00015426373070049503,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "mAL (male-specific)": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.00012984870622613943,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.003961598038502248,
+       "signed": 0.003961598038502248,
+       "null_mean": 0.00040138380388917544,
+       "percentile_vs_null": 100.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.005736361278100813,
+       "signed": -0.0010806526811130421,
+       "null_mean": 0.0006926268090139784,
+       "percentile_vs_null": 100.0
+      }
+     ],
+     "PPN1": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 7.780322472057122e-06,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 6.41075817565909e-06,
+       "signed": -6.1338494525408854e-06,
+       "null_mean": 1.1694988989856913e-05,
+       "percentile_vs_null": 26.0
+      }
+     ],
+     "vAB3": [
+      {
+       "hop": 1,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.0,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 2,
+       "input_fraction": 0.0,
+       "signed": 0.0,
+       "null_mean": 0.00034448018236595446,
+       "percentile_vs_null": 0.0
+      },
+      {
+       "hop": 3,
+       "input_fraction": 0.0023439147283335214,
+       "signed": -0.002341888906893371,
+       "null_mean": 0.0004788599513420959,
+       "percentile_vs_null": 94.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

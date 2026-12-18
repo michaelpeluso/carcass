@@ -1,0 +1,18 @@
+# secrets
+.env
+# data and run outputs (live outside OneDrive by default; ignored here in case of override)
+data/
+runs/
+docs/
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+# brian2 standalone build output
+output/
+# the app's front-end build and packages (DEC-047)
+app/node_modules/
+app/dist/
+# private notes (never published)
+.archive/

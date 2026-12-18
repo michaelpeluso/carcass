@@ -1,0 +1,10 @@
+# Calibration set, wiring alone (split.yaml; DEC-012). The intact model at both sweep ends, every calibration profile.
+# Not a brain change, so it may run before the split is frozen; the split is frozen first anyway (ISS-006).
+name: calibration
+conditions:
+  - {name: baseline}
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_onset

@@ -1,0 +1,12 @@
+# The held-out H0 test set (split.yaml, DEC-005, DEC-012): the Or67d and Gr32a losses, run once, after calibration.
+# If calibration adopts a modification (C5), a second test file with that modification runs too (rule 5).
+name: h0_test
+conditions:
+  - {name: baseline}
+  - {name: "lesion:or67d_orn"}
+  - {name: "lesion:gr32a_grn"}
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_onset

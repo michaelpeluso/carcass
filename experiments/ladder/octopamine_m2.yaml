@@ -1,0 +1,13 @@
+# Octopamine loss on M2 (C12, DEC-025, DEC-028; RES-OA-MALE), twin of calibration_m2.
+name: octopamine_m2
+conditions:
+  - {name: "lesion:octopamine"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

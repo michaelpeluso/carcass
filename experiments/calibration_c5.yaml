@@ -1,0 +1,11 @@
+# calibration.yaml with scaffold C5 adopted (split.yaml rule C5; DEC-012, DEC-014): run only if CAL-FEMALE-NOCUE or
+# CAL-FEMALE-SHUFFLED fails with the baseline signs. Same cells and seeds as its twin, so taps are paired.
+name: calibration_c5
+conditions:
+  - {name: baseline}
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_onset
+modifications: [{name: "sign_excitatory:f_cells_fore+vab3"}]

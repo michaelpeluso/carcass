@@ -1,0 +1,17 @@
+# DEC-044 check file: twin of calibration_m2_cva_fa (same profiles, seeds, sweep points and modifications), with
+# C5's sign flip extended from vAB3 (AN09B017e,f,g) to the whole AN09B017 type (a-g; Sturner et al. 2025, Rubin et
+# al. 2026) in place of sign_excitatory:f_cells_fore+vab3. Scored by scripts/c2/cva_checks.py; checks, not
+# validation. Post-test-set (DEC-032).
+name: calibration_m2_cva_fa_an017
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+an09b017"}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

@@ -1,0 +1,29 @@
+# Vision calibration, fitted dopamine state (scored; DEC-046): CAL-VIS-LC10A and CAL-VIS-INDIFFERENT (vision_items.yaml)
+# at every vision.gain_points value, no cue, against the empty scene; the mirrored dot (descriptive control). The
+# gain is fitted by DEC-046's rule (scripts/vision/score_vision.py calibration). Modifications: calibration_m2_cva_da_fa's.
+name: calibration_vision_da
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue]
+sweep_points: [0]
+scenes:
+  - {name: empty}
+  - {name: dot_right, gain_hz: 10}
+  - {name: dot_right, gain_hz: 25}
+  - {name: dot_right, gain_hz: 50}
+  - {name: dot_right, gain_hz: 100}
+  - {name: dot_right, gain_hz: 200}
+  - {name: dot_left, gain_hz: 10}
+  - {name: dot_left, gain_hz: 25}
+  - {name: dot_left, gain_hz: 50}
+  - {name: dot_left, gain_hz: 100}
+  - {name: dot_left, gain_hz: 200}
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation_vision

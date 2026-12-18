@@ -1,0 +1,701 @@
+# Declared modelling choices and brain modifications (DEC-001). Every hand-written choice about the
+# network, and every modification made so the model matches a documented result, is recorded here
+# with its citation. B1-B3 describe the wiring-alone baseline; C1-C9 the courtship study.
+
+scaffolds:
+  "B1":
+    name: Neurotransmitter sign assignment
+    covered: Transmitter predictions; GABA and glutamate treated as inhibitory [1]
+    missing: Predictions are probabilistic; glutamate's sign is ambiguous
+    replace: Per-synapse physiological measurement
+    decisions:
+      D1: >
+        Port [1]'s rule: a neuron is inhibitory iff more than half of its presynaptic-site
+        transmitter predictions are inhibitory; otherwise excitatory. Every neuron with
+        predictions gets a sign, so MaleCNS "unclear" consensus labels need no special case.
+        MaleCNS minconf-0.5 tables stand in for [1]'s cleft-score cutoff of 50. Octopamine and
+        serotonin stay excitatory as in [1]; dopamine is handled by scaffold B3.
+        Reviewed with the 2026-09-27.
+      D1b: >
+        Decided 2026-09-29 (research-based; supersedes D1's per-neuron vote where it applies):
+        sign from MaleCNS consensusNt (cell-type pooled prediction overridden by experimental ground
+        truth; "the recommended property to use in most analyses", [2] Methods) when it names GABA,
+        glutamate or histamine (inhibitory) or acetylcholine (excitatory); D1's per-neuron vote only
+        where consensus is unclear, octopamine, serotonin or dopamine. Fixes within-type sign splits
+        (e.g. MBON05 at frac_inhibitory 0.50): 1,115 neurons change (0.67%), mixed-sign types 232 ->
+        107. Implemented 2026-09-29 (rebuild report: 1,115 changes, mixed-sign types 232 -> 107, both
+        MBON05 neurons inhibitory).
+      D2: >
+        Histamine is inhibitory. [1] is silent (FlyWire's classifier had no histamine class).
+        Drosophila's only known histamine receptors, Ort (hclA) and HisCl1 (hclB), are
+        histamine-gated chloride channels, and photoreceptor transmission hyperpolarises
+        L1-L3 (Hardie 1989; Pantazis et al. 2008). Caveat: R8 co-expresses acetylcholine
+        markers (Nern et al. 2025), which the one-transmitter-per-neuron assumption of [1]
+        cannot represent. Known consequence: with zero basal firing, inhibitory photoreceptor
+        synapses onto silent L1-L3 may carry nothing downstream (a limitation of zero basal firing).
+        Researched and decided 2026-09-27.
+  "B2":
+    name: Synaptic strength from synapse count
+    covered: Single free parameter calibrated against sugar to MN9 response [1]
+    missing: The connectome contains counts, not efficacies
+    replace: Physiological measurement of synaptic strength
+  "B3":
+    name: DAN output synapses removed from fast transmission
+    covered: The published model treats dopaminergic neurons as excitatory and notes they are modelled less well [1]
+    missing: >
+      Dopamine acts through plasticity, not fast excitation, and the model has no neuromodulation: the four cloned
+      fly dopamine receptors are all G protein-coupled (Karam et al. 2020); neuromodulators act mainly through
+      G proteins over seconds to hours (Bargmann & Marder 2013); in the courtship circuit dopamine alone does not
+      excite P1 (Zhang et al. 2018, Fig. S4H-I). Removing the output also drops slow co-transmitters: nitric oxide in
+      some mushroom body dopaminergic neurons (PPL1-gamma1pedc, PAM-gamma5/beta'2a; Aso et al. 2019), acting through
+      guanylate cyclase, and likely neuropeptides. Neurons with a fast co-transmitter keep it when their consensus
+      transmitter is the fast one (Mi15, dopamine and acetylcholine markers per Nern et al. 2025, is acetylcholine in
+      MaleCNS; checked on the built tables 2026-11-04). Known misprediction: the two DPM neurons are GABAergic and
+      serotonergic (Haynes et al. 2015) but predicted dopaminergic, so their fast inhibition of the mushroom body is
+      removed (ISS-020)
+    replace: A model with explicit neuromodulatory synapses
+    decisions:
+      B3a: >
+        Dopamine-releasing neurons are identified by MaleCNS consensus_nt, not by the per-synapse vote, which
+        classifies every Kenyon cell as dopaminergic (checked on the built tables; signs.no_fast_transmission_nts).
+
+  # --- Courtship study (DEC-001 onward). Each copies a documented study, cited in the row; papers are keyed in
+  # --- ledger/literature.yaml. IDs C1-C7 added 2026-10-19.
+  "C1":
+    name: Pheromone cue to sensory population mapping
+    covered: >
+      F cells (7,11-HD) = foreleg LgLG1b, LgLG5, LgLG8; M cells (7-T, cVA contact) = foreleg LgLG1a, LgLG6, LgLG7
+      (Tastekin et al. 2026, assigning Kallman et al. 2015's identities); Gr32a neurons = foreleg LgAG1 (Tastekin 2026;
+      Miyamoto & Amrein 2008; foreleg-only, the tap's contact site, since DEC-017; LgAG1 is on all three legs);
+      cVA = ORN_DA1 (Or67d; Kurtovic et al. 2007, Clowney et al. 2015)
+    missing: >
+      Identities are assigned by morphology, connectivity and predicted transmitter, not by receptor labelling in the
+      EM volume; mid/hind-leg and wing pheromone neurons are left out because courtship taps use the foreleg
+      (Zhang et al. 2018)
+    replace: Receptor-labelled cell identities in the connectome
+    status: Mapped 2026-10-18; in populations.yaml (courtship section), counts checked by
+      tests/integration/connectome/test_courtship_populations.py
+  "C2":
+    name: Tap stimulus model
+    covered: >
+      A tap = contact drive of the mapped sensory population; decision window 500 ms after tap onset (Zhang et al. 2018,
+      Fig. 1B); P1's response doesn't depend on tap number or rate within a bout (Clowney et al. 2015, Figs. 4F-G,
+      S4H-I).
+      F-cell drive 59.6 +/- 21.6 Hz (SEM) measured for 7,11-HD (Toda et al. 2012, Fig. 2F-G); Gr32a-type bitter
+      (L2) firing to 7-T measured on the labellum (Lacaille et al. 2007, Fig. 3E; DEC-041)
+    missing: >
+      No published tap duration; contact drive modelled as constant-rate Poisson input for the whole window although
+      real F-cell firing decays to ~5 Hz within 3 s (Toda 2012); no measured rates on the tarsi for M cells (rate
+      borrowed from the 7,11-HD-responsive class) or Gr32a neurons (labellar rates used), and no onset rate for
+      either
+    replace: Measured spike trains of pheromone neurons during natural tapping
+    decisions:
+      C2b: >
+        Profiles, decided 2026-10-19 from the cues real flies carry (7,11-HD on females; 7-T and cVA on
+        males, Lacaille et al. 2007, Kurtovic et al. 2007; cVA deposited on females at mating, Keleman et al.
+        2012). Virgin female =
+        F cells. Mated female = F cells + cVA (foreleg M cells by contact + Or67d ORNs) + Gr32a neurons (
+        2026-11-22; DEC-038, ISS-023): Gr32a mutant males court mated females as highly as virgins, so Gr32a is
+        required to tell them apart (Miyamoto & Amrein 2008 Fig. 2c). Gr32a driven over
+        courtship.gr32a_rate_sweep_hz as for the male (DEC-041); a mated female likely carries less Gr32a ligand than a male
+        (not checked). Before: CAL-MATED-DA 0.466 vs virgin 0.462 (fail; DEC-037); after: 0.000 (pass, point 1;
+        P1 37.0 -> 32.1; results/c2/cva_fb/checks.md), below the fly's 6.4% (Zhang 2018 rows 46-47). Male = M cells + Gr32a
+        neurons (LgAG1) + Or67d ORNs.
+      C2c: >
+        Or67d female (decided 2026-11-05, review task 8, DEC-022) = F cells + Or67d ORNs, for the
+        calibration item CAL-OR67D-FEMALE (courted less than a virgin female). It copies Kurtovic et al. 2007
+        Fig. 4c: virgins carrying a moth pheromone that only the males' Or67d ORNs could detect (BmOR1 in place of
+        Or67d) were courted less, as much as cVA-treated virgins (Fig. 3), so "activation of the Or67d ORNs alone is
+        sufficient"; activating DA1 projection neurons also lowers courtship of females (Taisz et al. 2023, Fig. 1H).
+        A cVA-perfumed virgin is the mated-female profile here (C2b), so it would not isolate the smell route. Or67d
+        driven over courtship.cva_rate_sweep_hz (no bombykol-evoked rate published). Not covered: volatile cVA's
+        suppression of naive courtship was blocked by silencing Or65a, not Or67d, neurons (Ejima et al. 2007, Curr
+        Biol 17:599, Fig. 4A; checked online), and the model's cVA drives Or67d only (C1).
+      C2a: >
+        Drive and decision window 500 ms (2026-10-18; ledger courtship.tap_window_ms): Zhang et al. 2018 report
+        courtship "almost always within 500 ms of the tap" (Fig. 1B), and no published tap duration was found
+        (searched 2026-10-18). F-cell rate 60 Hz swept over Toda's +/- 1 SEM, 38-81 Hz (2026-10-19;
+        courtship.f_cell_rate_hz; relabelled from SD, Fig. 2G legend, 2026-11-23). M cells at the same 60 Hz,
+        38-81 Hz (courtship.m_cell_rate_hz; 2026-11-23, DEC-041), borrowed from Toda's 7,11-HD-responsive
+        ppk23 cells: the 7-T-responsive M cells are imaged only (Thistle et al. 2012; Kallman et al. 2015 and
+        Zhang 2018 report calcium too). Gr32a swept 3.75-14.75 Hz (courtship.gr32a_rate_sweep_hz;
+        2026-11-23, DEC-041): Lacaille et al. 2007 Fig. 3E L2 spikes per 2 s to 7-T at 10^-12 and 10^-8 M, read
+        from the plot; labellar, a 2 s mean of an adapting response, at doses below a male's, so likely a lower
+        bound. Until DEC-041 both shared a 10-200 Hz sweep (Shiu et al. 2024 Fig. 1 range, no pheromone source;
+        courtship.contact_rate_sweep_hz, removed). Or67d was swept
+        over that range too until DEC-035 (courtship.cva_rate_sweep_hz): van der Goes van Naters & Carlson 2007 Fig. 2A report the
+        native Or67d neuron above 200 impulses/s at 5 ng cVA and 0.12 impulses/s spontaneous (checked online; no
+        local copy), so the measured response reaches the top of the sweep.
+      C2d: >
+        Pre-tap period (2026-11-05; DEC-024; ledger courtship.pre_tap_ms): each tap starts with 500 ms of the
+        cues' neurons at their resting rates under the ambient background, then the cues at rest + cue rate for the
+        window (stimuli.tap.tap). M0a settles within 200 ms of rest (results/c2/background_check.md), so 500 ms is
+        2.5 times that and equal to the window; Churgin et al. 2025's antennal-lobe model paused 300 ms between odours.
+        A fly's tap follows about 30 s near the female (Zhang et al. 2018), too long to simulate per tap.
+      C2e: >
+        cVA drive and pre-tap cVA (2026-11-18; DEC-035). The top of courtship.cva_rate_sweep_hz was 200 Hz (an
+        unmeasured contact rate); it is now 52.5 Hz, the highest Or67d rate at which every cVA-fed DC1 cell (LH008m,
+        LH002m) fires <= 36 Hz and one fires >= 4 Hz, Kohl et al. 2013's range for responding male aSP-f (= DC1)
+        neurons (courtship.cva_dc1_*; results/c2/cva/dc1_sweep.md). Before: at 200 Hz the busiest DC1 cell fired
+        123 Hz; after: 28.6 Hz. Laughlin et al. 2008 independently measured ~50 spikes/s at 0.1 mm from a live male.
+        cVA-carrying cues also fire during the pre-tap at courtship.pre_tap_rate_hz (9 Hz above rest: the male 3 mm
+        away, Clowney et al. 2015 Fig. 6E; interpolated on Laughlin's two quoted points). The DC1 rate is in no
+        calibration or test item. Not fixed by the rate alone: cVA alone still sang via AL-AST1 -> pIP-e (100% at
+        52.5 Hz). After both changes (calibration_m2_cva, results/c2/cva/checks.md, post-test-set, sweep point 1;
+        before = C11b): male yes 0.995 -> 0.020 (P1 41.3 -> 14.8 spikes), mated female 1.000 -> 0.288, Or67d female
+        1.000 -> 0.705 (P1 66.0 -> 40.5, below the virgin's 48.7), virgin 0.051 and no cue 0.005 unchanged; so
+        CAL-OR67D-FEMALE, CAL-MATED, CAL-MALE and CAL-P1-THRESHOLD still fail (ISS-011).
+      C2f: >
+        cVA fit items (2026-11-18; DEC-035; ledger cva_fit): DA1 lPN / lvPN driven at 150 Hz in the window only
+        (no Chrimson rate published; 50 Hz sensitivity), 200 taps per cell, one-sided alpha 0.05, F4 by TOST within
+        0.10, F5 "little P1" = at most 25% of the virgin's P1 gain, scored only at a sweep point whose baseline yes
+        rate is 0.1-0.9, in the dopamine state refitted on the corrected model (dopamine.fitted_gain). Gain points for
+        DEC-034's fallback gains: bypass g 1-0 by 0.25, LC1 k 1-4.
+        Dopamine state refitted on the corrected model: g = 0.138 (point 1; point 0 flat ~2%, ends only).
+        Results (results/c2/cva/fit_items.md): F1, F2, F5 pass at point 1 (virgin yes 90/195 -> 12/199 with lPN,
+        5/199 with lvPN; P1 with a virgin 61.3 -> 43.8 spikes with DA1-PN drive); F3, F4 can't tell at every bypass g
+        (male baseline ~2%). g kept at 1 (2026-11-19); the bypass gain was later fitted on another item (C2g).
+      C2g: >
+        cVA bypass gain (2026-11-22; DEC-039, DEC-034; ledger cva_fit.bypass_gain): one type-level gain on the
+        excitatory AL-AST1 -> pIP-e, DC1 -> pIP-e and lvPN -> pC1x_c synapses, steps no study measures (Taisz et al.
+        2023: AL-AST1's behavioural role unexplored). Fitted on CAL-OR67D-FEMALE-DA (Kurtovic et al. 2007 Fig. 4c: a
+        virgin carrying a male smell is courted less), declared before the run, over cva_fit.g_points: the largest
+        passing g, 0.5. Fitted toward behaviour, not measured; the item is a fit target from then on. Fit
+        (results/c2/cva_fa/fit.md, dopamine state, point 1, virgin 0.462 at every g): Or67d female 0.933 (g 1),
+        0.683 (0.75), 0.276 (0.5), 0.186 (0.25 and 0), so below 0.25 the rest of its song does not run through these
+        synapses. F1-F5 unchanged at every g (C2f). After (results/c2/cva_fa/checks.md): CAL-OR67D-FEMALE-DA
+        0.933 -> 0.276 against 0.462 (pass; P1 51.4 -> 51.7, so the change is beside P1); virgin 0.462, male 0.005
+        and mated 0.005 (both still pass), no cue 0.005; wiring alone Or67d female 0.705 -> 0.025 (virgin 0.051).
+  "C3":
+    name: Yes/no courtship readout
+    covered: >
+      Song onset read from the male-specific song descending neurons pIP10 and pMP2 (Berg et al. 2026 Fig. 5D;
+      Steinfath et al. 2025), with wing premotor TN1a, dPR1, vPR9 (Berg 2026 Fig. 5F) as confirmation; P1 = the 44
+      male-specific pC1 types (Rubin et al. 2025) recorded as the internal stage
+    missing: >
+      The model has no wing, so "yes" is a neural readout, not a behaviour; males also court with abdominal vibration,
+      rarely together with song (Steinfath 2025), which this readout misses; the activity threshold that counts as
+      "yes" isn't published
+    replace: An embodied model with wing motor output
+    decisions:
+      C3a: >
+        Decided 2026-10-19. Primary rule (Shiu et al. 2024: an output neuron firing above 0 Hz = the
+        behaviour; basal firing is 0 Hz): "yes" = at least one pIP10 or pMP2 spike within courtship.tap_window_ms of
+        tap onset. Declared fallback, used only if the primary rule saturates (female and male profiles both near
+        100% yes on the calibration set): one spike-count threshold on pIP10+pMP2 calibrated so the naive
+        virgin-female profile gives 44.2% yes per tap (Zhang et al. 2018 Table S1, row 1). Amended 2026-10-25 by
+        DEC-012: the target is 4.4% (row 36, no dopamine signalling to P1), because the baseline has no dopamine;
+        44.2% belongs to the dopamine gain (C4a). Spike count rather than
+        rate follows McKellar et al. 2019. Analyses also use the continuous spike counts.
+      C3b: >
+        Decided 2026-11-05 (DEC-024), for every rung: initiation from silence (readout song_initiation).
+        A tap counts only if pIP10/pMP2 fired fewer than readout.yes_min_spikes in the pre-tap period (C2d); "yes"
+        is then C3a's rule over the window. A tap made while they already fire is "already singing", carries no
+        yes/no, and is reported; its share on the no-cue profile is set against the fly's, about 0: Zhang et al.
+        2018 saw no courtship not preceded by a tap in 2,147 males, and per-tap probabilities are those of a male
+        not yet courting; courtship without contact needs vision (Hindmarsh Sten et al. 2021), which the model lacks.
+        On M0a the model sings with no partner (about 1.8 song spikes per 100 ms; results/c2/background_check.md).
+  "C4":
+    name: Dopamine mating drive as a gain on mAL-to-P1 inhibition
+    covered: >
+      Dopamine via DopR2 "desensitizes P1 neurons to GABAergic inhibition from mAL" (Zhang et al. 2018, Fig. 3); the
+      DopR2 mutant (4.4% per tap) is rescued by pHCl knockdown in P1 (41.2%), so the effect is fully carried by
+      inhibition sensitivity (Table S1 rows 36, 38); dopamine alone doesn't excite P1 (Fig. S4)
+    missing: >
+      The model has no neuromodulation (scaffold B3), so the effect is a declared scaling of mAL-to-P1 synaptic weight;
+      the gain's value isn't measured and is set by calibration to Table S1 targets; Zhang's second effect (dopamine
+      sustains P1's recurrent excitation, Fig. 8) is out of scope (DEC-002: one mechanism)
+    replace: Explicit DopR2 signalling and receptor-specific (pHCl versus Rdl) inhibition
+    decisions:
+      C4a: >
+        One gain g on all mAL-to-P1 inhibitory synapses, swept 0-1. Calibration targets from Zhang 2018 Table S1:
+        g -> 0 (pHCl-RNAi in P1) 88.5%; naive 44.2%; full inhibition (DopR2 mutant 4.4%, 4.5 h satiated 6.5%).
+        Decided with the 2026-10-19 (dopamine.inhibition_gain).
+      C4b: >
+        The H4 targets as ledger values (2026-11-17, by ledger review; DEC-031): dopamine.fit_target_yes
+        0.442 (Table S1 row 1, WT) for DEC-016's fit, tried only if h4_sweep_m2 brackets it; dopamine.knockdown_yes
+        0.412 (row 38) for the ratio reported beside RES-DA-NO-INHIBITION. Checked in the Table S1 PDF; no other paper
+        in the library gives a per-tap rate. Neither changes a result; read by scripts/c2/decision_m2.py.
+  "C5":
+    name: Sign correction for the female-pheromone pathway (ladder rung M2)
+    covered: >
+      F cells are vGlut+ and excite courtship (Kallman et al. 2015, Figs. 1C-F); ppk25+ afferents activate vAB3, and
+      vAB3 excites P1 (Clowney et al. 2015, Figs. 2-3)
+    missing: >
+      The baseline sign rule makes glutamate inhibitory, so all 65 foreleg F cells and the 6 vAB3 neurons are
+      inhibitory (checked on the built tables; ISS-003); which glutamate receptors their targets use isn't
+      in the connectome
+    replace: Receptor-resolved signs for glutamatergic synapses
+    decisions:
+      C5a: >
+        Decided 2026-11-24 (DEC-044): a second condition, sign_excitatory:f_cells_fore+an09b017, reads vAB3 as
+        the whole AN09B017 type (population an09b017: subtypes a-g, 14 cells, all glutamatergic), the type Sturner et
+        al. 2025 and Rubin et al. 2026 match to vAB3, instead of MaleCNS's vAB3 synonym on e, f and g only (population
+        vab3, 6 cells). It flips 8 more cells (AN09B017a-d), which are M-cell-dominated and project heavily onto mAL.
+        The vab3 condition and every frozen file using it are unchanged; the new condition enters the final model only
+        if its check files meet DEC-041's bar (DEC-044 "Rule"). Result: the bar broke (dopamine-state virgin
+        0.241; CAL-FEMALE-NOCUE fails on the wiring alone, which no dopamine refit reaches), so C5a is a side result,
+        not in the final model (DEC-044 "Results").
+    status: >
+      Rung M2 of the ladder, the pre-committed final model (DEC-016, DEC-028): applied in every experiments/ladder/
+      *_m2 file as sign_excitatory:f_cells_fore+vab3, on top of the resting receptor rates and C11. Target: the
+      female-cue calibration items (CAL-FEMALE-NOCUE, CAL-FEMALE-SHUFFLED; experiments/ladder/split.yaml). Before
+      and after on the ladder: due when M1 and M2 calibration run. Earlier run on the wiring alone (2026-10-26,
+      experiments/calibration_c5.yaml, under the stop rule the ladder replaced): before, virgin-female cues gave 0
+      P1 spikes and 0/400 song; after, P1 excited (3.2 and 45.5 spikes per tap at the low and high F-cell rates)
+      but song still 0/400 (results/c2/calibration/score.md)
+  "C6":
+    name: Synaptic weight recalibrated on MaleCNS
+    covered: >
+      Shiu et al. 2024's calibrated W_syn (0.275 mV on FlyWire) carried over to MaleCNS by the FlyWire/MaleCNS
+      synapse-count ratio on type-matched edges (decision C6c); Shiu's MN9 check (100 Hz sugar-GRN drive gives
+      ~80% of maximal MN9 firing, characterisation.mn9_calibration_fraction) is run at the result and reported
+    missing: >
+      Shiu calibrated on FlyWire (female); MaleCNS has more synapses per connection (Berg et al. 2026 scale male edge
+      weights by 0.79 to compare datasets); no published calibration on MaleCNS
+    replace: Physiological synaptic efficacies
+    decisions:
+      C6a: >
+        Re-run Shiu's calibration on MaleCNS (2026-10-19); Berg's 0.79 is noted as an alternative, not used.
+        Value in malecns_calibration.w_syn_malecns once measured; until then the engines use lif.w_syn.
+      C6b: >
+        Proposed 2026-10-21 (Phase 1 review; awaiting review): the weight_scale condition scales the recurrent edge
+        weights only, and the engines' Poisson input weight stays lif.w_syn x stimulation.f_poi. Shiu's procedure
+        scales both. The calibration of w_syn_malecns runs through this same condition, so the MN9 target is met on
+        the route actually used. Alternative: also scale the input weight, which needs a new engine argument.
+      C6c: >
+        Decided 2026-10-23 (DEC-007; supersedes C6a and settles C6b): W_syn_malecns = 0.275 x 0.579 = 0.159 mV, the
+        synapse-count ratio of Shiu's own FlyWire table to MaleCNS over type-matched isomorphic edges (Berg et al.
+        2026's edge selection), corroborated by Scheffer 2025 (0.543). C6b is moot because every input spike fires
+        its neuron from rest while W_syn > 0.028 mV; strong inhibition onto a driven neuron breaks this (ISS-016),
+        but the MN9 check's sugar neurons fire within a few percent of their requested rate at both weights (review
+        2026-11-03). Ledger value set by review at the start of Phase 2. Results before and after are reported with Shiu's MN9 check. Computed by scripts/c2/synapse_ratio.py (results/c2/synapse_ratio.md; ISS-008 closed).
+      C6d: >
+        Decided 2026-10-25 (DEC-011, ledger review): the weight belongs to the baseline. Both engines read
+        malecns_calibration.w_syn_malecns = 0.159 mV for recurrent synapses and the Poisson input (one W_syn, as in
+        Shiu's model.py); the weight_scale condition takes an explicit weight, rescaled from the baseline's, for
+        DEC-007's comparison run at 0.275 mV.
+      C6e: >
+        Decided 2026-10-25 (ledger reviews for the MN9 check, scripts/c2/mn9_check.py): sugar rates are Shiu's own
+        grid, 10-200 Hz in 10 Hz steps (characterisation.mn9_rates_hz; Shiu et al. 2024 Supplementary Table 1A), and
+        "maximal MN9 firing", which Shiu leaves undefined, is the highest mean MN9 rate on that grid; on Shiu's own
+        published curve this gives 0.79 (ipsilateral) and 0.70 (contralateral) at 100 Hz. Drive: population
+        shiu_sugar (the MaleCNS types of Shiu's 21 GRNs) on one side. Readout: the contralateral MN9, which in
+        MaleCNS means right GRNs and MN9_L, because MN9_R is barely reconstructed (ISS-009); the pre-stated left-side
+        design is reported beside it.
+        Result (results/c2/mn9_check.md, primary design, shiu_sugar): at 0.159 mV MN9 fires 60.3 Hz at 100 Hz sugar and
+        100.2 Hz at 200 Hz (Shiu's FlyWire model: 65.7 and 93.2), fraction 0.60 (Shiu 0.70), no ignited trial, 654
+        active neurons at 100 Hz (Shiu 410); at 0.275 mV MN9 fires 107.3 and 138.7 Hz, fraction 0.77, 10 of 30 trials
+        ignite and about 17,700 neurons are active. Neither weight gives the nominal 0.8; the weight is not tuned. Ignition: whole-network mean above 1 Hz
+        (characterisation.ignition_mean_rate_hz; Huang et al. 2019, borrowed from a different model type), with every
+        trial's spike total saved. Results before and after (0.275 and 0.159 mV) in results/c2/mn9_check.md.
+  "C7":
+    name: The dating-app presentation
+    covered: >
+      Profiles = the cue combinations of C1-C2; "swipe right" = the C3 readout crossing its pre-registered threshold;
+      "dateability" = the per-profile probability of yes over seeds, with n and a 95% interval; a custom fly = a
+      combination of the ledger's documented knob values (cue rates, dopamine gain, octopamine loss, GABA gain,
+      lesions, vision scenes)
+    missing: >
+      Presentation only; swipe and dateability are labels for computed quantities, not fly behaviours. The female's
+      side is her cue profile only (no female brain); her "profile" text is a joke label for those cues
+    replace: Nothing; the paper uses "song onset" and "courtship initiation"
+    status: >
+      The browser computes nothing; a local server runs the model live under declared conditions and logs each run
+      (DEC-047, DLV-APP-02); rates come from saved runs or a logged live batch with its n (DEC-001 rule 5)
+  "C8":
+    name: Odorant to ORN drive (the nose)
+    covered: >
+      Each glomerulus's ORNs fire at their receptor's spontaneous rate plus the odour-evoked change, both measured by
+      Hallem & Carlson 2006 (Cell 125:143), floored at zero; no gain parameter
+    missing: >
+      Co-expression: a glomerulus fed by several receptors (Or33b with Or85a in DM5, with Or47a in DM3; DoOR) gets the
+      spontaneous rate of its own receptor plus the sum of all its receptors' evoked changes. Glomeruli without a
+      Hallem receptor are not driven, following the zero-baseline convention of [1]; Hallem has no cVA, so courtship
+      cues use C1 instead
+    replace: Measured responses for every receptor, including Or67d to cVA, at the concentrations used
+    status: >
+      Built (src/flytrap/stimuli/nose.py); not used by the courtship cues. Ambient background (C8a) built
+      (src/flytrap/stimuli/ambient.py, 2026-11-05): 40 glomeruli driven, 13 (552 ORNs) undriven; results before and
+      after in results/c2/background_check.md (M0a) and the rung calibration runs
+    decisions:
+      C8a: >
+        Decided 2026-11-04 (ledger review for STIM-AMBIENT-01, DEC-016), choosing the fewest assumptions.
+        Resting rate of each glomerulus's ORNs: first a wild-type recording of the native neuron
+        (ambient.wildtype_rest_hz: de Bruyne et al. 2001 Fig. 3 and 1999 Fig. 6, Yao et al. 2005 Fig. 3, Ronderos et
+        al. 2014, each neuron class placed by Benton et al. 2025's map; DA1 = ambient.da1_rate_hz, 1 Hz, swept 1-3 after
+        Gomez-Diaz et al. 2013), else Hallem 2006's rate, which is the receptor in the empty ab3A neuron (Hallem et al.
+        2004 Fig. 4A found the two similar for four receptors; where both exist they differ by up to 13 Hz, DM5 1 vs 14).
+        Glomeruli with neither stay undriven, as this scaffold already does for odours: 13 glomeruli, 552 of 2,635 ORNs
+        (D, DC4, DP1m, VA3, VC5, VL1, VL2a, VL2p, VM1, VM4, VM6l/m/v; the sacculus ones cannot be recorded). Not used, as
+        assumptions: a fill rate (Churgin et al. 2025's 10 Hz), an average of disagreeing empty-neuron studies (VA3), a
+        rate by subtracting mutant from wild-type sensillum activity (VL2a), and Yao's unnamed ac1/ac2 classes for VC5, VL1, VL2p,
+        VM1. DC3's 3.3 Hz is read off Ronderos 2014 Fig. 3E; VM5d's ab3B rate is applied to its ab11B neurons too (same
+        receptor); VA7m rests on Benton 2025's inference that the ab6B (Or46aB) neurons innervate it; Yao's ac3 A
+        rate is applied to both DL2d (ac3I) and DL2v (ac3II), subtypes found after his recordings. A cue's rate is added to the resting rate of the same neurons (ambient.cue_combination), as the
+        pheromone studies report responses above rest (Gomez-Diaz 2013) and the nose adds Hallem's evoked change.
+  "C9":
+    name: Lesions copy loss-of-function studies by silencing a cell group's output
+    covered: >
+      Method: Shiu et al. 2024's silencing, "eliminating all output of that neuron", with a phenotype at output 80% or
+      lower of unsilenced (evidence_table.md B1, B2). Or67d (ORN_DA1): Kurtovic et al. 2007 Fig. 2a-b, mutant males
+      court males about threefold more and virgin females as much as controls (test set, T2). Gr32a (LgAG1): Miyamoto &
+      Amrein 2008 Figs. 2a-c, 3a, mutant and DTI-ablated males court males and mated females more and virgin females
+      as much (test set, T3, T4). P1: von Philipsborn et al. 2011 Fig. 2C-D, TNT silencing of NP2361 fru brain
+      neurons makes males paired with virgin females sing less often (p < 0.0001) and copulate less. mAL: Kallman et al. 2015 Fig. 5D (silencing gives male-male chaining) and Zhang et
+      al. 2018 Table S1 rows 19-20 (Kir2.1 in mAL raises per-tap initiation: 48.3% induced at 30 C versus 32.1% for
+      the same genotype uninduced at 25 C)
+    missing: >
+      A mutation or ablation also removes the cells' input and may change development; silencing their output is
+      Shiu's approximation of it. The P1 source silences seven NP2361 fru classes, of which P1 is the one that
+      triggers song (its Fig. 2E), so the lesion copies a broader manipulation
+    replace: Lesions that copy each study's own manipulation (mutation, Kir2.1, TNT, DTI)
+    status: >
+      Registered as lesion:<population> (src/flytrap/conditions/library.py); not yet run. Before and after results
+      are added here when H0 (Or67d, Gr32a) and H2 (all four) run. The 80% cutoff is lesions.phenotype_fraction in
+      params.yaml, reported for RES-P1-LESION on the song neurons' spike count (scripts/c2/score_ladder.py)
+    decisions:
+      C9b: >
+        Decided 2026-11-24 (DEC-045, with the final-run plan): lesion:antenna copies Clowney et al. 2015
+        Fig. 5D-F (antennaectomy or antennal-nerve severing in tethered males: P1's response to mated females rises,
+        to virgin females stays similar) by silencing population antenna, every central-brain sensory neuron that
+        enters through the antennal nerve (3,315 MaleCNS cells: olfactory, Johnston's organ, hygro- and
+        thermosensory; the 204 Or67d ORNs among them; the palp ORNs, which enter by the maxillary-labial nerve, are
+        kept). Silencing also removes those ORNs' ambient background (C8a), as the surgery does. Post hoc check
+        (DEC-032), read on P1 spikes per tap by scripts/c2/cva_checks.py --antenna; results in DEC-045 "Results"
+  "C10":
+    name: P1 activation positive control
+    covered: >
+      Driving P1 directly (characterise, with the citation as the reason) makes solitary males sing: thermogenetic
+      activation of P1-containing NP2361 fru neurons gives song graded with temperature (von Philipsborn et al. 2011,
+      Fig. 2B); P1a photostimulation at 1-50 Hz gives wing extension only at 30 Hz and above, rising to 50 Hz, while
+      calcium responses rise linearly over 10-50 Hz (Hoopfer et al. 2015, Fig. 3); P1 acts as a graded gain on
+      courtship (Hindmarsh Sten et al. 2021)
+    missing: >
+      No male P1 firing rate has been published (searched 2026-10-25; studies image calcium); Hoopfer's values are
+      light-pulse frequencies, used here as a proxy for P1 firing rate, which in the model equals the drive rate
+    replace: Recorded P1 spike rates during evoked song
+    decisions:
+      C10a: >
+        Decided 2026-10-25 (ledger review): drive all P1 neurons at courtship.p1_activation_sweep_hz, 10-50 Hz,
+        read at both ends; the fly prediction is graded (little song at 10 Hz, robust song at 50 Hz).
+      C10b: >
+        Decided 2026-10-26 (ledger review): also run Hoopfer's frequencies within 10-50 Hz
+        (courtship.p1_titration_hz; Fig. 3A-D used 1, 3, 5, 10, 20, 30, 40, 50 Hz) as a curve of song yes rate and
+        song spikes against drive rate, set beside Hoopfer's threshold (wing extension from 30 Hz). Reported, not
+        scored; it triggers no modification. 1-5 Hz are left out: Hoopfer saw no significant P1 calcium response
+        there, so the frequency-as-rate proxy has no support.
+      C10c: >
+        Decided 2026-11-24 (DEC-043): drive only the P1a types (population p1a: pC1_4a, pC1_4b, pC1_12b, 12
+        MaleCNS cells), the group Rubin et al. 2026 identify in Hoopfer et al. 2015's split line, as profile
+        p1a_activation at the same rates; p1_activation (all 148 pC1 cells) stays as the record. CAL-P1-GRADED and
+        CAL-P1-THRESHOLD are scored on p1a_activation by their own rules (scripts/c2/cva_checks.py --p1a).
+    status: >
+      Run on the wiring alone (results/c2/p1_curve.md, commit 8c5aae6): song on 200/200 taps at every rate from 10 to
+      50 Hz, song spikes graded 24.5 -> 79.8 per tap; the fly shows little wing extension at 10-20 Hz light-pulse
+      frequency (Hoopfer 2015), a calibration-defined drive rather than a measured P1 firing rate, so the two are not
+      directly comparable. After C10c (DEC-043 "Results", results/c2/p1a/checks.md): driving P1a alone gives yes
+      0.035 at 10 Hz and 0.874 at 50 Hz in the fitted dopamine state (0.035 / 0.879 on the wiring alone), so
+      CAL-P1-GRADED and CAL-P1-THRESHOLD both pass; before, all pC1 sang on every tap at both rates
+
+  "C11":
+    name: Antennal-lobe electrical synapses (ladder rung M1)
+    covered: >
+      Excitatory local neurons (eLNs) excite projection neurons (PNs) mainly through gap junctions:
+      eLN-to-PN transmission is untouched by Cd2+ and mecamylamine and abolished by the shakB2 gap-junction mutant, so
+      "eLNs do not release acetylcholine onto PNs" (Yaksi & Wilson 2010, Figs. 4, S1); it is "predominately mediated by
+      gap junctions" (Huang et al. 2010, Fig. 3 and Discussion). Each eLN is coupled to "most or all PNs" (Yaksi 2010); eLNs are
+      coupled to each other (Huang 2010, Fig. 4); sister PNs are reciprocally coupled by mixed electrical-chemical
+      synapses (Kazama & Wilson 2009; Yaksi 2010, Fig. 6). The connectome records chemical synapses only.
+    missing: >
+      Gap junctions are invisible in EM, so which pairs couple and how strongly is inferred. The measured coefficients
+      are somatic and, per Yaksi, underestimate coupling at the junction; Yaksi's depolarising steps made the eLN
+      fire (Fig. 4B), so the top of the eLN-PN sweep folds spike-borne transmission into a linear junction; junctions rectify (depolarisation passes
+      better, eLN-to-PN stronger than PN-to-eLN), which a linear junction cannot express; coupling strength differs by
+      glomerulus (Yaksi: DM1 weaker than VC1/VC2) and by pair (Huang), while the model uses one strength per class
+      (MaleCNS synapse counts do not track it: DM1 has the most eLN synapses per PN); spike-borne transmission
+      (Huang's spike-triggered averages, ~0.1-0.7 mV per eLN spike, not separable from shared input) is not modelled;
+      eLN-to-PN transmission has a cholinergic part that M1 removes: alpha-bungarotoxin cut eLN-evoked PN EPSPs to
+      about 60% (Huang Fig. 3A, n = 7; mecamylamine had no effect) and slightly reduced coupling in some of Yaksi's
+      experiments (Fig. S1);
+      eLN identity for the coupling is set by experimental transmitter labels (47), though 116 more local neurons are
+      cholinergic by MaleCNS prediction (C11b removes their chemical synapses onto uniglomerular PNs but couples
+      none of them); chemical synapses from cholinergic local neurons onto multiglomerular and thermo/hygrosensory
+      PNs, which no study recorded, stay; eLN-to-eLN chemical synapses stay although Huang's
+      near-equal depolarising and hyperpolarising eLN-eLN coupling (0.027, 0.025) hints their chemical part is small
+      (no blocker test); sister PN-PN coupling values come from DA1 (Yaksi Fig. 6C, 4 pairs; Kazama & Wilson 2009
+      also found it in DM6) and are applied to every glomerulus, and the depolarising value includes the Cd2+-sensitive chemical part (Kazama & Wilson 2009),
+      which the kept chemical PN-PN synapses also carry, so the top of the PN-PN sweep counts it twice; with symmetric
+      junctions and each eLN coupled to about 314 partners, the solved network gives PN-to-eLN coupling of 0.0009
+      against a measured 0.0035-0.010 (Yaksi Fig. 4F, n = 39; Huang Fig. 3D), and the coupling shunts eLNs (total gap
+      conductance about 1.8 times the leak, 3.7 at the top of the sweep); eLN-iLN electrical coupling is left out (eLN-to-iLN is
+      largely cholinergic with a small electrical part, iLN-to-eLN weak and only in some pairs; Yaksi Fig. 5);
+      a lesioned coupled cell keeps its gap junctions, since silencing removes chemical output only (as tetanus toxin
+      would; no current lesion targets a coupled cell); a cell's gap input is dropped during its refractory period, as
+      all its input is (Brian2's "unless refractory"), and the LIF spike carries no spikelet
+    replace: Measured gap-junction locations and conductances, with rectification and spike transmission
+    decisions:
+      C11a: >
+        Decided 2026-11-04/05 (ledger review for ENG-GAP-01, DEC-016 M1), choosing the fewest assumptions.
+        eLNs: the 47 antennal-lobe local neurons MaleCNS labels cholinergic by experimental ground truth (lLN1_bc,
+        lLN2T_a/b/c, lLN2X05; Berg et al. 2026), all broad (each reaches 239-273 of the 273 olfactory uniglomerular PNs, 30 reach all), near
+        Tsai et al. 2018's ~1:5.4 excitatory share (~66 of 420). Couplings: eLN-PN, eLN-eLN and sister PN-PN, each a
+        symmetric ohmic gap junction. Uniglomerular PNs: the 273 MaleCNS PNs (51 glomeruli) whose type names one olfactory glomerulus
+        (<glomerulus>_<lineage>PN, glomerulus with ORNs; VM6 = ORN_VM6l/m/v; thermo/hygrosensory VP2/VP4 PNs
+        excluded, as both studies recorded olfactory PNs). Pairs (gap_junctions.pair_rule): an eLN that makes or receives any synapse with
+        a glomerulus's receptor neurons or uniglomerular PNs is coupled to every uniglomerular PN of that glomerulus;
+        eLN pairs sharing a glomerulus are coupled (every pair does); uniglomerular PNs of the same glomerulus are coupled (12,592 +
+        1,081 + 859 pairs). Strength: one conductance per class, solved in the full coupled network (feasible at both sweep ends;
+        checked 2026-11-05: g/g_leak 0.0011, 0.032, 0.008 at the passive values) so the model's mean
+        pair coupling coefficient under Yaksi's protocol (steady-state response to a current step) equals the
+        passive (hyperpolarising) measurement: eLN-PN 0.0022 (Yaksi Fig. 4C, n = 37), eLN-eLN 0.025 (Huang Fig. 4D),
+        PN-PN 0.0076 (Yaksi Fig. 6C), each swept up to its depolarising value (0.0088, 0.027, 0.018); values read off
+        the figures. Chemical synapses removed: only those the evidence covers, from the 47 eLNs onto uniglomerular
+        PNs (96,215 synapses, 5,694 pairs); eLN-to-eLN chemical synapses stay (no study blocked them; rule 2), as do
+        PN-to-eLN, PN-PN and eLN-to-iLN (chemical components shown).
+      C11b: >
+        Ledger review with the 2026-11-17 (DEC-033, under DEC-032; gap_junctions.chemical_removed): the chemical
+        removal covers every ALLN whose transmitter is acetylcholine (ground truth, else MaleCNS consensus, else the
+        per-neuron vote, as B1 reads it; 163 neurons, 47 + 90 + 26). Yaksi & Wilson 2010 found no chemical eLN-to-PN
+        excitation, and a cell whose cholinergic label is wrong shouldn't excite PNs either. The coupling stays on
+        C11a's 47: Tsai et al. 2018's about 1 in 6.4 excitatory share (about 66 of 420) says many predicted cells
+        are not eLNs. Before (C11a, M2): uniglomerular PNs rest at 17.3 Hz, no ignition
+        (results/c2/background_check_m2_eln47.md); after (background_check_m2_eln47_chem163.md): 1.9 Hz (Turner et al. 2008:
+        4.6 +/- 4.2), no-cue song about 0.01 spikes per 100 ms (before 0.05), no ignition.
+    status: Decided 2026-11-05, built 2026-11-09 (condition gap_junctions:antennal_lobe; solved k 0.001085 / 0.032441 / 0.007995 at the passive targets); M1 and M2 ran 2026-11-16 (frozen ladder). C11b decided and built 2026-11-17
+
+  "C12":
+    name: Octopamine loss as silencing the octopaminergic neurons
+    covered: Certel et al. 2007 (PDF held, numbers checked 2026-11-16; octopamine-null males' wing extension towards males about 16% of courtship time against about 3% in controls, singing to females unchanged; the hypomorph 30% towards males, less to females); MaleCNS consensus transmitter labels the 101 cells
+    missing: Octopamine is a modulator, but the model gives these neurons fast synapses (B1), so silencing removes those and no modulation; 49 of the cells are VNC efferents; Certel's flies lack the enzyme, not the neurons, and tyramine was not measured; the target can show only on a rung whose intact male-cue yes rate is below ceiling (ISS-011)
+    replace: A modulatory octopamine mechanism with cell-level measurements
+    decisions:
+      C12a: >
+        Decided 2026-11-07 (DEC-025). Silence every neuron with consensus transmitter octopamine, using
+        the lesion rule of C9.
+      C12b: >
+        Built 2026-11-09 as lesion:octopamine (101 neurons). Expected before any run, from the wiring: the 101
+        neurons' signs come from their votes (79 excitatory, 22 inhibitory); they give P1 1,071 of its 222,063 input
+        synapses, all excitatory, and the song neurons 26 of 38,284. So the copy can only remove excitation from P1,
+        the opposite of Certel's direction, and P1 is silent on M0 and M1; a small or null effect is the wiring's
+        prediction, stated before the runs.
+    status: Decided 2026-11-07, built 2026-11-09
+
+  "C13":
+    name: Ethanol-like state as one gain on GABAergic output
+    covered: Lee et al. 2008 give the behaviour to compare with (Fig. 6A, read off the plot, both groups on ethanol, naive against chronic males - towards males 0.3% to 4.3% and 0.6% to 10.7%, towards females 2.6% to 31% and 5.6% to 31% - about the same log-odds rise for both sexes in the first assay; Fig. 2A, intermale courtship 0% on the first exposure to about 36% by the sixth); Dzitoyeva et al. 2003 implicate GABA-B in ethanol's motor impairment
+    missing: No study found records ethanol acting on P1, or on a fly GABA receptor during courtship, so no cell type, direction or size; Lee's courtship needs dopamine-neuron output on every exposure (Fig. 5), a route the GABA gain does not copy; repeated exposure and the build-up it causes; the visual cue Lee's males needed; GABA-B is slow and the model's GABA is fast-only; attention, which alcohol myopia concerns
+    replace: A documented cell-level account of ethanol's action on the courtship circuit
+    decisions:
+      C13a: >
+        Decided 2026-11-07 (DEC-025, DEC-026). Exploratory: one gain on all GABAergic output, swept above
+        and below 1 by ledger review, standing for the end state of repeated exposure. Run on all 15 cue combinations
+        to compare disinhibition with alcohol myopia. Reported descriptively, never scored as validation and never
+        called intoxication.
+      C13b: >
+        Ledger review 2026-11-09 (recommended option chosen; ethanol.gaba_gain_points). Gains 0.625, 0.8,
+        1.0, 1.25 and 1.6, log-spaced: the top is the one measured size found, ethanol at 44 mM raising GABA-A currents
+        to 161% of control in rat central amygdala (Roberto et al. 2003), and the bottom its mirror, because the
+        direction is unknown. A mammalian number on a fast receptor stands in for an unknown fly effect. Rejected: 0-2
+        (no anchor, the low end likely ignites), the two ends only (no shape to compare with myopia's pattern).
+      C13c: >
+        Built 2026-11-09 as transmitter_gain:gaba. GABAergic = inhibitory neurons whose transmitter is GABA by MaleCNS
+        consensus, or by the per-neuron vote where the consensus is unclear or missing (22,344 neurons, 54% of the
+        model's inhibitory synapses; glutamate and histamine untouched). An octopaminergic neuron whose vote is GABA
+        is not included. The two DPM neurons are excluded, since MaleCNS labels them dopaminergic (ISS-020). The gain
+        must be one of ethanol.gaba_gain_points.
+    status: Decided 2026-11-07 (gain points 2026-11-09), built 2026-11-09
+
+  "C14":
+    name: The eye as a pretrained graded model of the motion pathways, run offline
+    covered: Lappalainen et al. 2024 (flyvis; 65 cell types from photoreceptors to T4/T5 on 721 columns about 5.8 degrees apart, wiring from FIB-25 and FIB-19, parameters fitted to optic flow, validated on known response properties); eye-map orientation checked four ways (T4/T5 input offsets in flyvis and MaleCNS, flyvis's own direction tuning, Zhao et al. 2025, Dombrovski et al. 2023's LC4 gradients)
+    missing: flyvis is greyscale (no UV or colour), one eye of 721 columns against MaleCNS's ~880 per side, female-agnostic wiring from other volumes, trained on a task not on the fly's responses to small targets; no small-dot validation in the paper; activity in arbitrary units; models in its ensemble differ (model 001's T5 cells were not direction-selective to edges)
+    replace: An eye model fitted on MaleCNS's own optic lobes and on recorded responses to fly-sized targets
+    decisions:
+      C14a: >
+        Decided 2026-11-08 (DEC-027). Pretrained flyvis, its ten best models, both eyes (the left eye's
+        image mirrored; MaleCNS's left-eye columns are already mirrored), run offline in scripts/vision/ and saved
+        with a manifest. Which models enter, and how they are combined, follow a rule fixed by ledger review before
+        any run.
+      C14b: >
+        Ledger review 2026-11-08 (research each, else the recommended option; vision.*). Frames of 5 ms
+        (Lappalainen's flash and edge protocols). Models: the 10 best by task error, each passing Lappalainen's DSI
+        test on T4 and T5 (a type counts as direction-selective above 99% of symmetric-type DSIs, flyvis's own
+        direction_selectivity_index), averaged after normalisation; Lappalainen average within clusters of similar
+        tuning, so model 000 alone is the stated sensitivity check. The dot: 28 degrees (Hindmarsh Sten et al. 2021;
+        Brand et al. 2025; LC10a prefers 15-30 degree targets, Schretter et al. 2025), 75 degrees/s (Hindmarsh Sten;
+        Schretter), starting at the midline and moving back on the right side (progressive for the right eye, the
+        direction males turn to), at eye level (no study states the height; declared). Contrast: a dot of 0 on a 0.5
+        background, flyvis's own regime (its edge stimuli are 0 and 1 on 0.5, and it settles on 500 ms of grey); the
+        Weber contrast is -100%, the same as Hindmarsh Sten's dark dot on a light screen. The research changed this
+        from the first recommendation (0 on 1).
+      C14c: >
+        Decided 2026-11-26 (DEC-046). Rendering: flyvis's own BoxEye on a greyscale image in the eye's
+        frame (image +x anterior, up dorsal), 5.8 degrees per column (vision.column_spacing_deg), the frontmost
+        columns at -7.5 degrees azimuth (vision.frontal_edge_azimuth_deg; Hindmarsh Sten et al. 2021's 15-degree
+        overlap, Zhao et al. 2025), eye level at the patch centre row. The loom positive control copies Ache et al.
+        2019 (vision.loom).
+      C14d: >
+        Decided 2026-11-26 (DEC-046: "read paper and if no better options choose your recommended").
+        Model rule changed to model 000 alone (vision.model_rule = best_model_only). The DSI check on models 000-009
+        (flyvis's moving-edge DSI) used Lappalainen et al. 2024's null, the types with symmetric inputs: its 99%
+        quantile here is 0.369 (theirs 0.357). No model has all eight T4 (ON) and T5 (OFF) types above it, so
+        dsi_pass_then_average selects none. Model 000 has the most (7 of 8; T4d 0.14 below) and the best task
+        error; NeuroMechFly v2 used it alone. Lappalainen et al.'s own averaging, within per-type clusters of tuning,
+        was not feasible in the time left. Stated limits: one model, and its T4d is not direction-selective; LC10a's
+        flyvis inputs (Tm5Y, Tm5a, Tm3) are not direction-selective types. data/vision/dsi.json.
+    status: Decided 2026-11-08, built and run 2026-11-26 (DEC-046 Results)
+
+  "C15":
+    name: The hand-off from graded eye-model activity to Poisson rates on MaleCNS optic-lobe cells
+    covered: Column labels for 15 columnar types in MaleCNS (assignedOlHex1/2) and synapse-weighted placement of the rest; the flyvis-to-MaleCNS grid map fitted from T4/T5 wiring; Lappalainen et al. 2024's per-type RMS normalisation of arbitrary units; NeuroMechFly v2's empty-scene baseline per cell (Wang-Chen et al. 2024); Liew et al. 2026 drive a whole-brain LIF model's lamina with Poisson rates up to 200 Hz
+    missing: No measured rate exists, because lobula outputs don't spike (Mu et al. 2012), so the gain is a sweep; MaleCNS recurrence among the driven cells repeats what flyvis already computed; LC10a's inputs from types flyvis doesn't model (LC9, LC10c, TmY21, Li22, central AOTU neurons) get only what the spiking network passes on; MaleCNS columns outside flyvis's patch get no drive
+    replace: Measured spike or voltage responses of the driven types to the same scene, or a joint model in which the optic lobe is MaleCNS's own
+    decisions:
+      C15a: >
+        Decided 2026-11-08 (DEC-027). Each frame, every cell of a flyvis output type in a mapped column
+        fires at gain x relu(normalised activity - normalised empty-scene activity); the empty scene therefore adds
+        nothing, and resting drive comes from the ambient background (DEC-024). Optic-lobe cells are not sensory, so
+        the drive goes through the declared route citing Lappalainen et al. 2024. The gain is one declared sweep,
+        fitted on DEC-027's calibration items only. Values (gain range, frame length, normalisation set, patch
+        centre) await ledger review.
+      C15b: >
+        Ledger review 2026-11-08 (research each, else the recommended option; vision.*). Gain: no conversion
+        recipe found beyond rectify, scale and Poisson (Liew et al. 2026, 200 Hz ceiling unsourced), so g is swept
+        10-200 Hz per normalised unit, the range of the study's other unsourced drives (Shiu et al. 2024), value set
+        only by calibration. Normalisation: Lappalainen's per-type RMS over about 30 minutes of Sintel, shipped
+        precomputed with flyvis for this ensemble (responses_norm.h5, checked against checkpoint hashes), so no
+        download. Baseline: relu of normalised activity minus its empty-scene value; a z-score would divide by the
+        near-zero spread of a noise-free model. Patch centred on the MaleCNS eye (hex (19,19) left, (19,20) right;
+        714 and 716 of about 880 columns, 92% of LC10a's flyvis-type input). Empty scene in the pre-tap period, the
+        dot in the 500 ms window (0 to 37.5 degrees). Wiring note for TEST-VIS-GAIN: MaleCNS has P1 -> SMP054
+        (GABAergic) -> TuTuA_2 (glutamatergic, 18,097 synapses onto LC10a, 7% of its input), the disinhibition route
+        Schretter et al. 2025 describe, so the wiring alone has a documented path for arousal to raise LC10a.
+      C15c: >
+        Decided 2026-11-26 (DEC-046). The gain is fitted on vision.gain_points (10, 25, 50, 100, 200):
+        the largest value at which CAL-VIS-LC10A and CAL-VIS-INDIFFERENT both pass in the fitted dopamine state,
+        else the smallest at which CAL-VIS-LC10A passes, with the failure reported; fixed before the calibration
+        run. Cells are placed by assignedOlHex1/2 where labelled, else by the synapse-weighted hex of labelled
+        partners; one declared drive carries every driven cell, each at its own rate, changed every 5 ms frame.
+      C15d: >
+        Decided 2026-11-27 (DEC-048; post-test-set, DEC-032). The patch is re-centred forward per eye
+        (vision.patch_centre_hex_frontal) so the frontmost MaleCNS columns lie inside flyvis's patch, and the
+        scenes rendered on it carry a _front suffix (DEC-046's stay as they were). The gain gets an upper bound:
+        CAL-VIS-LPLC2-QUIET, right LPLC2's excess spikes under a single dark 10 deg bar at 20 deg/s (Klapoetke et
+        al. 2017 Fig. 2f condition ii) at most vision.lplc2_quiet_fraction of its excess under the loom at the same
+        gain, not testable (and passing) where the loom doesn't raise LPLC2. The refit (vision.gain_hz_front) is
+        the largest grid value where CAL-VIS-LC10A, CAL-VIS-INDIFFERENT and CAL-VIS-LPLC2-QUIET pass, else the
+        smallest where CAL-VIS-LC10A passes, with the failures reported. The fraction compares calcium in the paper
+        with spikes in the model, an assumption the sweep (5-20%) covers.
+    status: Decided 2026-11-08, built and run 2026-11-26 (DEC-046 Results); C15d decided 2026-11-27 (DEC-048)
+
+  "C16":
+    name: A state's effect on the decision read as signal-detection sensitivity, criterion and cue weights
+    covered: Signal detection theory separates sensitivity from bias (Green and Swets 1966, via Bechtel et al. 1998, a course reading); the log-linear correction for rates of 0 or 1 is the less biased of the two common rules (Hautus 1995); documented state effects on courtship in the same units (Certel et al. 2007, 0.88 z; Lee et al. 2008, 1.03-1.46 z)
+    missing: The model's taps are repeats of one brain, so sensitivity has no between-fly variance; equal-variance Gaussian evidence is assumed, not tested; the choice of scale can change whether a shift looks uniform (Lee Fig. 6A, 2.70 against 2.84 logits but 1.03 against 1.46 z); saturated cells (0 or 200 of 200) cap d' near 5.6 and show no change; Hautus 1995 is paywalled
+    replace: A model of the decision fitted to taps, with variance across individual simulated flies
+    decisions:
+      C16a: >
+        Decided 2026-11-09 (analysis.*). Probit (z) units throughout, the cue-weight fit for H1 included;
+        log-linear correction in every cell (+0.5 per yes count, +1 per total); a change in sensitivity or criterion
+        counts only if at least 0.5 z, about half the smallest documented state effect, and the same margin is the
+        equivalence bound for claiming that a state leaves one of them unchanged. At 200 taps that bound can be shown
+        at moderate rates (90% half-width 0.31-0.42) but not near 10% hits and 2% false alarms (0.55), where the
+        report says the data can't tell. Rejected: 1/(2N) on the extremes (more biased), raw rate differences (lose
+        the willingness and discrimination split), logits (no course anchor), 0.25 z (equivalence almost never
+        provable), no margin ("willingness only" never claimable).
+      C16b: >
+        Built 2026-11-09 as analysis.decision: a change counts if its interval (two-sided, 1 - 2 alpha, bootstrap of
+        taps within cells) excludes 0 and its size is at least the margin; unchanged if the interval lies inside the
+        margin; otherwise "can't tell". Cue weights by probit on corrected counts; reweighting tested by the
+        likelihood ratio of state x cue interactions; the pass/fail rule is a required set and a veto set of cue
+        groups, searched over all assignments on the training combinations. Which profiles are signal and noise, and
+        which combinations are held out, are frozen with the outcome tables.
+      C16c: >
+        Readers (DEC-031; approved 2026-11-17, written after the state runs, when cell counts but no d', c
+        or weight change had been seen): scripts/c2/decision_m2.py maps each result to its outcomes.md row. Saturation
+        read literally (any cell a reading uses at 0 or all of its decided taps: "can't tell"); ignition = at least
+        saturation_yes_rate of taps already singing in every combination; floor = every combination's yes rate at most
+        1 - saturation_yes_rate; ethanol rows by the interaction test at alpha, the intercept interval's direction and
+        each cue group's shrink toward 0 (signs reversed above gain 1). No new number: every threshold is a split
+        setting or a ledger value.
+    status: Decided 2026-11-09, built 2026-11-09; readers (C16c) built 2026-11-17
+
+  "C17":
+    name: Resting firing of the TuTuA cells (the input that lets the TuTuA switch act)
+    covered: Both TuTuA types fire at rest in males and females (Schretter et al. 2025, preprint Fig. S8, whole-cell); in courting males TuTuA_2 activity falls and TuTuA_1 rises (Fig. 5c); the male wiring has P1 -> aIPg -> SMP054 and P1 -> SMP054 (GABA) -| TuTuA_2 (glutamate) -| LC10a (MaleCNS v1.0)
+    missing: Rates read from a plot, from explants (no visual or other input), 4 male cells per type; why they fire at rest (intrinsic or synaptic) is not known; the model has no resting firing in the cells that would drive them, so a declared input stands in
+    replace: The resting activity of TuTuA's inputs, or intrinsic pacemaking, measured and modelled
+    decisions:
+      C17a: >
+        Decided 2026-11-27 (DEC-048; post-test-set, DEC-032). A background, ambient_tutua: the ORN
+        ambient (C8) plus one declared drive per TuTuA type (characterise, citation as the reason) at
+        tonic.tutua_rest_hz, the male medians, the drive rate equal to the measured rate as the ORN rest's is (no
+        fitted input rate). Gate before any vision run: TuTuA_2 must fire within the paper's IQR (4-7 Hz) at rest and
+        fall under p1a_activation; if P1's route can't lower it, the drive is a clamp and the mechanism is reported
+        as not working, not tuned.
+    status: Decided 2026-11-27 (DEC-048)
+
+  "C18":
+    name: Face score to her scent, and the crowd of males (the dating page)
+    covered: >
+      A face score (percentile among rated faces, MEBeauty-trained layer on CLIP) picks one of ten even F-cell rates
+      inside courtship.f_cell_rate_hz's sweep (Toda 2012), app.date_female_hz; males differ only by documented
+      settings: the dopamine gain on mAL->P1 (Zhang 2018, C4) at app.date_motivation_gains, or mAL silenced; the
+      crowd mix is app.date_crowd. Every yes or no is a saved tap of the unaltered model under these conditions
+    missing: >
+      Presentation, not a result. No study links a human face to a fly pheromone rate; the range is the part of the
+      measured sweep where simulated males respond (chosen, not measured); "middling" is a step between measured
+      states and "highest" (no mAL->P1 inhibition) goes beyond a normal male; no published spread of motivation
+      across males exists, so the crowd mix is chosen. With the mAL->P1 brake fully removed ("highest") the model's
+      chance per tap peaks near 55%, while males whose dopamine neurons are activated reach 79.6% and 85.7% (Zhang
+      2018, Table S1, rows 5 and 9): this mechanism alone cannot make a male that keen, and mAL-silenced males
+      (about 90%) are keener than any setting of it
+    replace: Nothing; the page carries "The profiles are made up, but the brain is real" and no result enters Findings
+    status: Decided 2026-12-10 (design) and 2026-12-12 (ledger values); built in the app's dating grid
+  "C19":
+    name: Her words to her signals and his motivation, and a message as a tap (the dating page)
+    covered: >
+      Each reply moves her F-cell step by up to app.date_female_steps, can add male scent or cVA ("taken", Laturney
+      2016), and moves his dopamine setting by up to app.date_warmth_steps along app.date_motivation_gains (C4, Zhang
+      2018). Each of her replies is one saved tap at the new setting, as males tap about every 30 s with the same
+      chance per tap (Zhang 2018); a no at the lowest motivation ends the chat, copying tap-induced termination
+      through mAL, which dopamine prevents and silencing mAL removes (Zhang 2018)
+    missing: >
+      Presentation, not a result. No study links words to a pheromone or to a male's motivation; the memory of his
+      mood is the app's, not the brain's (synapses are fixed); a text counting as a tap is invented; the model
+      simulates only the start of courtship, so a no stands in for an ending and spontaneous endings are missing
+    replace: Nothing; the page says the meaning given to her words is invented, and no result enters Findings
+    status: >
+      Decided 2026-12-12 (design); ledger values 2026-12-15; built in the app's dating rules. From 2026-12-17 a
+      typed reply is read by the chat model (DEC-060), its changes capped by the same ledger entries. Reader gate G4
+      failed 2026-12-17 (21 of 30 labelled replies matched, 24 needed; 18 read alike three times, 27 needed; backup
+      models only) and the reader was kept (DEC-061)
+  "C20":
+    name: His brain's readings to a feeling and his line (the dating page's chat model)
+    covered: >
+      After each tap the chat model (Groq, DEC-060) is given that tap's P1, push, brake and song-neuron spikes, each
+      ranked among every tap of the saved grid (dating.this_tap), his dopamine setting and the cell's chance, push,
+      brake and P1 scaled 0-100, what he smells on her (male scent, cVA), and on a no which change would most raise
+      his chance (dating.why_not). It names a feeling and a keenness from these, then writes his line; a keenness on
+      the wrong side of his chance and dopamine setting is retried, then a written line is used
+    missing: >
+      Presentation, not a result. No study shows a fly feeling anything; the feeling and the line are a language
+      model's fiction. The ranks, the keenness thresholds and the retry count are display choices, not measured;
+      song firing equals a yes by the readout's rule, so it adds only how strongly he sang. Gate G5 failed
+      2026-12-17: 2 of 60 keenness answers fell on the wrong side (both from the third model in the priority); the app
+      retries them and then uses a written line (DEC-061)
+    replace: Nothing; the feeling is never shown, the page calls the profiles made up, and no result enters Findings
+    status: Decided 2026-12-10 (design); built 2026-12-17; gate G5 failed and kept as built (DEC-061)
+
+choices:
+  neuron_inclusion:
+    rule: status == "Traced" OR type is annotated
+    rationale: >
+      Proofread neurons carry 99.3% of presynaptic and 99.6% of postsynaptic sites. Excluded
+      bodies (orphans, untyped null/Anchor/Assign) are fragments averaging 22-32 output synapses;
+      modelling a detached fragment as an independent LIF neuron would be a modelling error.
+      But 1,983 of 3,377 R1-R6 photoreceptors are typed with null status (somas outside the
+      volume), so a Traced-only filter would remove 59% of the eye's main input. Typed-OR-Traced
+      keeps every identified neuron, consistent with the MaleCNS paper's "166,700 neurons
+      (including sensory axons)" [2]. Decided 2026-09-27.

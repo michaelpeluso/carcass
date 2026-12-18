@@ -1,0 +1,134 @@
+{
+ "conditions": [
+  {
+   "value": 0,
+   "k": {
+    "eln_pn": 0.001084660083192197,
+    "eln_eln": 0.032441038576223546,
+    "pn_pn": 0.00799463530045162
+   },
+   "pairs": {
+    "eln_pn": 12592,
+    "eln_eln": 1081,
+    "pn_pn": 859
+   },
+   "synapses_removed": 175798,
+   "connections_removed": 12433,
+   "condition": "gap_junctions:antennal_lobe",
+   "citation": "C11; Yaksi & Wilson 2010; Huang et al. 2010"
+  },
+  {
+   "made_excitatory": [
+    "f_cells_fore",
+    "vab3"
+   ],
+   "n_neurons": 71,
+   "condition": "sign_excitatory:f_cells_fore+vab3",
+   "citation": "C5; Kallman et al. 2015; Clowney et al. 2015"
+  },
+  {
+   "name": "edge_gain:mal->p1",
+   "value": 0.138,
+   "log": {
+    "gain": 0.138,
+    "edges_changed": 2713,
+    "condition": "edge_gain:mal->p1",
+    "citation": "C4; Zhang et al. 2018"
+   }
+  },
+  {
+   "name": "edge_gain_exc:cva_bypass",
+   "value": 0.75,
+   "log": {
+    "gain": 0.75,
+    "edges_changed": {
+     "al_ast1->pip_e_song": 12,
+     "dc1_cva->pip_e_song": 61,
+     "lvpn->pc1x_c": 6
+    },
+    "condition": "edge_gain_exc:cva_bypass",
+    "citation": "DEC-034; Taisz et al. 2023 Fig. 1H-I, 1L; Clowney et al. 2015 Fig. 6H (fitted toward behaviour, not measured)"
+   }
+  }
+ ],
+ "activation_hz": 150,
+ "items": {
+  "F1": {
+   "result": "pass",
+   "point": 1,
+   "base": [
+    90,
+    195
+   ],
+   "case": [
+    2,
+    199
+   ],
+   "already_singing": [
+    5,
+    1
+   ]
+  },
+  "F2": {
+   "result": "pass",
+   "point": 1,
+   "base": [
+    90,
+    195
+   ],
+   "case": [
+    0,
+    199
+   ],
+   "already_singing": [
+    5,
+    1
+   ]
+  },
+  "F3": {
+   "result": "cant_tell",
+   "point": null,
+   "reason": "baseline saturated at both points",
+   "base_by_point": [
+    [
+     2,
+     196
+    ],
+    [
+     3,
+     196
+    ]
+   ]
+  },
+  "F4": {
+   "result": "cant_tell",
+   "point": null,
+   "reason": "baseline saturated at both points",
+   "base_by_point": [
+    [
+     2,
+     196
+    ],
+    [
+     3,
+     196
+    ]
+   ]
+  },
+  "F5": {
+   "result": "pass",
+   "point": 1,
+   "p1_means": [
+    0.0,
+    0.335,
+    61.29,
+    43.825
+   ]
+  }
+ },
+ "all_pass": false,
+ "git": {
+  "head": "06d7e644a2ed63f4fe7f5a848d7289171e0a16da",
+  "clean": false
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "drives": {
+  "virgin_female (F cells, measured rate)": {
+   "within_brian2_r": {
+    "median": -0.029256733096862976,
+    "p5": -0.1493440649036709,
+    "p95": 0.14913804260052382
+   },
+   "gpu_vs_brian2_r": {
+    "median": 0.05015010440432625,
+    "p5": -0.1521125336960155,
+    "p95": 0.3036387355085319
+   },
+   "ignited": {
+    "brian2": 0,
+    "gpu": 0,
+    "fisher_p": 1.0
+   },
+   "yes": {
+    "brian2": 0,
+    "gpu": 0,
+    "fisher_p": 1.0
+   },
+   "song_dn_spikes": {
+    "brian2_mean": 0.0,
+    "gpu_mean": 0.0,
+    "p": 1.0
+   },
+   "p1_spikes": {
+    "brian2_mean": 0.0,
+    "gpu_mean": 0.0,
+    "p": 1.0
+   },
+   "n_active": 65,
+   "pass": true
+  },
+  "male (high end of sweeps)": {
+   "within_brian2_r": {
+    "median": 0.9995882542460276,
+    "p5": 0.9993147734540577,
+    "p95": 0.9996696615482235
+   },
+   "gpu_vs_brian2_r": {
+    "median": 0.9996206643081333,
+    "p5": 0.9994126162658405,
+    "p95": 0.9996723399416961
+   },
+   "ignited": {
+    "brian2": 30,
+    "gpu": 30,
+    "fisher_p": 1.0
+   },
+   "yes": {
+    "brian2": 30,
+    "gpu": 30,
+    "fisher_p": 1.0
+   },
+   "song_dn_spikes": {
+    "brian2_mean": 19.633333333333333,
+    "gpu_mean": 19.2,
+    "p": 0.8175436403780085
+   },
+   "p1_spikes": {
+    "brian2_mean": 1.7333333333333334,
+    "gpu_mean": 1.8333333333333333,
+    "p": 0.7560819642406946
+   },
+   "n_active": 7786,
+   "pass": true
+  },
+  "P1 activation 10 Hz": {
+   "within_brian2_r": {
+    "median": 0.9968453855556825,
+    "p5": 0.9953488882134297,
+    "p95": 0.9975635991840713
+   },
+   "gpu_vs_brian2_r": {
+    "median": 0.9972104372657152,
+    "p5": 0.9965530769023051,
+    "p95": 0.9977779795339116
+   },
+   "ignited": {
+    "brian2": 0,
+    "gpu": 0,
+    "fisher_p": 1.0
+   },
+   "yes": {
+    "brian2": 30,
+    "gpu": 30,
+    "fisher_p": 1.0
+   },
+   "song_dn_spikes": {
+    "brian2_mean": 24.633333333333333,
+    "gpu_mean": 24.333333333333332,
+    "p": 0.8172526977646467
+   },
+   "p1_spikes": {
+    "brian2_mean": 793.4,
+    "gpu_mean": 797.2333333333333,
+    "p": 0.3630355760660072
+   },
+   "n_active": 952,
+   "pass": true
+  },
+  "P1 activation 50 Hz": {
+   "within_brian2_r": {
+    "median": 0.998376427143134,
+    "p5": 0.9968618616312375,
+    "p95": 0.9987341345085974
+   },
+   "gpu_vs_brian2_r": {
+    "median": 0.9983813418933254,
+    "p5": 0.9974859897918583,
+    "p95": 0.9987553625051991
+   },
+   "ignited": {
+    "brian2": 0,
+    "gpu": 0,
+    "fisher_p": 1.0
+   },
+   "yes": {
+    "brian2": 30,
+    "gpu": 30,
+    "fisher_p": 1.0
+   },
+   "song_dn_spikes": {
+    "brian2_mean": 79.93333333333334,
+    "gpu_mean": 78.33333333333333,
+    "p": 0.08914215447286582
+   },
+   "p1_spikes": {
+    "brian2_mean": 3986.633333333333,
+    "gpu_mean": 3968.0333333333333,
+    "p": 0.33281438919694406
+   },
+   "n_active": 3540,
+   "pass": true
+  }
+ },
+ "n_trials": 30,
+ "w_syn_mV": 0.159,
+ "tap_window_ms": 500,
+ "git": {
+  "head": "e9a9d2bbf6c25fd67eac58e17c2770d2072da788",
+  "clean": true
+ }
+}

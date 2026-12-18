@@ -1,0 +1,18 @@
+# DEC-043 check file: twin of calibration_m2_cva_da_fa (same modifications, seeds, sweep points), driving only no_cue
+# and p1a_activation (the P1a types pC1_4a, 4b, 12b; Hoopfer et al. 2015, Rubin et al. 2026). Scores CAL-P1-GRADED and
+# CAL-P1-THRESHOLD on p1a_activation (scripts/c2/cva_checks.py --p1a); no_cue is the leak check against the twin.
+# Post-test-set (DEC-032).
+name: p1a_m2_cva_da_fa
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, p1a_activation]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

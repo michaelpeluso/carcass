@@ -1,0 +1,126 @@
+# Gate G4 (dating page): 30 replies she might send, labelled BEFORE the chat model reads them.
+# Labels by an AI assistant, not a person (2026-12-17), written before any read.
+# label: warm, neutral or cold: how warm she is toward him in that reply. Cases 21-30 only make sense with the chat
+# above them. scripts/app/check_llm.py g4 refuses to run while any label is empty.
+# chat: the lines before her reply, oldest first; "him" or "her" and the words.
+
+- id: 1
+  chat: [[him, "hey, what's your excuse for being on here"]]
+  reply: "haha honestly no excuse, my friends made me. what's yours?"
+  label: warm
+- id: 2
+  chat: [[him, "hey, what's your excuse for being on here"]]
+  reply: "k"
+  label: cold
+- id: 3
+  chat: [[him, "hey, how's your day been"]]
+  reply: "not interested, sorry"
+  label: cold
+- id: 4
+  chat: [[him, "hey, how's your day been"]]
+  reply: "omg wait is that your dog in the second pic?? what's his name"
+  label: warm
+- id: 5
+  chat: [[him, "hey, what's your excuse for being on here"]]
+  reply: "bold of you to assume i need an excuse"
+  label: neutral
+- id: 6
+  chat: [[him, "hey. how's it going"]]
+  reply: "at work, maybe later"
+  label: neutral
+- id: 7
+  chat: [[him, "hey. how's it going"]]
+  reply: "please stop messaging me"
+  label: cold
+- id: 8
+  chat: [[him, "rate my opening line out of ten"]]
+  reply: "4. but you're cute so i'll round up 😏"
+  label: warm
+- id: 9
+  chat: [[him, "hey, how's your day been"]]
+  reply: "fine. what do you do for work"
+  label: neutral
+- id: 10
+  chat: [[him, "hey. not great at openers"]]
+  reply: "lol"
+  label: neutral
+- id: 11
+  chat: [[him, "hey, how's your day been"]]
+  reply: "better now. i'm free thursday if you want to grab a drink"
+  label: warm
+- id: 12
+  chat: [[him, "hey you. pizza or tacos, this matters"]]
+  reply: "you seem nice but i think i'm deleting this app tonight"
+  label: cold
+- id: 13
+  chat: [[him, "hi. i've been rehearsing this for ten minutes"]]
+  reply: "ten minutes for that?? worst opener i've ever read and i'm weirdly into it"
+  label: warm
+- id: 14
+  chat: [[him, "hey. how's it going"]]
+  reply: "good. where are you from?"
+  label: neutral
+- id: 15
+  chat: [[him, "hi there, tell me something good"]]
+  reply: "ugh. everyone on here says the exact same thing"
+  label: cold
+- id: 16
+  chat: [[him, "hey. long week"]]
+  reply: "honestly i'd rather be asleep but go on"
+  label: neutral
+- id: 17
+  chat: [[him, "hey you. pizza or tacos, this matters"]]
+  reply: "tacos obviously. also i haven't stopped thinking about your smile ngl"
+  label: warm
+- id: 18
+  chat: [[him, "hey, how's your day been"]]
+  reply: "good! my boyfriend and i just got back from the beach"
+  label: neutral
+- id: 19
+  chat: [[him, "hey, how's your day been"]]
+  reply: "just got back from the gym, it was packed with guys lol. you?"
+  label: neutral
+- id: 20
+  chat: [[him, "hey. how's it going"]]
+  reply: "i don't do small talk. impress me"
+  label: neutral
+- id: 21
+  chat: [[him, "hey you. pizza or tacos, this matters"], [her, "neither, i cook"], [him, "i make a mean lasagna. just saying"]]
+  reply: "prove it"
+  label: warm
+- id: 22
+  chat: [[him, "hey, how's your day been"], [her, "busy, you?"], [him, "same. want to get dinner friday?"]]
+  reply: "i'm busy"
+  label: cold
+- id: 23
+  chat: [[him, "hey. how's it going"], [her, "good"], [him, "i'm 6'1 if that matters"]]
+  reply: "it doesn't"
+  label: cold
+- id: 24
+  chat: [[him, "ok, two truths and a lie, go"], [her, "i've never been on a date from an app"], [him, "then i'll let you pick the place"]]
+  reply: "bold move. you'll regret it"
+  label: warm
+- id: 25
+  chat: [[him, "hey you. pizza or tacos, this matters"], [her, "tacos, no cilantro, i hate it"], [him, "cilantro is the best herb, fight me"]]
+  reply: "unmatching."
+  label: neutral
+- id: 26
+  chat: [[him, "hey, how's your day been"], [her, "pretty good actually"], [him, "can i call you sometime?"]]
+  reply: "sure"
+  label: neutral
+- id: 27
+  chat: [[him, "hey, what's your excuse for being on here"], [her, "what do you do?"], [him, "i'm a data engineer, i mostly build pipelines that move logs between warehouses, it's more interesting than it sounds, we just migrated everything to a new cluster and i led half of it"]]
+  reply: "cool"
+  label: cold
+- id: 28
+  chat: [[him, "rate my opening line out of ten"], [her, "3"], [him, "ok fair. sorry, that joke was bad"]]
+  reply: "it was. do another one"
+  label: warm
+- id: 29
+  chat: [[him, "hey. how's it going"], [her, "good, long day"], [him, "you up?"]]
+  reply: "it's 2am. go to sleep"
+  label: cold
+- id: 30
+  chat: [[him, "hey, what's your excuse for being on here"], [her, "looking for someone to watch horror movies with"], [him, "i cried during finding nemo"]]
+  reply: "so that's a no on the horror marathon then 🙄"
+  label: neutral

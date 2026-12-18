@@ -1,0 +1,11 @@
+{
+ "manifest": "20261129-234239-230600-encounter.json",
+ "seed": 0,
+ "dopamine_gain": 0.138,
+ "f_cells_fore_hz": 81.0,
+ "yes": 1.0,
+ "song_onset_ms": 70,
+ "placed_cells": 140027,
+ "fired_placed": 1835,
+ "fired_all": 3907
+}

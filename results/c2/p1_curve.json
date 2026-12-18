@@ -1,0 +1,73 @@
+{
+ "curve": {
+  "10": {
+   "yes": 200,
+   "n": 200,
+   "yes_rate": 1.0,
+   "ci": [
+    0.9817246596448512,
+    1.0
+   ],
+   "song_dn_spikes_mean": 24.545,
+   "song_dn_spikes_sd": 2.5530325105646425,
+   "p1_spikes_mean": 789.62
+  },
+  "20": {
+   "yes": 200,
+   "n": 200,
+   "yes_rate": 1.0,
+   "ci": [
+    0.9817246596448512,
+    1.0
+   ],
+   "song_dn_spikes_mean": 43.535,
+   "song_dn_spikes_sd": 3.0510285151076513,
+   "p1_spikes_mean": 1609.98
+  },
+  "30": {
+   "yes": 200,
+   "n": 200,
+   "yes_rate": 1.0,
+   "ci": [
+    0.9817246596448512,
+    1.0
+   ],
+   "song_dn_spikes_mean": 58.345,
+   "song_dn_spikes_sd": 3.3280587434719355,
+   "p1_spikes_mean": 2420.635
+  },
+  "40": {
+   "yes": 200,
+   "n": 200,
+   "yes_rate": 1.0,
+   "ci": [
+    0.9817246596448512,
+    1.0
+   ],
+   "song_dn_spikes_mean": 69.38,
+   "song_dn_spikes_sd": 3.4330161665800523,
+   "p1_spikes_mean": 3208.225
+  },
+  "50": {
+   "yes": 200,
+   "n": 200,
+   "yes_rate": 1.0,
+   "ci": [
+    0.9817246596448512,
+    1.0
+   ],
+   "song_dn_spikes_mean": 79.82,
+   "song_dn_spikes_sd": 3.7546770833188834,
+   "p1_spikes_mean": 3992.0
+  }
+ },
+ "taps_per_rate": 200,
+ "seed_start": 3000,
+ "w_syn_mV": 0.159,
+ "tap_window_ms": 500,
+ "hoopfer": "little wing extension at 1-20 Hz; robust from 30 Hz, rising to 50 Hz (Hoopfer et al. 2015, Fig. 3A-D)",
+ "git": {
+  "head": "8c5aae68d1e304284a21aa88c4e06fbc718e15b9",
+  "clean": true
+ }
+}

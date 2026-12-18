@@ -1,0 +1,14 @@
+# H1 on M2 (DEC-013, DEC-028): the 15 cue combinations at both sweep ends. The additive and pass/fail rules
+# are fitted on the 1- and 2-cue combinations and scored on the 3- and 4-cue ones (analysis.decision).
+name: h1_combos_m2
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [combo:f_cells_fore, combo:m_cells_fore, combo:gr32a_grn, combo:or67d_orn, combo:f_cells_fore+m_cells_fore, combo:f_cells_fore+gr32a_grn, combo:f_cells_fore+or67d_orn, combo:m_cells_fore+gr32a_grn, combo:m_cells_fore+or67d_orn, combo:gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn, combo:f_cells_fore+m_cells_fore+or67d_orn, combo:f_cells_fore+gr32a_grn+or67d_orn, combo:m_cells_fore+gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

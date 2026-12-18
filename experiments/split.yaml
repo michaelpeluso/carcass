@@ -1,0 +1,142 @@
+# The calibration/test split (DEC-001 rule 3; ISS-006; DEC-012, DEC-013). Scored by flytrap.analysis.agreement.
+# Frozen in experiments/FROZEN.yaml before any brain change runs; core.runner enforces it. Sweep point 0/1 = the low/
+# high end of each cue's sweep (F cells 38/81 Hz; M cells, Gr32a, Or67d 10/200 Hz; P1 activation 10/50 Hz).
+# The wiring alone has no dopamine, so its fly counterpart is the no-dopamine fly (DEC-012).
+name: split
+settings:
+  alpha: 0.05                 # one-sided, per item and sweep point
+  bootstrap_resamples: 10000
+  bootstrap_seed: 0
+  taps_per_cell: 200          # 94% power to tell 4.4% (Zhang 2018 Table S1 row 36) from 0, one-sided Fisher
+  saturation_yes_rate: 0.9    # C3a's "near 100%"; no published criterion found (searched 2026-10-26): our choice
+  ceiling_item: CAL-MALE      # DEC-012: the H0 test is scored only where this item passes
+rules:
+  - "C3a, checked for each model (the wiring alone; wiring + C5 if adopted): if baseline virgin_female and male both
+    reach saturation_yes_rate at both sweep points, one song-spike threshold k is fitted (readouts.calibrate_threshold)
+    so baseline virgin_female, pooled over both sweep points, gives readout.fallback_target_yes (4.4%). Every item of
+    that model, calibration and test, is rescored with the same k (analysis.agreement.apply_threshold); spike-count
+    items are unaffected. C3a is settled first; every later rule reads the items as C3a leaves them."
+  - "C5: if CAL-FEMALE-NOCUE or CAL-FEMALE-SHUFFLED fails with the baseline signs, sign_excitatory:f_cells_fore+vab3
+    is adopted as a modification and calibration reruns as calibration_c5.yaml and calibration_shuffled_c5.yaml (their
+    twins plus C5, same seeds); results with and without it are both reported, and the H0 test then runs as both
+    h0_test.yaml and h0_test_c5.yaml. If the female items still fail with C5, calibration stops: the predicted
+    no-dopamine result (DEC-012), and the H0 test runs for the wiring alone only."
+  - "Guard: no calibration modification may target Or67d/DA1, Gr32a/LgAG1 or the antennal lobe (DEC-012)."
+  - "Ceiling, for each model: its test items are scored only at the sweep points where that model's CAL-MALE passes;
+    if none, that model's H0 test is reported as not scoreable (DEC-012)."
+  - "Report every seed; each test experiment runs once, with every adopted modification and without (rule 5)."
+  - "The P1 activation curve (scripts/c2/p1_curve.py, courtship.p1_titration_hz; scaffold C10b) is reported, not
+    scored, and triggers no modification."
+  - "Virgin-female courtship unchanged by the Or67d and Gr32a losses (Kurtovic Fig. 2a; Miyamoto Fig. 2a) is
+    reported descriptively, not scored: no-difference claims need an equivalence test the sources don't give."
+calibration:
+  - id: CAL-FEMALE-NOCUE
+    phenotype: "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)"
+    source: "zhang2018 Table S1 row 36; shiu2024 (zero basal firing)"
+    a: {condition: baseline, profile: virgin_female}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-FEMALE-SHUFFLED
+    phenotype: "The real wiring, not its weight distribution, carries the female response"
+    source: "shiu2024 (shuffled weights: MN9 active in 1 of 100)"
+    a: {condition: baseline, profile: virgin_female}
+    b: {condition: shuffled_wiring, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-MALE
+    phenotype: "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine;
+      assumed to hold without it)"
+    source: "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)"
+    a: {condition: baseline, profile: male}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-MATED
+    phenotype: "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with
+      dopamine; assumed to hold without it)"
+    source: "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51)"
+    a: {condition: baseline, profile: mated_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-P1-GRADED
+    phenotype: "Stronger P1 activation gives more song"
+    source: "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B"
+    a: {condition: baseline, profile: p1_activation, sweep_point: 1}
+    b: {condition: baseline, profile: p1_activation, sweep_point: 0}
+    direction: greater
+    measure: song_dn_spikes
+    sweep_points: [1]
+  - id: CAL-P1-THRESHOLD
+    phenotype: "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)"
+    source: "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)"
+    a: {condition: baseline, profile: p1_activation, sweep_point: 1}
+    b: {condition: baseline, profile: p1_activation, sweep_point: 0}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+test:
+  experiments: [h0_test.yaml, h0_test_c5.yaml]   # h0_test_c5.yaml runs only if calibration adopts C5 (rules)
+  items:
+    - id: TEST-OR67D-MALE
+      phenotype: "Losing Or67d raises courtship of males (about threefold)"
+      source: "kurtovic2007 Fig. 2b"
+      a: {condition: "lesion:or67d_orn", profile: male}
+      b: {condition: baseline, profile: male}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+    - id: TEST-GR32A-MALE
+      phenotype: "Losing Gr32a raises courtship of males"
+      source: "miyamoto2008 Fig. 2b, 3a"
+      a: {condition: "lesion:gr32a_grn", profile: male}
+      b: {condition: baseline, profile: male}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+    - id: TEST-GR32A-MATED
+      phenotype: "Losing Gr32a raises courtship of mated females"
+      source: "miyamoto2008 Fig. 2c"
+      a: {condition: "lesion:gr32a_grn", profile: mated_female}
+      b: {condition: baseline, profile: mated_female}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+reserved:
+  - id: RES-P1-LESION
+    phenotype: "Silencing P1 reduces song to virgin females (H2)"
+    source: "vonphilipsborn2011 Fig. 2C"
+    a: {condition: "lesion:p1", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: song_dn_spikes
+    sweep_points: [0, 1]
+  - id: RES-MAL-LESION-FEMALE
+    phenotype: "Silencing mAL raises courtship initiation to virgin females (H2)"
+    source: "zhang2018 Table S1 rows 19-20 (32.1% vs 48.3%)"
+    a: {condition: "lesion:mal", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-MAL-LESION-MALE
+    phenotype: "Silencing mAL raises courtship of males (H2)"
+    source: "kallman2015 Fig. 5D"
+    a: {condition: "lesion:mal", profile: male}
+    b: {condition: baseline, profile: male}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-DA-NO-INHIBITION
+    phenotype: "Removing mAL inhibition of P1 raises courtship far above the no-dopamine state (H4)"
+    source: "zhang2018 Table S1 rows 31, 36 (88.5% vs 4.4%)"
+    a: {condition: "edge_gain:mal->p1=0", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]

@@ -1,0 +1,62 @@
+[
+  {
+    "batch": 1,
+    "sim_ms": 1000.0,
+    "steps": 10000,
+    "wall_s": 0.473,
+    "ms_per_step": 0.0473,
+    "s_per_trial_second": 0.473,
+    "spikes": 48966,
+    "full_ignition": 0,
+    "gpu": {
+      "pstate": "P0",
+      "clocks.sm": "1425",
+      "clocks.mem": "7001",
+      "power.draw": "32.06",
+      "on_ac": true
+    },
+    "backend": "torch:cuda+fused",
+    "commit": "88fb72a+dirty",
+    "date": "2026-09-28 23:23"
+  },
+  {
+    "batch": 30,
+    "sim_ms": 1000.0,
+    "steps": 10000,
+    "wall_s": 2.243,
+    "ms_per_step": 0.2243,
+    "s_per_trial_second": 0.0748,
+    "spikes": 3157996,
+    "full_ignition": 7,
+    "gpu": {
+      "pstate": "P0",
+      "clocks.sm": "1575",
+      "clocks.mem": "7001",
+      "power.draw": "39.66",
+      "on_ac": true
+    },
+    "backend": "torch:cuda+fused",
+    "commit": "88fb72a+dirty",
+    "date": "2026-09-28 23:23"
+  },
+  {
+    "batch": 120,
+    "sim_ms": 1000.0,
+    "steps": 10000,
+    "wall_s": 8.355,
+    "ms_per_step": 0.8355,
+    "s_per_trial_second": 0.0696,
+    "spikes": 11572934,
+    "full_ignition": 24,
+    "gpu": {
+      "pstate": "P0",
+      "clocks.sm": "1567",
+      "clocks.mem": "7001",
+      "power.draw": "62.50",
+      "on_ac": true
+    },
+    "backend": "torch:cuda+fused",
+    "commit": "88fb72a+dirty",
+    "date": "2026-09-28 23:23"
+  }
+]

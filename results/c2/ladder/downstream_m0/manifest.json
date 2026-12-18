@@ -1,0 +1,1716 @@
+{
+ "experiment": "downstream_m0",
+ "file": "downstream_m0.yaml",
+ "digest": "21c099cab2d9b295d1ab7a023ca9e76cd495aa1b63da85a144308e661421e24a",
+ "git": {
+  "head": "26240c1568ba79a6a52e33e5f80c057a75759404",
+  "clean": true
+ },
+ "tables": {
+  "neurons": {
+   "rows": 167111,
+   "columns": [
+    "idx",
+    "bodyId",
+    "type",
+    "instance",
+    "class",
+    "superclass",
+    "subclass",
+    "status",
+    "somaSide",
+    "rootSide",
+    "flywireType",
+    "receptorType",
+    "entryNerve",
+    "nt_acetylcholine",
+    "nt_dopamine",
+    "nt_gaba",
+    "nt_glutamate",
+    "nt_histamine",
+    "nt_octopamine",
+    "nt_serotonin",
+    "n_pre_sites",
+    "frac_inhibitory",
+    "nt_vote",
+    "sign",
+    "sign_vote",
+    "sign_source",
+    "consensus_nt",
+    "fast"
+   ],
+   "sha256": "38cdf0d6f37871fe32ae993b7be8a5679cb42ed30d539e234a5f0fc1b6a06978"
+  },
+  "edges": {
+   "rows": 25578757,
+   "columns": [
+    "pre_idx",
+    "post_idx",
+    "weight"
+   ],
+   "sha256": "3e44e1d2c925e2ba5e18c62e5a09c939b8d9ff5d36d706ba82f2c3e6a7f1eb6b"
+  }
+ },
+ "engine": {
+  "name": "gpu",
+  "target": null,
+  "backend": "TorchBackend",
+  "ran_on": [
+   "batched/torch:cuda:float64+fused"
+  ],
+  "batch": 40
+ },
+ "seeds": {
+  "start": 0,
+  "n": 200
+ },
+ "sweep_points": [
+  0,
+  1
+ ],
+ "test_experiment": false,
+ "model": "wiring",
+ "modifications": [],
+ "conditions": [
+  {
+   "label": "baseline",
+   "name": "baseline",
+   "citation": "DEC-002",
+   "value": null,
+   "log": {
+    "condition": "baseline",
+    "citation": "DEC-002"
+   },
+   "modification_logs": []
+  }
+ ],
+ "profiles": {
+  "no_cue": {
+   "populations": [],
+   "citation": "control: no drive (DEC-012; Shiu et al. 2024, zero basal firing)",
+   "rates": {
+    "0": {},
+    "1": {}
+   }
+  },
+  "rubin:pc1_1a": {
+   "populations": [
+    "rubin_pc1_1a"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_1a": 10
+    },
+    "1": {
+     "rubin_pc1_1a": 50
+    }
+   }
+  },
+  "rubin:pc1_2abc": {
+   "populations": [
+    "rubin_pc1_2abc"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_2abc": 10
+    },
+    "1": {
+     "rubin_pc1_2abc": 50
+    }
+   }
+  },
+  "rubin:pc1_2ab": {
+   "populations": [
+    "rubin_pc1_2ab"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_2ab": 10
+    },
+    "1": {
+     "rubin_pc1_2ab": 50
+    }
+   }
+  },
+  "rubin:pc1_1a_2abc_3c": {
+   "populations": [
+    "rubin_pc1_1a_2abc_3c"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_1a_2abc_3c": 10
+    },
+    "1": {
+     "rubin_pc1_1a_2abc_3c": 50
+    }
+   }
+  },
+  "rubin:pc1_3bc": {
+   "populations": [
+    "rubin_pc1_3bc"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_3bc": 10
+    },
+    "1": {
+     "rubin_pc1_3bc": 50
+    }
+   }
+  },
+  "rubin:pc1_4a_4b": {
+   "populations": [
+    "rubin_pc1_4a_4b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_4a_4b": 10
+    },
+    "1": {
+     "rubin_pc1_4a_4b": 50
+    }
+   }
+  },
+  "rubin:pc1_4a_6b": {
+   "populations": [
+    "rubin_pc1_4a_6b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_4a_6b": 10
+    },
+    "1": {
+     "rubin_pc1_4a_6b": 50
+    }
+   }
+  },
+  "rubin:pc1_4a_5b_6b": {
+   "populations": [
+    "rubin_pc1_4a_5b_6b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_4a_5b_6b": 10
+    },
+    "1": {
+     "rubin_pc1_4a_5b_6b": 50
+    }
+   }
+  },
+  "rubin:pc1_4a_6b_19": {
+   "populations": [
+    "rubin_pc1_4a_6b_19"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_4a_6b_19": 10
+    },
+    "1": {
+     "rubin_pc1_4a_6b_19": 50
+    }
+   }
+  },
+  "rubin:pc1_4b_8c_19": {
+   "populations": [
+    "rubin_pc1_4b_8c_19"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_4b_8c_19": 10
+    },
+    "1": {
+     "rubin_pc1_4b_8c_19": 50
+    }
+   }
+  },
+  "rubin:pc1_8a_19": {
+   "populations": [
+    "rubin_pc1_8a_19"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_8a_19": 10
+    },
+    "1": {
+     "rubin_pc1_8a_19": 50
+    }
+   }
+  },
+  "rubin:pc1_10bd": {
+   "populations": [
+    "rubin_pc1_10bd"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_10bd": 10
+    },
+    "1": {
+     "rubin_pc1_10bd": 50
+    }
+   }
+  },
+  "rubin:pc1_10cd": {
+   "populations": [
+    "rubin_pc1_10cd"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_10cd": 10
+    },
+    "1": {
+     "rubin_pc1_10cd": 50
+    }
+   }
+  },
+  "rubin:pc1_12b": {
+   "populations": [
+    "rubin_pc1_12b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_12b": 10
+    },
+    "1": {
+     "rubin_pc1_12b": 50
+    }
+   }
+  },
+  "rubin:pc1_12b_4ab": {
+   "populations": [
+    "rubin_pc1_12b_4ab"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_12b_4ab": 10
+    },
+    "1": {
+     "rubin_pc1_12b_4ab": 50
+    }
+   }
+  },
+  "rubin:pc1_13a_14ab": {
+   "populations": [
+    "rubin_pc1_13a_14ab"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_13a_14ab": 10
+    },
+    "1": {
+     "rubin_pc1_13a_14ab": 50
+    }
+   }
+  },
+  "rubin:pc1_13bc": {
+   "populations": [
+    "rubin_pc1_13bc"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_13bc": 10
+    },
+    "1": {
+     "rubin_pc1_13bc": 50
+    }
+   }
+  },
+  "rubin:pc1_13abc_14ab": {
+   "populations": [
+    "rubin_pc1_13abc_14ab"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_13abc_14ab": 10
+    },
+    "1": {
+     "rubin_pc1_13abc_14ab": 50
+    }
+   }
+  },
+  "rubin:pc1_14a": {
+   "populations": [
+    "rubin_pc1_14a"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_14a": 10
+    },
+    "1": {
+     "rubin_pc1_14a": 50
+    }
+   }
+  },
+  "rubin:pc1_15abc": {
+   "populations": [
+    "rubin_pc1_15abc"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_15abc": 10
+    },
+    "1": {
+     "rubin_pc1_15abc": 50
+    }
+   }
+  },
+  "rubin:pc1_15abc_16b": {
+   "populations": [
+    "rubin_pc1_15abc_16b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_15abc_16b": 10
+    },
+    "1": {
+     "rubin_pc1_15abc_16b": 50
+    }
+   }
+  },
+  "rubin:pc1_16a": {
+   "populations": [
+    "rubin_pc1_16a"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_16a": 10
+    },
+    "1": {
+     "rubin_pc1_16a": 50
+    }
+   }
+  },
+  "rubin:pc1_17ab": {
+   "populations": [
+    "rubin_pc1_17ab"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_17ab": 10
+    },
+    "1": {
+     "rubin_pc1_17ab": 50
+    }
+   }
+  },
+  "rubin:pc1_19": {
+   "populations": [
+    "rubin_pc1_19"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1_19": 10
+    },
+    "1": {
+     "rubin_pc1_19": 50
+    }
+   }
+  },
+  "rubin:pc1x_a": {
+   "populations": [
+    "rubin_pc1x_a"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1x_a": 10
+    },
+    "1": {
+     "rubin_pc1x_a": 50
+    }
+   }
+  },
+  "rubin:pc1x_b": {
+   "populations": [
+    "rubin_pc1x_b"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1x_b": 10
+    },
+    "1": {
+     "rubin_pc1x_b": 50
+    }
+   }
+  },
+  "rubin:pc1x_ac": {
+   "populations": [
+    "rubin_pc1x_ac"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1x_ac": 10
+    },
+    "1": {
+     "rubin_pc1x_ac": 50
+    }
+   }
+  },
+  "rubin:pc1x_abd": {
+   "populations": [
+    "rubin_pc1x_abd"
+   ],
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)",
+   "rates": {
+    "0": {
+     "rubin_pc1x_abd": 10
+    },
+    "1": {
+     "rubin_pc1x_abd": 50
+    }
+   }
+  }
+ },
+ "background": {
+  "name": "none",
+  "drives": [],
+  "uncovered": []
+ },
+ "pre_tap_ms": 500,
+ "measured_rates": [
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_1a",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_1a",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2abc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_2abc",
+   "n": 9,
+   "requested_hz": 10.0,
+   "measured_hz": 10.017777777777777
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2abc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_2abc",
+   "n": 9,
+   "requested_hz": 50.0,
+   "measured_hz": 49.58555555555556
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_2ab",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_2ab",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a_2abc_3c",
+   "sweep_point": 0,
+   "key": "rubin_pc1_1a_2abc_3c",
+   "n": 20,
+   "requested_hz": 10.0,
+   "measured_hz": 10.034
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a_2abc_3c",
+   "sweep_point": 1,
+   "key": "rubin_pc1_1a_2abc_3c",
+   "n": 20,
+   "requested_hz": 50.0,
+   "measured_hz": 49.6375
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_3bc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_3bc",
+   "n": 6,
+   "requested_hz": 10.0,
+   "measured_hz": 10.058333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_3bc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_3bc",
+   "n": 6,
+   "requested_hz": 50.0,
+   "measured_hz": 49.54
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_4b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_4b",
+   "n": 8,
+   "requested_hz": 10.0,
+   "measured_hz": 10.01
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_4b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_4b",
+   "n": 8,
+   "requested_hz": 50.0,
+   "measured_hz": 49.70125
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_6b",
+   "n": 8,
+   "requested_hz": 10.0,
+   "measured_hz": 10.01
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_6b",
+   "n": 8,
+   "requested_hz": 50.0,
+   "measured_hz": 49.70125
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_5b_6b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_5b_6b",
+   "n": 12,
+   "requested_hz": 10.0,
+   "measured_hz": 10.039166666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_5b_6b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_5b_6b",
+   "n": 12,
+   "requested_hz": 50.0,
+   "measured_hz": 49.5375
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_6b_19",
+   "n": 15,
+   "requested_hz": 10.0,
+   "measured_hz": 10.026666666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_6b_19",
+   "n": 15,
+   "requested_hz": 50.0,
+   "measured_hz": 49.626666666666665
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4b_8c_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4b_8c_19",
+   "n": 11,
+   "requested_hz": 10.0,
+   "measured_hz": 10.028181818181817
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4b_8c_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4b_8c_19",
+   "n": 11,
+   "requested_hz": 50.0,
+   "measured_hz": 49.58090909090909
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_8a_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_8a_19",
+   "n": 9,
+   "requested_hz": 10.0,
+   "measured_hz": 10.017777777777777
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_8a_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_8a_19",
+   "n": 9,
+   "requested_hz": 50.0,
+   "measured_hz": 49.58555555555556
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10bd",
+   "sweep_point": 0,
+   "key": "rubin_pc1_10bd",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10bd",
+   "sweep_point": 1,
+   "key": "rubin_pc1_10bd",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10cd",
+   "sweep_point": 0,
+   "key": "rubin_pc1_10cd",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10cd",
+   "sweep_point": 1,
+   "key": "rubin_pc1_10cd",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_12b",
+   "n": 4,
+   "requested_hz": 10.0,
+   "measured_hz": 9.97
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_12b",
+   "n": 4,
+   "requested_hz": 50.0,
+   "measured_hz": 49.7925
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b_4ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_12b_4ab",
+   "n": 12,
+   "requested_hz": 10.0,
+   "measured_hz": 10.039166666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b_4ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_12b_4ab",
+   "n": 12,
+   "requested_hz": 50.0,
+   "measured_hz": 49.5375
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13a_14ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13a_14ab",
+   "n": 10,
+   "requested_hz": 10.0,
+   "measured_hz": 10.028
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13a_14ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13a_14ab",
+   "n": 10,
+   "requested_hz": 50.0,
+   "measured_hz": 49.594
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13bc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13bc",
+   "n": 6,
+   "requested_hz": 10.0,
+   "measured_hz": 10.058333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13bc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13bc",
+   "n": 6,
+   "requested_hz": 50.0,
+   "measured_hz": 49.54
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13abc_14ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13abc_14ab",
+   "n": 16,
+   "requested_hz": 10.0,
+   "measured_hz": 10.03125
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13abc_14ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13abc_14ab",
+   "n": 16,
+   "requested_hz": 50.0,
+   "measured_hz": 49.65625
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_14a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_14a",
+   "n": 6,
+   "requested_hz": 10.0,
+   "measured_hz": 10.058333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_14a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_14a",
+   "n": 6,
+   "requested_hz": 50.0,
+   "measured_hz": 49.54
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_15abc",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_15abc",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc_16b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_15abc_16b",
+   "n": 15,
+   "requested_hz": 10.0,
+   "measured_hz": 10.026666666666667
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc_16b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_15abc_16b",
+   "n": 15,
+   "requested_hz": 50.0,
+   "measured_hz": 49.626666666666665
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_16a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_16a",
+   "n": 5,
+   "requested_hz": 10.0,
+   "measured_hz": 10.01
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_16a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_16a",
+   "n": 5,
+   "requested_hz": 50.0,
+   "measured_hz": 49.668
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_17ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_17ab",
+   "n": 8,
+   "requested_hz": 10.0,
+   "measured_hz": 10.01
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_17ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_17ab",
+   "n": 8,
+   "requested_hz": 50.0,
+   "measured_hz": 49.70125
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_19",
+   "n": 7,
+   "requested_hz": 10.0,
+   "measured_hz": 10.07
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_19",
+   "n": 7,
+   "requested_hz": 50.0,
+   "measured_hz": 49.68714285714286
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_a",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_a",
+   "n": 2,
+   "requested_hz": 10.0,
+   "measured_hz": 10.065
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_a",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_a",
+   "n": 2,
+   "requested_hz": 50.0,
+   "measured_hz": 49.57
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_b",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_b",
+   "n": 2,
+   "requested_hz": 10.0,
+   "measured_hz": 10.065
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_b",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_b",
+   "n": 2,
+   "requested_hz": 50.0,
+   "measured_hz": 49.57
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_ac",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_ac",
+   "n": 4,
+   "requested_hz": 10.0,
+   "measured_hz": 9.97
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_ac",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_ac",
+   "n": 4,
+   "requested_hz": 50.0,
+   "measured_hz": 49.7975
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_abd",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_abd",
+   "n": 6,
+   "requested_hz": 10.0,
+   "measured_hz": 10.058333333333334
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_abd",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_abd",
+   "n": 6,
+   "requested_hz": 50.0,
+   "measured_hz": 49.54
+  }
+ ],
+ "declared_drives": [
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_1a",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_1a",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2abc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_2abc",
+   "n": 9,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2abc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_2abc",
+   "n": 9,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_2ab",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_2ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_2ab",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a_2abc_3c",
+   "sweep_point": 0,
+   "key": "rubin_pc1_1a_2abc_3c",
+   "n": 20,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_1a_2abc_3c",
+   "sweep_point": 1,
+   "key": "rubin_pc1_1a_2abc_3c",
+   "n": 20,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_3bc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_3bc",
+   "n": 6,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_3bc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_3bc",
+   "n": 6,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_4b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_4b",
+   "n": 8,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_4b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_4b",
+   "n": 8,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_6b",
+   "n": 8,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_6b",
+   "n": 8,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_5b_6b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_5b_6b",
+   "n": 12,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_5b_6b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_5b_6b",
+   "n": 12,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4a_6b_19",
+   "n": 15,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4a_6b_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4a_6b_19",
+   "n": 15,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4b_8c_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_4b_8c_19",
+   "n": 11,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_4b_8c_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_4b_8c_19",
+   "n": 11,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_8a_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_8a_19",
+   "n": 9,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_8a_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_8a_19",
+   "n": 9,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10bd",
+   "sweep_point": 0,
+   "key": "rubin_pc1_10bd",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10bd",
+   "sweep_point": 1,
+   "key": "rubin_pc1_10bd",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10cd",
+   "sweep_point": 0,
+   "key": "rubin_pc1_10cd",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_10cd",
+   "sweep_point": 1,
+   "key": "rubin_pc1_10cd",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_12b",
+   "n": 4,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_12b",
+   "n": 4,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b_4ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_12b_4ab",
+   "n": 12,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_12b_4ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_12b_4ab",
+   "n": 12,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13a_14ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13a_14ab",
+   "n": 10,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13a_14ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13a_14ab",
+   "n": 10,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13bc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13bc",
+   "n": 6,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13bc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13bc",
+   "n": 6,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13abc_14ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_13abc_14ab",
+   "n": 16,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_13abc_14ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_13abc_14ab",
+   "n": 16,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_14a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_14a",
+   "n": 6,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_14a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_14a",
+   "n": 6,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc",
+   "sweep_point": 0,
+   "key": "rubin_pc1_15abc",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc",
+   "sweep_point": 1,
+   "key": "rubin_pc1_15abc",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc_16b",
+   "sweep_point": 0,
+   "key": "rubin_pc1_15abc_16b",
+   "n": 15,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_15abc_16b",
+   "sweep_point": 1,
+   "key": "rubin_pc1_15abc_16b",
+   "n": 15,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_16a",
+   "sweep_point": 0,
+   "key": "rubin_pc1_16a",
+   "n": 5,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_16a",
+   "sweep_point": 1,
+   "key": "rubin_pc1_16a",
+   "n": 5,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_17ab",
+   "sweep_point": 0,
+   "key": "rubin_pc1_17ab",
+   "n": 8,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_17ab",
+   "sweep_point": 1,
+   "key": "rubin_pc1_17ab",
+   "n": 8,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_19",
+   "sweep_point": 0,
+   "key": "rubin_pc1_19",
+   "n": 7,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1_19",
+   "sweep_point": 1,
+   "key": "rubin_pc1_19",
+   "n": 7,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_a",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_a",
+   "n": 2,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_a",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_a",
+   "n": 2,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_b",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_b",
+   "n": 2,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_b",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_b",
+   "n": 2,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_ac",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_ac",
+   "n": 4,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_ac",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_ac",
+   "n": 4,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_abd",
+   "sweep_point": 0,
+   "key": "rubin_pc1x_abd",
+   "n": 6,
+   "rate_hz": 10.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  },
+  {
+   "condition": "baseline",
+   "profile": "rubin:pc1x_abd",
+   "sweep_point": 1,
+   "key": "rubin_pc1x_abd",
+   "n": 6,
+   "rate_hz": 50.0,
+   "citation": "C10; Rubin et al. 2026 Fig. S5D (downstream test, DEC-028)"
+  }
+ ],
+ "readout": {
+  "name": "song_initiation",
+  "citation": "C3b; Zhang et al. 2018 (initiation by a male not yet courting); Shiu et al. 2024"
+ },
+ "ledger": {
+  "lif.v_rest": -52.0,
+  "lif.v_reset": -52.0,
+  "lif.v_threshold": -45.0,
+  "lif.r_membrane": 10.0,
+  "lif.c_membrane": 2.0,
+  "lif.tau_membrane": 20.0,
+  "lif.t_refractory": 2.2,
+  "lif.tau_syn": 5.0,
+  "lif.t_delay": 1.8,
+  "lif.dt": 0.1,
+  "lif.w_syn": 0.275,
+  "stimulation.f_poi": 250,
+  "stimulation.t_refractory_stimulated": 0.0,
+  "signs.inhibitory_nts": [
+   "gaba",
+   "glutamate",
+   "histamine"
+  ],
+  "signs.inhibitory_fraction_threshold": 0.5,
+  "signs.no_fast_transmission_nts": [
+   "dopamine"
+  ],
+  "signs.min_synapse_confidence": 0.5,
+  "signs.rule": "consensus_first",
+  "signs.consensus_excitatory_nts": [
+   "acetylcholine"
+  ],
+  "inclusion.neuron_rule": "status == Traced OR type annotated",
+  "characterisation.trial_ms": 1000,
+  "characterisation.n_trials": 30,
+  "characterisation.taste_rates_hz": [
+   10,
+   50,
+   100,
+   200
+  ],
+  "characterisation.mn9_calibration_fraction": 0.8,
+  "characterisation.mn9_reference_rate_hz": 100,
+  "characterisation.mn9_rates_hz": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200
+  ],
+  "characterisation.ignition_mean_rate_hz": 1.0,
+  "courtship.tap_window_ms": 500,
+  "courtship.pre_tap_ms": 500,
+  "courtship.contact_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.cva_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.f_cell_rate_hz": 60,
+  "courtship.p1_activation_sweep_hz": [
+   10,
+   50
+  ],
+  "courtship.p1_titration_hz": [
+   10,
+   20,
+   30,
+   40,
+   50
+  ],
+  "ambient.wildtype_rest_hz": {
+   "DM1": 9,
+   "VA2": 3,
+   "V": 15,
+   "DL1": 6,
+   "DM4": 5,
+   "DM5": 1,
+   "DM2": 4,
+   "VM5d": 8,
+   "DL5": 14,
+   "DA2": 3,
+   "VA6": 9,
+   "DM3": 2,
+   "DC2": 14,
+   "VA7m": 6,
+   "VM5v": 11,
+   "VC4": 3,
+   "VM7d": 11,
+   "VC2": 6,
+   "VC1": 7,
+   "VA7l": 32,
+   "VM7v": 6,
+   "VA4": 9,
+   "DL2d": 16,
+   "DL2v": 16,
+   "DP1l": 19,
+   "VC3": 26,
+   "DC3": 3.3
+  },
+  "ambient.da1_rate_hz": 1,
+  "ambient.rest_priority": [
+   "da1_rate_hz",
+   "wildtype_rest_hz",
+   "hallem2006"
+  ],
+  "ambient.cue_combination": "add",
+  "gap_junctions.eln_set": "alln_ground_truth_acetylcholine",
+  "gap_junctions.pair_rule": "glomerulus_overlap",
+  "gap_junctions.cc_eln_pn": 0.0022,
+  "gap_junctions.cc_eln_eln": 0.025,
+  "gap_junctions.cc_pn_pn": 0.0076,
+  "gap_junctions.chemical_removed": [
+   "eln_to_uniglomerular_pn"
+  ],
+  "dopamine.inhibition_gain": null,
+  "dopamine.gain_points": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8,
+   1.0
+  ],
+  "ethanol.gaba_gain_points": [
+   0.625,
+   0.8,
+   1.0,
+   1.25,
+   1.6
+  ],
+  "analysis.decision_scale": "probit",
+  "analysis.rate_correction": "log_linear",
+  "analysis.smallest_change_z": 0.5,
+  "lesions.phenotype_fraction": 0.8,
+  "malecns_calibration.w_syn_malecns": 0.159,
+  "readout.yes_min_spikes": 1,
+  "readout.fallback_target_yes": 0.044,
+  "profiles.virgin_female": [
+   "f_cells_fore"
+  ],
+  "profiles.mated_female": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.male": [
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "profiles.or67d_female": [
+   "f_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.cue_groups": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ],
+  "vision.gain_hz": null,
+  "vision.frame_ms": 5,
+  "vision.normalisation": "sintel_rms",
+  "vision.baseline": "empty_scene_relu",
+  "vision.models_best_n": 10,
+  "vision.model_rule": "dsi_pass_then_average",
+  "vision.dot_diameter_deg": 28,
+  "vision.dot_intensity": 0.0,
+  "vision.background_intensity": 0.5,
+  "vision.dot_speed_deg_s": 75,
+  "vision.dot_path": {
+   "side": "right",
+   "start_azimuth_deg": 0,
+   "direction": "progressive"
+  },
+  "vision.dot_elevation_deg": 0,
+  "vision.patch_centre_hex": {
+   "left": [
+    19,
+    19
+   ],
+   "right": [
+    19,
+    20
+   ]
+  },
+  "vision.scene_timing": {
+   "pre_tap": "empty",
+   "window": "dot"
+  }
+ }
+}

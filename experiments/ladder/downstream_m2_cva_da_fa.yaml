@@ -1,0 +1,17 @@
+# Twin of downstream_m2_cva_fa in the fitted dopamine state (DEC-037's genotype rule: Rubin et al. 2026's lines keep
+# wild-type dopamine): edge_gain:mal->p1 at dopamine.fitted_gain (0.138), as calibration_m2_cva_da_fa. Each line's
+# pC1 types driven at C10's rates (sweep 0 = 10 Hz, 1 = 50 Hz), against no cue. Post-test-set (DEC-032).
+name: downstream_m2_cva_da_fa
+conditions:
+  - {name: baseline}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, rubin:pc1_1a, rubin:pc1_2abc, rubin:pc1_2ab, rubin:pc1_1a_2abc_3c, rubin:pc1_3bc, rubin:pc1_4a_4b, rubin:pc1_4a_6b, rubin:pc1_4a_5b_6b, rubin:pc1_4a_6b_19, rubin:pc1_4b_8c_19, rubin:pc1_8a_19, rubin:pc1_10bd, rubin:pc1_10cd, rubin:pc1_12b, rubin:pc1_12b_4ab, rubin:pc1_13a_14ab, rubin:pc1_13bc, rubin:pc1_13abc_14ab, rubin:pc1_14a, rubin:pc1_15abc, rubin:pc1_15abc_16b, rubin:pc1_16a, rubin:pc1_17ab, rubin:pc1_19, rubin:pc1x_a, rubin:pc1x_b, rubin:pc1x_ac, rubin:pc1x_abd]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

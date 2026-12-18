@@ -1,0 +1,20 @@
+# H4 (DEC-016, DEC-028): the dopamine gain g on mAL-to-P1 at dopamine.gain_points, virgin female, on M2.
+# g = 1 is the no-dopamine fly (Zhang 2018 Table S1 row 36, 4.4%), g = 0 its pHCl knockdown (row 38, 41.2%).
+# The 44.2% fit (row 1) is made only if an intermediate yes rate appears (rule fixed in DEC-016).
+name: h4_sweep_m2
+conditions:
+  - {name: "edge_gain:mal->p1", value: 0.0}
+  - {name: "edge_gain:mal->p1", value: 0.2}
+  - {name: "edge_gain:mal->p1", value: 0.4}
+  - {name: "edge_gain:mal->p1", value: 0.6}
+  - {name: "edge_gain:mal->p1", value: 0.8}
+  - {name: "edge_gain:mal->p1", value: 1.0}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

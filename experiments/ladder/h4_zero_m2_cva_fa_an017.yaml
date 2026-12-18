@@ -1,0 +1,17 @@
+# DEC-044 refit feasibility check (user 2026-11-24, after the bar broke): the AN09B017 model (the modifications of
+# calibration_m2_cva_fa_an017) with the dopamine gain on mAL-to-P1 at 0, the lowest value a DEC-016 refit can take
+# (h4_sweep_m2's first point; Zhang et al. 2018 Table S1 row 38's pHCl knockdown). Virgin female only, seeds 0-199.
+# If her point-1 yes rate stays below 35.7% here, no refit can bring her into Table S1 row 1. Post-test-set (DEC-032).
+name: h4_zero_m2_cva_fa_an017
+conditions:
+  - {name: "edge_gain:mal->p1", value: 0.0}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+an09b017"}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

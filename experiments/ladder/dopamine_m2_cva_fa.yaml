@@ -1,0 +1,16 @@
+# DEC-042: dopamine_m2 on the F1 model: g = 0 on mAL -> P1 (Zhang et al. 2018 Table S1 row 38), with the bypass
+# gain. One file for both states: g = 0 replaces either gain, so it is read against calibration_m2_cva_fa (no
+# dopamine; RES-DA-NO-INHIBITION) and calibration_m2_cva_da_fa (the fitted state). Post-test-set (DEC-032).
+name: dopamine_m2_cva_fa
+conditions:
+  - {name: "edge_gain:mal->p1", value: 0.0}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

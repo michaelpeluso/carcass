@@ -1,0 +1,15 @@
+# Held-out H0 test on M1, M0a plus the antennal lobe's electrical synapses (C11, DEC-021): the Or67d and Gr32a losses, run once.
+# Descriptive: only h0_test_m2 scores H0 (DEC-016).
+name: h0_test_m1
+conditions:
+  - {name: baseline}
+  - {name: "lesion:or67d_orn"}
+  - {name: "lesion:gr32a_grn"}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+background: ambient
+profiles: [male, mated_female, virgin_female]
+sweep_points: [0, 1]
+seeds: {start: 2000, n: 200}
+engine: gpu
+readout: song_initiation

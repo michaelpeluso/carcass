@@ -1,0 +1,1393 @@
+{
+ "experiment": "calibration_shuffled",
+ "file": "calibration_shuffled.yaml",
+ "digest": "e9ac78a5ae9deb124ba6e11541b0996c7d4010ecd52dfe7f2bd6734dcd78a47d",
+ "git": {
+  "head": "8c5aae68d1e304284a21aa88c4e06fbc718e15b9",
+  "clean": true
+ },
+ "tables": {
+  "neurons": {
+   "rows": 167111,
+   "columns": [
+    "idx",
+    "bodyId",
+    "type",
+    "instance",
+    "class",
+    "superclass",
+    "subclass",
+    "status",
+    "somaSide",
+    "rootSide",
+    "flywireType",
+    "receptorType",
+    "entryNerve",
+    "nt_acetylcholine",
+    "nt_dopamine",
+    "nt_gaba",
+    "nt_glutamate",
+    "nt_histamine",
+    "nt_octopamine",
+    "nt_serotonin",
+    "n_pre_sites",
+    "frac_inhibitory",
+    "nt_vote",
+    "sign",
+    "sign_vote",
+    "sign_source",
+    "consensus_nt",
+    "fast"
+   ],
+   "sha256": "38cdf0d6f37871fe32ae993b7be8a5679cb42ed30d539e234a5f0fc1b6a06978"
+  },
+  "edges": {
+   "rows": 25578757,
+   "columns": [
+    "pre_idx",
+    "post_idx",
+    "weight"
+   ],
+   "sha256": "3e44e1d2c925e2ba5e18c62e5a09c939b8d9ff5d36d706ba82f2c3e6a7f1eb6b"
+  }
+ },
+ "engine": {
+  "name": "gpu",
+  "target": "cython",
+  "backend": "TorchBackend"
+ },
+ "seeds": {
+  "start": 1000,
+  "n": 2
+ },
+ "sweep_points": [
+  0,
+  1
+ ],
+ "test_experiment": false,
+ "model": "wiring",
+ "modifications": [],
+ "conditions": [
+  {
+   "label": "shuffled_wiring=0",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 0,
+   "log": {
+    "shuffle_seed": 0,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=1",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 1,
+   "log": {
+    "shuffle_seed": 1,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=2",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 2,
+   "log": {
+    "shuffle_seed": 2,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=3",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 3,
+   "log": {
+    "shuffle_seed": 3,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=4",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 4,
+   "log": {
+    "shuffle_seed": 4,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=5",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 5,
+   "log": {
+    "shuffle_seed": 5,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=6",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 6,
+   "log": {
+    "shuffle_seed": 6,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=7",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 7,
+   "log": {
+    "shuffle_seed": 7,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=8",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 8,
+   "log": {
+    "shuffle_seed": 8,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=9",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 9,
+   "log": {
+    "shuffle_seed": 9,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=10",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 10,
+   "log": {
+    "shuffle_seed": 10,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=11",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 11,
+   "log": {
+    "shuffle_seed": 11,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=12",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 12,
+   "log": {
+    "shuffle_seed": 12,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=13",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 13,
+   "log": {
+    "shuffle_seed": 13,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=14",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 14,
+   "log": {
+    "shuffle_seed": 14,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=15",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 15,
+   "log": {
+    "shuffle_seed": 15,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=16",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 16,
+   "log": {
+    "shuffle_seed": 16,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=17",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 17,
+   "log": {
+    "shuffle_seed": 17,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=18",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 18,
+   "log": {
+    "shuffle_seed": 18,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=19",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 19,
+   "log": {
+    "shuffle_seed": 19,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=20",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 20,
+   "log": {
+    "shuffle_seed": 20,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=21",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 21,
+   "log": {
+    "shuffle_seed": 21,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=22",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 22,
+   "log": {
+    "shuffle_seed": 22,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=23",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 23,
+   "log": {
+    "shuffle_seed": 23,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=24",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 24,
+   "log": {
+    "shuffle_seed": 24,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=25",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 25,
+   "log": {
+    "shuffle_seed": 25,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=26",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 26,
+   "log": {
+    "shuffle_seed": 26,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=27",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 27,
+   "log": {
+    "shuffle_seed": 27,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=28",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 28,
+   "log": {
+    "shuffle_seed": 28,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=29",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 29,
+   "log": {
+    "shuffle_seed": 29,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=30",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 30,
+   "log": {
+    "shuffle_seed": 30,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=31",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 31,
+   "log": {
+    "shuffle_seed": 31,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=32",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 32,
+   "log": {
+    "shuffle_seed": 32,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=33",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 33,
+   "log": {
+    "shuffle_seed": 33,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=34",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 34,
+   "log": {
+    "shuffle_seed": 34,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=35",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 35,
+   "log": {
+    "shuffle_seed": 35,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=36",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 36,
+   "log": {
+    "shuffle_seed": 36,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=37",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 37,
+   "log": {
+    "shuffle_seed": 37,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=38",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 38,
+   "log": {
+    "shuffle_seed": 38,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=39",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 39,
+   "log": {
+    "shuffle_seed": 39,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=40",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 40,
+   "log": {
+    "shuffle_seed": 40,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=41",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 41,
+   "log": {
+    "shuffle_seed": 41,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=42",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 42,
+   "log": {
+    "shuffle_seed": 42,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=43",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 43,
+   "log": {
+    "shuffle_seed": 43,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=44",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 44,
+   "log": {
+    "shuffle_seed": 44,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=45",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 45,
+   "log": {
+    "shuffle_seed": 45,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=46",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 46,
+   "log": {
+    "shuffle_seed": 46,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=47",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 47,
+   "log": {
+    "shuffle_seed": 47,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=48",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 48,
+   "log": {
+    "shuffle_seed": 48,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=49",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 49,
+   "log": {
+    "shuffle_seed": 49,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=50",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 50,
+   "log": {
+    "shuffle_seed": 50,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=51",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 51,
+   "log": {
+    "shuffle_seed": 51,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=52",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 52,
+   "log": {
+    "shuffle_seed": 52,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=53",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 53,
+   "log": {
+    "shuffle_seed": 53,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=54",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 54,
+   "log": {
+    "shuffle_seed": 54,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=55",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 55,
+   "log": {
+    "shuffle_seed": 55,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=56",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 56,
+   "log": {
+    "shuffle_seed": 56,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=57",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 57,
+   "log": {
+    "shuffle_seed": 57,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=58",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 58,
+   "log": {
+    "shuffle_seed": 58,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=59",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 59,
+   "log": {
+    "shuffle_seed": 59,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=60",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 60,
+   "log": {
+    "shuffle_seed": 60,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=61",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 61,
+   "log": {
+    "shuffle_seed": 61,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=62",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 62,
+   "log": {
+    "shuffle_seed": 62,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=63",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 63,
+   "log": {
+    "shuffle_seed": 63,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=64",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 64,
+   "log": {
+    "shuffle_seed": 64,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=65",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 65,
+   "log": {
+    "shuffle_seed": 65,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=66",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 66,
+   "log": {
+    "shuffle_seed": 66,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=67",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 67,
+   "log": {
+    "shuffle_seed": 67,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=68",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 68,
+   "log": {
+    "shuffle_seed": 68,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=69",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 69,
+   "log": {
+    "shuffle_seed": 69,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=70",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 70,
+   "log": {
+    "shuffle_seed": 70,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=71",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 71,
+   "log": {
+    "shuffle_seed": 71,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=72",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 72,
+   "log": {
+    "shuffle_seed": 72,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=73",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 73,
+   "log": {
+    "shuffle_seed": 73,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=74",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 74,
+   "log": {
+    "shuffle_seed": 74,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=75",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 75,
+   "log": {
+    "shuffle_seed": 75,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=76",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 76,
+   "log": {
+    "shuffle_seed": 76,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=77",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 77,
+   "log": {
+    "shuffle_seed": 77,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=78",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 78,
+   "log": {
+    "shuffle_seed": 78,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=79",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 79,
+   "log": {
+    "shuffle_seed": 79,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=80",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 80,
+   "log": {
+    "shuffle_seed": 80,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=81",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 81,
+   "log": {
+    "shuffle_seed": 81,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=82",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 82,
+   "log": {
+    "shuffle_seed": 82,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=83",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 83,
+   "log": {
+    "shuffle_seed": 83,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=84",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 84,
+   "log": {
+    "shuffle_seed": 84,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=85",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 85,
+   "log": {
+    "shuffle_seed": 85,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=86",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 86,
+   "log": {
+    "shuffle_seed": 86,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=87",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 87,
+   "log": {
+    "shuffle_seed": 87,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=88",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 88,
+   "log": {
+    "shuffle_seed": 88,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=89",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 89,
+   "log": {
+    "shuffle_seed": 89,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=90",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 90,
+   "log": {
+    "shuffle_seed": 90,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=91",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 91,
+   "log": {
+    "shuffle_seed": 91,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=92",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 92,
+   "log": {
+    "shuffle_seed": 92,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=93",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 93,
+   "log": {
+    "shuffle_seed": 93,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=94",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 94,
+   "log": {
+    "shuffle_seed": 94,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=95",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 95,
+   "log": {
+    "shuffle_seed": 95,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=96",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 96,
+   "log": {
+    "shuffle_seed": 96,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=97",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 97,
+   "log": {
+    "shuffle_seed": 97,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=98",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 98,
+   "log": {
+    "shuffle_seed": 98,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  },
+  {
+   "label": "shuffled_wiring=99",
+   "name": "shuffled_wiring",
+   "citation": "Shiu et al. 2024 (shuffled weights)",
+   "value": 99,
+   "log": {
+    "shuffle_seed": 99,
+    "condition": "shuffled_wiring",
+    "citation": "Shiu et al. 2024 (shuffled weights)"
+   },
+   "modification_logs": []
+  }
+ ],
+ "profiles": {
+  "virgin_female": {
+   "populations": [
+    "f_cells_fore"
+   ],
+   "citation": "C2; kallman2015, toda2012",
+   "rates": {
+    "0": {
+     "f_cells_fore": 38
+    },
+    "1": {
+     "f_cells_fore": 81
+    }
+   }
+  }
+ },
+ "declared_drives": [],
+ "readout": {
+  "name": "song_onset",
+  "citation": "C3; Shiu et al. 2024"
+ },
+ "ledger": {
+  "lif.v_rest": -52.0,
+  "lif.v_reset": -52.0,
+  "lif.v_threshold": -45.0,
+  "lif.r_membrane": 10.0,
+  "lif.c_membrane": 2.0,
+  "lif.tau_membrane": 20.0,
+  "lif.t_refractory": 2.2,
+  "lif.tau_syn": 5.0,
+  "lif.t_delay": 1.8,
+  "lif.dt": 0.1,
+  "lif.w_syn": 0.275,
+  "stimulation.f_poi": 250,
+  "stimulation.t_refractory_stimulated": 0.0,
+  "signs.inhibitory_nts": [
+   "gaba",
+   "glutamate",
+   "histamine"
+  ],
+  "signs.inhibitory_fraction_threshold": 0.5,
+  "signs.no_fast_transmission_nts": [
+   "dopamine"
+  ],
+  "signs.min_synapse_confidence": 0.5,
+  "signs.rule": "consensus_first",
+  "signs.consensus_excitatory_nts": [
+   "acetylcholine"
+  ],
+  "inclusion.neuron_rule": "status == Traced OR type annotated",
+  "characterisation.trial_ms": 1000,
+  "characterisation.n_trials": 30,
+  "characterisation.taste_rates_hz": [
+   10,
+   50,
+   100,
+   200
+  ],
+  "characterisation.mn9_calibration_fraction": 0.8,
+  "characterisation.mn9_rates_hz": [
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200
+  ],
+  "characterisation.ignition_mean_rate_hz": 1.0,
+  "courtship.tap_window_ms": 500,
+  "courtship.contact_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.cva_rate_sweep_hz": [
+   10,
+   200
+  ],
+  "courtship.f_cell_rate_hz": 60,
+  "courtship.p1_activation_sweep_hz": [
+   10,
+   50
+  ],
+  "courtship.p1_titration_hz": [
+   10,
+   20,
+   30,
+   40,
+   50
+  ],
+  "dopamine.inhibition_gain": null,
+  "malecns_calibration.w_syn_malecns": 0.159,
+  "readout.yes_min_spikes": 1,
+  "readout.fallback_target_yes": 0.044,
+  "profiles.virgin_female": [
+   "f_cells_fore"
+  ],
+  "profiles.mated_female": [
+   "f_cells_fore",
+   "m_cells_fore",
+   "or67d_orn"
+  ],
+  "profiles.male": [
+   "m_cells_fore",
+   "gr32a_grn",
+   "or67d_orn"
+  ]
+ }
+}

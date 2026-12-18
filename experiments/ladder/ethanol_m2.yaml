@@ -1,0 +1,17 @@
+# The ethanol-like state on M2 (C13, DEC-025, DEC-026): the GABA gain at each point of ethanol.gaba_gain_points
+# other than 1 (h1_combos_m2 is g = 1), on the 15 cue combinations. Descriptive, never scored as validation.
+name: ethanol_m2
+conditions:
+  - {name: "transmitter_gain:gaba", value: 0.625}
+  - {name: "transmitter_gain:gaba", value: 0.8}
+  - {name: "transmitter_gain:gaba", value: 1.25}
+  - {name: "transmitter_gain:gaba", value: 1.6}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+background: ambient
+profiles: [combo:f_cells_fore, combo:m_cells_fore, combo:gr32a_grn, combo:or67d_orn, combo:f_cells_fore+m_cells_fore, combo:f_cells_fore+gr32a_grn, combo:f_cells_fore+or67d_orn, combo:m_cells_fore+gr32a_grn, combo:m_cells_fore+or67d_orn, combo:gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn, combo:f_cells_fore+m_cells_fore+or67d_orn, combo:f_cells_fore+gr32a_grn+or67d_orn, combo:m_cells_fore+gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

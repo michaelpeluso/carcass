@@ -1,0 +1,57 @@
+h0_test_m0.yaml:
+  digest: c00d5a08ce6728ed45907c67626a008ae611fb82d373838ee48f0c401edb7d1f
+  git: 26240c1568ba79a6a52e33e5f80c057a75759404
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m0
+h0_test_m0a.yaml:
+  digest: 909040dc6abf709ffd65f1cfbfc866cf996f3467a239bd0145b602a005363097
+  git: 26240c1568ba79a6a52e33e5f80c057a75759404
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m0a
+h0_test_m1.yaml:
+  digest: 385003cf263e05b91902299d76682831473d54f413f6e0cd2d1b4bb86ffb52ea
+  git: 26240c1568ba79a6a52e33e5f80c057a75759404
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m1
+h0_test_m2.yaml:
+  digest: b7021e861b23a820ae8f0f01160e90563e413ff1cc4fd0fdabda3359337c03f3
+  git: 26240c1568ba79a6a52e33e5f80c057a75759404
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m2
+h0_test_m2_cva_da_f1.yaml:
+  digest: a1301764f6f51c37785440a8e699e1bd62bcd910a6f7918d75db118b72d2e268
+  git: 2cad17973c2e5989de19b4eec33b1bc8f6409b25
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m2_cva_da_f1
+h0_test_m2_cva_da_fa.yaml:
+  digest: 90f800c6d9686cfe1fa37b9d21179abc95754deb4aa7fdb9472c6a3fbc3e881e
+  git: e2b346a31362edc802958a7f6cd6d99eb3ee1609
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m2_cva_da_fa
+h0_test_m2_cva_f1.yaml:
+  digest: 88eded3495c951e58284d9c207694bf0b4f309f844d365adfcbe27bda7d85871
+  git: 2779efc310588d77037ccc1e8a7acbf4e3aacf22
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m2_cva_f1
+h0_test_m2_cva_fa.yaml:
+  digest: 85c4f3e627852504c0a679f0be658887b6ed050baeb92120063b5bd02ca12783
+  git: e2b346a31362edc802958a7f6cd6d99eb3ee1609
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h0_test_m2_cva_fa
+h2_lesions_m2_da.yaml:
+  digest: c1453693cbf79678f20a40b1fad6cf8873456a95ad27a7292cb1461f5a30b817
+  git: 26240c1568ba79a6a52e33e5f80c057a75759404
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/h2_lesions_m2_da
+test_vision.yaml:
+  decision: DEC-046
+  digest: 86858d8d16b4e7f8a92a42b658d8826f2931c7f34462b2c05cf4e31d3be57351
+  git: 561c8ccc5ba4d9a901eec885a962e54aa695acd5
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/test_vision
+test_vision_da.yaml:
+  decision: DEC-046
+  digest: c178e3743c32be859693e4dec7150989f6177eaed7fe8f2f1f373dca6ef9eaca
+  git: 561c8ccc5ba4d9a901eec885a962e54aa695acd5
+  out_dir: C:/Users/HP/OneDrive/Desktop/_/College/Georga Tech/CS 6795 - Cognitive
+    Science/code/flytrap/runs/c2/ladder/test_vision_da

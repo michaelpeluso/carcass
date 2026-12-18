@@ -1,0 +1,287 @@
+# The calibration/test split for the ladder (DEC-001 rule 3; DEC-016, DEC-022, DEC-028). Scored by
+# flytrap.analysis.agreement per rung (scripts/c2/score.py). Frozen in experiments/ladder/FROZEN.yaml before any rung
+# runs. Rungs: M0 wiring alone; M0a + resting receptor neurons (ambient); M1 + antennal-lobe gap junctions;
+# M2 + the female-pheromone sign correction (C5), the final model (DEC-016). Sweep point 0/1 = the low/high end of each
+# cue's sweep (F cells 38/81 Hz; M cells, Gr32a, Or67d 10/200 Hz; P1 and the Rubin lines 10/50 Hz).
+# The model has no dopamine, so its fly counterpart is the no-dopamine fly (DEC-012).
+name: split
+settings:
+  alpha: 0.05                 # one-sided, per item and sweep point
+  bootstrap_resamples: 10000
+  bootstrap_seed: 0
+  taps_per_cell: 200          # 94% power to tell 4.4% (Zhang 2018 Table S1 row 36) from 0, one-sided Fisher
+  saturation_yes_rate: 0.9    # C3a's "near 100%"; no published criterion found (searched 2026-10-26): our choice
+  ceiling_item: CAL-MALE      # DEC-012: a rung's H0 test is scored only where this item passes on that rung
+rules:
+  - "The ladder (DEC-016): each rung is the rung below plus one documented change, its files named by rung (m0, m0a,
+    m1, m2). Every rung is scored on every calibration item and reported. M2 is the final model, pre-committed; nothing
+    is chosen between rungs on calibration. M1's effects are attributed to M1 as a whole (gap junctions with the
+    chemical synapses they replace)."
+  - "C3a, checked for each rung: if baseline virgin_female and male both reach saturation_yes_rate at both sweep
+    points, one song-spike threshold k is fitted (readouts.calibrate_threshold) so baseline virgin_female, pooled over
+    both sweep points, gives readout.fallback_target_yes (4.4%). Every item of that rung is rescored with the same k."
+  - "Ceiling, for each rung: its test items are scored only at the sweep points where that rung's CAL-MALE passes; if
+    none, that rung's H0 test is reported as not scoreable (DEC-012)."
+  - "H0 is scored only on h0_test_m2.yaml (the final model); h0_test_m0/m0a/m1 are descriptive (DEC-016). Each test
+    experiment runs once (rule 5). There is no C5 adoption rule: C5 is rung M2 (DEC-016)."
+  - "Reserved items are scored on the final model (M2), and the downstream (RES-D) items also on M0 (DEC-016); never
+    used to calibrate. The H2 lesions are scored only where their cue drives a response in the intact state (Shiu et
+    al. 2024's 80% criterion; ANA-H2-01). H4 follows DEC-016's rule: the gain is fitted to 44.2% (Zhang 2018 Table S1
+    row 1) only if h4_sweep_m2 shows an intermediate yes rate, else the ends alone are used."
+  - "Descriptive, not scored: the Or67d loss on the mated female; virgin-female courtship unchanged by the Or67d and
+    Gr32a losses (no-difference claims need an equivalence test the sources don't give); the Rubin lines with no song
+    mark and the two SS99350/SS03661 lines, which share pC1_12b,4ab but disagree; the sensitivity files
+    (calibration_m2_gj_high, calibration_m2_da1_high); the ethanol-like state (C13)."
+  - "Decision measures (outcomes.md; analysis.decision, scaffold C16): willingness and discrimination in z units with
+    virgin_female as signal and male as noise; H1 fitted on the 1- and 2-cue combinations, scored on the 3- and 4-cue
+    ones (DEC-028)."
+calibration:
+  - id: CAL-FEMALE-NOCUE
+    phenotype: "Virgin-female cues raise courtship above no cue (no-dopamine fly: 4.4% per tap)"
+    source: "zhang2018 Table S1 row 36; shiu2024 (zero basal firing, which holds for M0 only: from M0a on the no-cue
+      profile carries the resting receptor background, DEC-022)"
+    a: {condition: baseline, profile: virgin_female}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-FEMALE-SHUFFLED
+    phenotype: "The real wiring, not its weight distribution, carries the female response"
+    source: "shiu2024 (shuffled weights: MN9 active in 1 of 100)"
+    a: {condition: baseline, profile: virgin_female}
+    b: {condition: shuffled_wiring, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-MALE
+    phenotype: "Male cues drive less courtship than virgin-female cues (measured in wild-type flies, with dopamine;
+      assumed to hold without it)"
+    source: "kurtovic2007 Fig. 2a-b (CI ~80% vs ~10%); clowney2015 Fig. 1G-I (male contact barely excites P1)"
+    a: {condition: baseline, profile: male}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-MATED
+    phenotype: "Mated-female cues drive less courtship than virgin-female cues (measured in wild-type flies, with
+      dopamine; assumed to hold without it)"
+    source: "zhang2018 Table S1 rows 46-47 (wild type, 46.6% vs 6.4% per tap, n = 48 and 51); kurtovic2007 Fig. 3"
+    a: {condition: baseline, profile: mated_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-OR67D-FEMALE
+    phenotype: "A virgin female carrying the male smell (Or67d activation) is courted less than a virgin female"
+    source: "kurtovic2007 Fig. 4c (DEC-022)"
+    a: {condition: baseline, profile: or67d_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: CAL-P1-GRADED
+    phenotype: "Stronger P1 activation gives more song"
+    source: "hoopfer2015 Fig. 3D (wing extension from 30 Hz, rising to 50 Hz); vonphilipsborn2011 Fig. 2B"
+    a: {condition: baseline, profile: p1_activation, sweep_point: 1}
+    b: {condition: baseline, profile: p1_activation, sweep_point: 0}
+    direction: greater
+    measure: song_dn_spikes
+    sweep_points: [1]
+  - id: CAL-P1-THRESHOLD
+    phenotype: "Weak P1 activation gives little song, strong activation robust song (C10a's fly prediction)"
+    source: "hoopfer2015 Fig. 3A-D (little wing extension at 1-20 Hz, robust from 30 Hz)"
+    a: {condition: baseline, profile: p1_activation, sweep_point: 1}
+    b: {condition: baseline, profile: p1_activation, sweep_point: 0}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+test:
+  experiments: [h0_test_m0.yaml, h0_test_m0a.yaml, h0_test_m1.yaml, h0_test_m2.yaml, h2_lesions_m2_da.yaml]
+  items:
+    - id: TEST-OR67D-MALE
+      phenotype: "Losing Or67d raises courtship of males (about threefold)"
+      source: "kurtovic2007 Fig. 2b"
+      a: {condition: "lesion:or67d_orn", profile: male}
+      b: {condition: baseline, profile: male}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+    - id: TEST-GR32A-MALE
+      phenotype: "Losing Gr32a raises courtship of males"
+      source: "miyamoto2008 Fig. 2b, 3a"
+      a: {condition: "lesion:gr32a_grn", profile: male}
+      b: {condition: baseline, profile: male}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+    - id: TEST-GR32A-MATED
+      phenotype: "Losing Gr32a raises courtship of mated females"
+      source: "miyamoto2008 Fig. 2c"
+      a: {condition: "lesion:gr32a_grn", profile: mated_female}
+      b: {condition: baseline, profile: mated_female}
+      direction: greater
+      measure: yes_rate
+      sweep_points: [0, 1]
+reserved:
+  - id: RES-P1-LESION
+    phenotype: "Silencing P1 reduces song to virgin females (H2)"
+    source: "vonphilipsborn2011 Fig. 2C"
+    a: {condition: "lesion:p1", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: less
+    measure: song_dn_spikes
+    sweep_points: [0, 1]
+  - id: RES-MAL-LESION-FEMALE
+    phenotype: "Silencing mAL raises courtship initiation to virgin females (H2)"
+    source: "zhang2018 Table S1 rows 19-20 (32.1% vs 48.3%)"
+    a: {condition: "lesion:mal", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-MAL-LESION-MALE
+    phenotype: "Silencing mAL raises courtship of males (H2)"
+    source: "kallman2015 Fig. 5D"
+    a: {condition: "lesion:mal", profile: male}
+    b: {condition: baseline, profile: male}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-DA-NO-INHIBITION
+    phenotype: "Removing mAL inhibition of P1 raises courtship far above the no-dopamine state (H4)"
+    source: "zhang2018 Table S1 rows 38, 36 (P1>pHCl-RNAi in DopR2 mutants 41.2%, 31.9-54.7, vs DopR2 mutants 4.4%;
+      DEC-028); row 31 (88.5%, 0-96.2) is context only"
+    a: {condition: "edge_gain:mal->p1=0.0", profile: virgin_female}
+    b: {condition: baseline, profile: virgin_female}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-OA-MALE
+    phenotype: "Octopamine loss raises courtship of males"
+    source: "certel2007 Fig. 2a-b (male-directed wing extension ~3% vs 16% of courtship time); andrews2014 Fig. 3F;
+      expected to fail on the wiring (C12b, DEC-028)"
+    a: {condition: "lesion:octopamine", profile: male}
+    b: {condition: baseline, profile: male}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-D-PC1-1A
+    phenotype: "Activating pC1_1a evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS100769)"
+    a: {condition: baseline, profile: "rubin:pc1_1a"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-2ABC
+    phenotype: "Activating pC1_2abc evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS45469)"
+    a: {condition: baseline, profile: "rubin:pc1_2abc"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-1A-2ABC-3C
+    phenotype: "Activating pC1_1a,2abc,3c evokes pulse song in isolated males (several LED powers)"
+    source: "rubin2026 Fig. S5D (SS59821)"
+    a: {condition: baseline, profile: "rubin:pc1_1a_2abc_3c"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-D-PC1-3BC
+    phenotype: "Activating pC1_3bc evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS101336)"
+    a: {condition: baseline, profile: "rubin:pc1_3bc"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-4A-4B
+    phenotype: "Activating pC1_4a,4b evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS99841)"
+    a: {condition: baseline, profile: "rubin:pc1_4a_4b"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-4A-5B-6B
+    phenotype: "Activating pC1_4a,5b,6b evokes pulse song in isolated males (several LED powers)"
+    source: "rubin2026 Fig. S5D (SS100234)"
+    a: {condition: baseline, profile: "rubin:pc1_4a_5b_6b"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-D-PC1-12B
+    phenotype: "Activating pC1_12b evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS01539)"
+    a: {condition: baseline, profile: "rubin:pc1_12b"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-13A-14AB
+    phenotype: "Activating pC1_13a,14ab evokes pulse song in isolated males (several LED powers)"
+    source: "rubin2026 Fig. S5D (SS106638)"
+    a: {condition: baseline, profile: "rubin:pc1_13a_14ab"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-D-PC1-13BC
+    phenotype: "Activating pC1_13bc evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS101146)"
+    a: {condition: baseline, profile: "rubin:pc1_13bc"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-13ABC-14AB
+    phenotype: "Activating pC1_13abc,14ab evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS101156)"
+    a: {condition: baseline, profile: "rubin:pc1_13abc_14ab"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-14A
+    phenotype: "Activating pC1_14a evokes pulse song in isolated males (several LED powers)"
+    source: "rubin2026 Fig. S5D (SS59900)"
+    a: {condition: baseline, profile: "rubin:pc1_14a"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [0, 1]
+  - id: RES-D-PC1-15ABC
+    phenotype: "Activating pC1_15abc evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS102671)"
+    a: {condition: baseline, profile: "rubin:pc1_15abc"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-17AB
+    phenotype: "Activating pC1_17ab evokes pulse song in isolated males (top LED power, three lines)"
+    source: "rubin2026 Fig. S5D (SS100424, SS102696, SS108064)"
+    a: {condition: baseline, profile: "rubin:pc1_17ab"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1-19
+    phenotype: "Activating pC1_19 evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS100895)"
+    a: {condition: baseline, profile: "rubin:pc1_19"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]
+  - id: RES-D-PC1X-ABD
+    phenotype: "Activating pC1x_abd evokes pulse song in isolated males (top LED power)"
+    source: "rubin2026 Fig. S5D (SS59911)"
+    a: {condition: baseline, profile: "rubin:pc1x_abd"}
+    b: {condition: baseline, profile: no_cue}
+    direction: greater
+    measure: yes_rate
+    sweep_points: [1]

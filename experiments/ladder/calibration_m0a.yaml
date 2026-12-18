@@ -1,0 +1,11 @@
+# Calibration set on M0a, the wiring with every receptor neuron at its measured resting rate (DEC-020, DEC-024).
+# Every calibration profile at both sweep ends (split.yaml). Seeds 0-199, shared by every twin on this rung.
+name: calibration_m0a
+conditions:
+  - {name: baseline}
+background: ambient
+profiles: [no_cue, virgin_female, mated_female, male, p1_activation, or67d_female]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation

@@ -1,0 +1,164 @@
+{
+ "dopamine state (scored)": {
+  "items": [
+   {
+    "gain": 10,
+    "lc10a_dot": 0.0,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 1.0,
+    "CAL-VIS-LC10A": false,
+    "yes_dot": 0.010050251256281407,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.6884481714121735,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 25,
+    "lc10a_dot": 0.0,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 1.0,
+    "CAL-VIS-LC10A": false,
+    "yes_dot": 0.005025125628140704,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.8759445843828715,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 50,
+    "lc10a_dot": 0.14,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 3.877503419046442e-08,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.01507537688442211,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.5,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 100,
+    "lc10a_dot": 9.56,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 5.644863245294802e-77,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.01507537688442211,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.5,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 200,
+    "lc10a_dot": 46.88,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 8.30244624950714e-77,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.0,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 1.0,
+    "CAL-VIS-INDIFFERENT": true
+   }
+  ],
+  "fitted_gain": 200,
+  "rule": "largest gain where both calibration items pass"
+ },
+ "wiring alone": {
+  "items": [
+   {
+    "gain": 10,
+    "lc10a_dot": 0.0,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 1.0,
+    "CAL-VIS-LC10A": false,
+    "yes_dot": 0.010050251256281407,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.6884481714121735,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 25,
+    "lc10a_dot": 0.0,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 1.0,
+    "CAL-VIS-LC10A": false,
+    "yes_dot": 0.005025125628140704,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.8759445843828715,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 50,
+    "lc10a_dot": 0.14,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 3.877503419046442e-08,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.01507537688442211,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.5,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 100,
+    "lc10a_dot": 9.56,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 5.644863245294802e-77,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.01507537688442211,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 0.5,
+    "CAL-VIS-INDIFFERENT": true
+   },
+   {
+    "gain": 200,
+    "lc10a_dot": 46.88,
+    "lc10a_empty": 0.0,
+    "CAL-VIS-LC10A_p": 8.30244624950714e-77,
+    "CAL-VIS-LC10A": true,
+    "yes_dot": 0.0,
+    "yes_empty": 0.010050251256281407,
+    "decided": [
+     199,
+     199
+    ],
+    "CAL-VIS-INDIFFERENT_p": 1.0,
+    "CAL-VIS-INDIFFERENT": true
+   }
+  ],
+  "fitted_gain": 200,
+  "rule": "largest gain where both calibration items pass"
+ }
+}

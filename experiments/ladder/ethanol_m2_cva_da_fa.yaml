@@ -1,0 +1,19 @@
+# DEC-042: ethanol_m2 on the F1 model in the fitted dopamine state; descriptive, never validation (C13), against
+# h1_combos_m2_cva_da_fa. Post-test-set (DEC-032).
+name: ethanol_m2_cva_da_fa
+conditions:
+  - {name: "transmitter_gain:gaba", value: 0.625}
+  - {name: "transmitter_gain:gaba", value: 0.8}
+  - {name: "transmitter_gain:gaba", value: 1.25}
+  - {name: "transmitter_gain:gaba", value: 1.6}
+modifications:
+  - {name: "gap_junctions:antennal_lobe"}
+  - {name: "sign_excitatory:f_cells_fore+vab3"}
+  - {name: "edge_gain:mal->p1", value: 0.138}
+  - {name: "edge_gain_exc:cva_bypass", value: 0.5}
+background: ambient
+profiles: [combo:f_cells_fore, combo:m_cells_fore, combo:gr32a_grn, combo:or67d_orn, combo:f_cells_fore+m_cells_fore, combo:f_cells_fore+gr32a_grn, combo:f_cells_fore+or67d_orn, combo:m_cells_fore+gr32a_grn, combo:m_cells_fore+or67d_orn, combo:gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn, combo:f_cells_fore+m_cells_fore+or67d_orn, combo:f_cells_fore+gr32a_grn+or67d_orn, combo:m_cells_fore+gr32a_grn+or67d_orn, combo:f_cells_fore+m_cells_fore+gr32a_grn+or67d_orn]
+sweep_points: [0, 1]
+seeds: {start: 0, n: 200}
+engine: gpu
+readout: song_initiation
